@@ -201,12 +201,12 @@ header.site-header.scrolled {
   }
 }
 
-/* Keyframes — crisp, fast entrance that never leaves hero blank
+/* Keyframes — crisp micro-settle with full opacity from frame 0 so hero is never dim
    -------------------------------------------------------------------------- */
 @keyframes fadeUp {
   from {
-    opacity: 0.35;
-    transform: translateY(8px);
+    opacity: 1;
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -215,7 +215,7 @@ header.site-header.scrolled {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0.4; }
+  from { opacity: 1; }
   to { opacity: 1; }
 }
 

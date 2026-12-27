@@ -336,27 +336,27 @@ window.PROJECTS_DATA = [
       ja: "シン・エヴァンゲリオン劇場版 3.0+1.11 — 限定パッケージ＆特典"
     },
     subtitle: {
-      zh: "4KUHD + Blu-ray 收藏盒裝・畫冊排版・亞加力立牌特典與生產統籌",
-      en: "4KUHD + Blu-ray Collector Box Sets, Booklet, Acrylic Panel & Production",
-      ja: "4KUHD+BD限定ボックス・ブックレット・アクリルパネル特典および製造進行"
+      zh: "4K UHD + Blu-ray 收藏盒裝・畫冊排版・亞加力立牌特典與生產統籌",
+      en: "4K UHD + Blu-ray Collector Box Sets, Booklet, Acrylic Panel & Production",
+      ja: "4K UHD+BD限定ボックス・ブックレット・アクリルパネル特典および製造進行"
     },
     scope: {
-      zh: "4KUHD + Blu-ray 及 Blu-ray 限量包裝設計、特典畫冊排版、亞加力相框、3D 渲染及供應商打樣跟進",
-      en: "4KUHD + Blu-ray / Blu-ray box sets, booklet editorial layout, acrylic frame novelty, 3D renders & vendor sourcing",
-      ja: "4KUHD+BD／BD限定版パッケージ、ブックレット編集組版、アクリルスタンド特典、3Dレンダリング・業者進行"
+      zh: "4K UHD + Blu-ray 及 Blu-ray 限量包裝設計、特典畫冊排版、亞加力相框、3D 渲染及供應商打樣跟進",
+      en: "4K UHD + Blu-ray / Blu-ray box sets, booklet editorial layout, acrylic frame novelty, 3D renders & vendor sourcing",
+      ja: "4K UHD+BD／BD限定版パッケージ、ブックレット編集組版、アクリルスタンド特典、3Dレンダリング・業者進行"
     },
     overview: {
-      zh: "依據日本官方視覺素材，操刀《新・福音戰士劇場版：終（3.0+1.11）》香港限定版 4KUHD + Blu-ray 與 Blu-ray 雙版本收藏套裝。以極簡純白浮雕外盒配搭折頁碟托與深色劇照小冊子，同時企劃亞加力相框配角色寫真卡特典，並全程統籌紙材挑選、報價、打樣與包裝生產。",
-      en: "Art-directed and produced the Hong Kong limited-edition 4KUHD + Blu-ray and Blu-ray box sets for EVANGELION: 3.0+1.11. Paired a minimalist embossed white slipcase and fold-out disc tray with an editorial booklet and collectible acrylic bromide frame—handling 3D product visualization, vendor sourcing, material specs, and production management.",
-      ja: "日本公式素材をもとに『シン・エヴァンゲリオン劇場版 3.0+1.11』香港限定版（4KUHD+BD／BD）を制作。ミニマルな白のエンボス仕様ケース、見開きデジパック、ブックレット組版、ブロマイド付きアクリルパネル特典まで、3Dレンダリングから紙質選定・見積・生産手配まで一貫して統括しました。"
+      zh: "依據日本官方視覺素材，操刀《新・福音戰士劇場版：終（3.0+1.11）》香港限定版 4K UHD + Blu-ray 與 Blu-ray 雙版本收藏套裝。以極簡純白浮雕外盒配搭折頁碟托與深色劇照小冊子，同時企劃亞加力相框配角色寫真卡特典，並全程統籌紙材挑選、報價、打樣與包裝生產。",
+      en: "Art-directed and produced the Hong Kong limited-edition 4K UHD + Blu-ray and Blu-ray box sets for EVANGELION: 3.0+1.11. Paired a minimalist embossed white slipcase and fold-out disc tray with an editorial booklet and collectible acrylic bromide frame—handling 3D product visualization, vendor sourcing, material specs, and production management.",
+      ja: "日本公式素材をもとに『シン・エヴァンゲリオン劇場版 3.0+1.11』香港限定版（4K UHD+BD／BD）を制作。ミニマルな白のエンボス仕様ケース、見開きデジパック、ブックレット組版、ブロマイド付きアクリルパネル特典まで、3Dレンダリングから紙質選定・見積・生産手配まで一貫して統括しました。"
     },
     gallery: [
       {
         src: "assets/projects/evangelion-video-package/4kuhd-set.jpg",
         caption: {
-          zh: "限量版 4KUHD + Blu-ray 套裝全貌（三碟折頁盒、小冊子、劇照卡與亞加力立牌）",
-          en: "Limited 4KUHD + Blu-ray Edition Set",
-          ja: "限定版 4KUHD + Blu-ray セット全体"
+          zh: "限量版 4K UHD + Blu-ray 套裝全貌（三碟折頁盒、小冊子、劇照卡與亞加力立牌）",
+          en: "Limited 4K UHD + Blu-ray Edition Set",
+          ja: "限定版 4K UHD + Blu-ray セット全体"
         }
       },
       {
