@@ -21,7 +21,6 @@
 
   /* Minimalist, domain-accurate bare line icons for 01 Scope of Work */
   var SCOPE_ICONS = {
-    /* A: Vector pen nib + typographic curve (Typography / IP Localization) */
     typography:
       '<svg viewBox="0 0 24 24" aria-hidden="true">' +
         '<path d="M12 19l7-7 2 2-7 7-3 .5.5-3z"/>' +
@@ -29,7 +28,6 @@
         '<path d="M2 2l7.586 7.586"/>' +
         '<circle cx="11" cy="11" r="2"/>' +
       "</svg>",
-    /* B: Pop-up store awning & display booth (Pop-up Store / Exhibition) */
     popup:
       '<svg viewBox="0 0 24 24" aria-hidden="true">' +
         '<path d="M3 9l1.5-5h15L21 9"/>' +
@@ -37,7 +35,6 @@
         '<path d="M4.5 11.5V20h15v-8.5"/>' +
         '<path d="M9.5 20v-5.5h5V20"/>' +
       "</svg>",
-    /* C: Isometric packaging box (Licensed Packaging & Merchandise) */
     packaging:
       '<svg viewBox="0 0 24 24" aria-hidden="true">' +
         '<path d="M12 2.8L20.5 7.5v9L12 21.2 3.5 16.5v-9L12 2.8z"/>' +
@@ -46,7 +43,6 @@
         '<path d="M12 12.2L3.5 7.5"/>' +
         '<path d="M7.8 5.1l8.5 4.7"/>' +
       "</svg>",
-    /* D: Print artwork proofing sheet + approval check (Licensor Approval & Pre-press) */
     print:
       '<svg viewBox="0 0 24 24" aria-hidden="true">' +
         '<path d="M14 2.5H6a1.5 1.5 0 0 0-1.5 1.5v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V8L14 2.5z"/>' +
@@ -55,7 +51,7 @@
       "</svg>"
   };
 
-  /* Guaranteed-vertical Mincho chōonpu SVG inside single .v-label span (zero extra flex gap) */
+  /* Guaranteed-centered vertical Mincho chōonpu SVG inside flex-column .v-label */
   var VERTICAL_CHOON_SVG =
     '<svg class="v-choon-svg" viewBox="0 0 12 16" aria-hidden="true">' +
       '<path d="M5.45 1.6C5.45 1.1 6.55 1.1 6.55 1.6C6.45 5.4 6.45 10.6 6.55 14.4C6.55 14.9 5.45 14.9 5.45 14.4C5.55 10.6 5.55 5.4 5.45 1.6Z" fill="currentColor"/>' +
@@ -91,15 +87,29 @@
     return found ? loc(found.label) : catId;
   }
 
+  /* Render each Japanese character as a centered block item so EVERY char & ー align on the exact center axis */
   function formatVerticalJp(text) {
-    return escapeHtml(text).replace(/ー/g, VERTICAL_CHOON_SVG);
+    return Array.from(String(text || ""))
+      .map(function (ch) {
+        if (ch === "ー") return VERTICAL_CHOON_SVG;
+        return '<span class="v-char">' + escapeHtml(ch) + "</span>";
+      })
+      .join("");
   }
 
-  /* Circular Adobe & Blender SVG badges (unboxed, directly paired with label) */
-  function renderToolSvg(tool) {
+  function findToolMeta(codeOrName) {
+    var key = String(codeOrName || "").toLowerCase();
+    return (SITE.tools || []).find(function (t) {
+      return t.id === key || t.code.toLowerCase() === key || t.name.toLowerCase() === key;
+    }) || null;
+  }
+
+  /* Circular Adobe & Blender SVG badges (used in both Works list and Software section) */
+  function renderToolSvg(tool, className) {
+    var cls = className || "tool-svg";
     if (tool.id === "blender") {
       return (
-        '<svg class="tool-svg" viewBox="0 0 48 48" aria-hidden="true">' +
+        '<svg class="' + cls + '" viewBox="0 0 48 48" aria-hidden="true">' +
           '<circle cx="24" cy="24" r="22" fill="#1E242B" stroke="#EA7600" stroke-width="2.2"/>' +
           '<g transform="translate(0,0.5)">' +
             '<path d="M21.5 14.5l9.5 6.8" stroke="#EA7600" stroke-width="3.2" stroke-linecap="round"/>' +
@@ -112,7 +122,7 @@
       );
     }
     return (
-      '<svg class="tool-svg" viewBox="0 0 48 48" aria-hidden="true">' +
+      '<svg class="' + cls + '" viewBox="0 0 48 48" aria-hidden="true">' +
         '<circle cx="24" cy="24" r="22" fill="' + escapeHtml(tool.bg) + '" stroke="' + escapeHtml(tool.ring) + '" stroke-width="2.2"/>' +
         '<text x="24" y="29.5" text-anchor="middle" fill="' + escapeHtml(tool.fg) + '" ' +
           'font-family="Archivo, -apple-system, sans-serif" font-size="17" font-weight="600" letter-spacing="-0.02em">' +
@@ -120,6 +130,32 @@
         "</text>" +
       "</svg>"
     );
+  }
+
+  function renderMiniToolIcons(toolKeys) {
+    return (toolKeys || [])
+      .map(function (key) {
+        var meta = findToolMeta(key);
+        if (!meta) return "";
+        return '<span title="' + escapeHtml(meta.name) + '">' + renderToolSvg(meta, "tool-mini-icon") + "</span>";
+      })
+      .join("");
+  }
+
+  /* Shared smooth viewport-clamped floating preview positioning */
+  function positionFloatingCard(el, cardW, cardH, clientX, clientY) {
+    if (!el) return;
+    var pad = 20;
+    var x = clientX + 26;
+    if (x + cardW + pad > window.innerWidth) {
+      x = clientX - cardW - 26;
+    }
+    var y = clientY - cardH * 0.5;
+    if (y < pad) y = pad;
+    if (y + cardH + pad > window.innerHeight) {
+      y = window.innerHeight - cardH - pad;
+    }
+    el.style.transform = "translate3d(" + Math.round(x) + "px," + Math.round(y) + "px,0) scale(1)";
   }
 
   function updateDocumentMeta(t) {
@@ -159,6 +195,7 @@
     }
   }
 
+  /* 01 Scope of Work — Larger left-aligned icon + title & copy (no A/B/C/D) */
   function renderScope(t) {
     document.getElementById("scope-h").textContent = t.scope.title;
     document.getElementById("scope-en").textContent = t.scope.en;
@@ -169,12 +206,11 @@
         var iconSvg = SCOPE_ICONS[item.icon] || "";
         return (
           '<article class="scope-item">' +
-            '<div class="scope-top">' +
-              '<span class="scope-icon">' + iconSvg + "</span>" +
-              '<span class="no">' + escapeHtml(item.no) + "</span>" +
+            '<span class="scope-icon">' + iconSvg + "</span>" +
+            '<div class="scope-body">' +
+              "<h3>" + escapeHtml(item.title) + "</h3>" +
+              "<p>" + escapeHtml(item.desc) + "</p>" +
             "</div>" +
-            "<h3>" + escapeHtml(item.title) + "</h3>" +
-            "<p>" + escapeHtml(item.desc) + "</p>" +
           "</article>"
         );
       })
@@ -212,6 +248,7 @@
     });
   }
 
+  /* 02 Selected Works — Editorial Index List with Circular Software Icons & Hover Floating Preview */
   function renderProjects(t) {
     document.getElementById("works-h").textContent = t.works.title;
     document.getElementById("works-en").textContent = t.works.en;
@@ -230,35 +267,52 @@
     var start = (state.projectPage - 1) * PROJECTS_PER_PAGE;
     var pageItems = filtered.slice(start, start + PROJECTS_PER_PAGE);
 
-    var grid = document.getElementById("projects-grid");
-    grid.innerHTML = pageItems
+    var listEl = document.getElementById("projects-grid");
+    listEl.innerHTML = pageItems
       .map(function (p) {
         var title = escapeHtml(loc(p.title));
         var sub = escapeHtml(loc(p.subtitle));
         var catLabel = escapeHtml(getCategoryLabel(p.category));
         var href = "project.html?id=" + encodeURIComponent(p.id) + "&lang=" + encodeURIComponent(state.lang);
-        var toolsHtml = (p.tools || [])
-          .map(function (tool) { return '<span class="tool-chip">' + escapeHtml(tool) + "</span>"; })
-          .join("");
+        var toolsHtml = renderMiniToolIcons(p.tools);
         return (
-          '<a class="project-card" href="' + href + '">' +
-            '<span class="project-plate">' +
-              '<img src="' + escapeHtml(p.cover) + '" alt="' + title + '" loading="lazy" decoding="async">' +
-            "</span>" +
-            '<div class="project-meta">' +
-              '<span class="project-cat">' + catLabel + "</span>" +
-              '<span class="project-year">' + escapeHtml(p.year) + " · " + (p.gallery ? p.gallery.length : 1) + escapeHtml(t.works.imagesUnit) + "</span>" +
+          '<a class="work-row" href="' + href + '" data-preview="' + escapeHtml(p.cover) + '">' +
+            '<span class="work-year">' + escapeHtml(p.year) + "</span>" +
+            '<div class="work-main">' +
+              '<span class="work-cat-inline">' + catLabel + "</span>" +
+              "<h3>" + title + "</h3>" +
+              '<p class="work-sub">' + sub + "</p>" +
             "</div>" +
-            "<h3>" + title + "</h3>" +
-            '<p class="project-sub">' + sub + "</p>" +
-            '<div class="project-foot">' +
+            '<div class="work-right">' +
               '<div class="project-tools">' + toolsHtml + "</div>" +
-              '<span class="project-cta">' + escapeHtml(t.works.viewCase) + " →</span>" +
+              '<span class="work-cta">' + escapeHtml(t.works.viewCase) + " →</span>" +
             "</div>" +
           "</a>"
         );
       })
       .join("");
+
+    /* Bind hover floating preview card for Selected Works */
+    var workHoverCard = document.getElementById("work-hover-card");
+    var workHoverImg = document.getElementById("work-hover-img");
+
+    listEl.querySelectorAll(".work-row").forEach(function (row) {
+      var previewSrc = row.getAttribute("data-preview");
+      row.addEventListener("mouseenter", function (e) {
+        if (!workHoverCard || !workHoverImg || !previewSrc) return;
+        workHoverImg.src = previewSrc;
+        positionFloatingCard(workHoverCard, 272, 170, e.clientX, e.clientY);
+        workHoverCard.classList.add("is-visible");
+      });
+      row.addEventListener("mousemove", function (e) {
+        if (!workHoverCard || !workHoverCard.classList.contains("is-visible")) return;
+        positionFloatingCard(workHoverCard, 272, 170, e.clientX, e.clientY);
+      });
+      row.addEventListener("mouseleave", function () {
+        if (!workHoverCard) return;
+        workHoverCard.classList.remove("is-visible");
+      });
+    });
 
     renderProjectPagination(t, totalPages);
   }
@@ -434,23 +488,6 @@
     var hoverCard = document.getElementById("poster-hover-card");
     var hoverImg = document.getElementById("poster-hover-img");
 
-    function positionHoverCard(clientX, clientY) {
-      if (!hoverCard) return;
-      var cardW = 176;
-      var cardH = 264;
-      var pad = 20;
-      var x = clientX + 26;
-      if (x + cardW + pad > window.innerWidth) {
-        x = clientX - cardW - 26;
-      }
-      var y = clientY - cardH * 0.5;
-      if (y < pad) y = pad;
-      if (y + cardH + pad > window.innerHeight) {
-        y = window.innerHeight - cardH - pad;
-      }
-      hoverCard.style.transform = "translate3d(" + Math.round(x) + "px," + Math.round(y) + "px,0) scale(1)";
-    }
-
     listEl.querySelectorAll(".film-row").forEach(function (row) {
       var idx = Number(row.getAttribute("data-poster-idx")) || 0;
       var src = row.getAttribute("data-poster");
@@ -458,13 +495,13 @@
       row.addEventListener("mouseenter", function (e) {
         if (!hoverCard || !hoverImg || !src) return;
         hoverImg.src = src;
-        positionHoverCard(e.clientX, e.clientY);
+        positionFloatingCard(hoverCard, 176, 264, e.clientX, e.clientY);
         hoverCard.classList.add("is-visible");
       });
 
       row.addEventListener("mousemove", function (e) {
         if (!hoverCard || !hoverCard.classList.contains("is-visible")) return;
-        positionHoverCard(e.clientX, e.clientY);
+        positionFloatingCard(hoverCard, 176, 264, e.clientX, e.clientY);
       });
 
       row.addEventListener("mouseleave", function () {
@@ -575,7 +612,7 @@
       .map(function (tool) {
         return (
           '<div class="tool-item" title="' + escapeHtml(tool.name) + '">' +
-            renderToolSvg(tool) +
+            renderToolSvg(tool, "tool-svg") +
             '<span class="tool-name">' + escapeHtml(tool.name) + "</span>" +
           "</div>"
         );
@@ -662,6 +699,7 @@
     var toTopEl = document.getElementById("to-top");
     var vtextEl = document.getElementById("hero-vtext");
     var hoverCard = document.getElementById("poster-hover-card");
+    var workHoverCard = document.getElementById("work-hover-card");
     var sectionIds = ["scope", "works", "translation", "about", "contact"];
     var ticking = false;
 
@@ -690,6 +728,9 @@
       if (toTopEl) toTopEl.classList.toggle("is-show", y > window.innerHeight * 0.7);
       if (hoverCard && hoverCard.classList.contains("is-visible")) {
         hoverCard.classList.remove("is-visible");
+      }
+      if (workHoverCard && workHoverCard.classList.contains("is-visible")) {
+        workHoverCard.classList.remove("is-visible");
       }
       updateActiveNav(y);
       if (vtextEl) {

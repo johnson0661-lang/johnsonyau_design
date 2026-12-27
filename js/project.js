@@ -108,9 +108,51 @@
     document.getElementById("ov-en").textContent = t.detail.overviewEn;
     document.getElementById("detail-overview-text").textContent = loc(p.overview);
 
+    function findToolMeta(codeOrName) {
+      var key = String(codeOrName || "").toLowerCase();
+      return (SITE.tools || []).find(function (item) {
+        return item.id === key || item.code.toLowerCase() === key || item.name.toLowerCase() === key;
+      }) || null;
+    }
+
+    function renderMiniToolSvg(tool) {
+      if (tool.id === "blender") {
+        return (
+          '<svg class="tool-mini-icon" viewBox="0 0 48 48" aria-hidden="true">' +
+            '<circle cx="24" cy="24" r="22" fill="#1E242B" stroke="#EA7600" stroke-width="2.2"/>' +
+            '<g transform="translate(0,0.5)">' +
+              '<path d="M21.5 14.5l9.5 6.8" stroke="#EA7600" stroke-width="3.2" stroke-linecap="round"/>' +
+              '<path d="M13 21.5h14.5" stroke="#EA7600" stroke-width="3.2" stroke-linecap="round"/>' +
+              '<path d="M15.2 31.2l8.5-7" stroke="#EA7600" stroke-width="3.2" stroke-linecap="round"/>' +
+              '<circle cx="27.2" cy="25.6" r="7.2" fill="#1E242B" stroke="#EA7600" stroke-width="3"/>' +
+              '<circle cx="27.2" cy="25.6" r="3.4" fill="#3589C4"/>' +
+            "</g>" +
+          "</svg>"
+        );
+      }
+      return (
+        '<svg class="tool-mini-icon" viewBox="0 0 48 48" aria-hidden="true">' +
+          '<circle cx="24" cy="24" r="22" fill="' + escapeHtml(tool.bg) + '" stroke="' + escapeHtml(tool.ring) + '" stroke-width="2.2"/>' +
+          '<text x="24" y="29.5" text-anchor="middle" fill="' + escapeHtml(tool.fg) + '" ' +
+            'font-family="Archivo, -apple-system, sans-serif" font-size="17" font-weight="600" letter-spacing="-0.02em">' +
+            escapeHtml(tool.code) +
+          "</text>" +
+        "</svg>"
+      );
+    }
+
     var toolsHtml = (p.tools || [])
-      .map(function (tool) { return '<span class="tool-chip">' + escapeHtml(tool) + "</span>"; })
-      .join(" ");
+      .map(function (toolKey) {
+        var meta = findToolMeta(toolKey);
+        if (!meta) return "";
+        return (
+          '<span class="tool-mini-pill">' +
+            renderMiniToolSvg(meta) +
+            "<span>" + escapeHtml(meta.name) + "</span>" +
+          "</span>"
+        );
+      })
+      .join("");
 
     document.getElementById("detail-specs").innerHTML =
       '<li><span class="spec-k">' + escapeHtml(t.detail.clientLabel) + '</span><span class="spec-v">' + escapeHtml(category) + "</span></li>" +
