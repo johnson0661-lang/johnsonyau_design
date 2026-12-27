@@ -1,1684 +1,207 @@
-<!DOCTYPE html>
-<html lang="zh-HK" class="scroll-smooth">
+<!doctype html>
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="site-title">Johnson Yau | Multimedia Design & Creative Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        minimal: {
-                            bg: '#FAFAFA',
-                            card: '#FFFFFF',
-                            text: '#222222',
-                            gray: '#888888',
-                            lightgray: '#F5F5F5',
-                            border: '#E5E5E5',
-                            accent: '#111111'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['-apple-system', 'BlinkMacSystemFont', "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Helvetica", "Arial", 'sans-serif'],
-                    },
-                    boxShadow: {
-                        'hard': '2px 2px 0px 0px rgba(17,17,17,0.7)',
-                        'hard-hover': '4px 4px 0px 0px rgba(17,17,17,0.85)',
-                        'btn': '3px 3px 0px 0px rgba(160,160,160,1)',
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Firebase SDKs -->
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
-
-    <style>
-        /* 1. Loading 終止淡出樣式（徹底解決回閃） */
-        #intro-overlay.fade-out {
-            opacity: 0 !important;
-            pointer-events: none !important;
-            visibility: hidden !important;
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s ease !important;
-        }
-
-        /* 2. 頂部 2px 極簡滾動進度條 */
-        #scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 2px;
-            background: #111111;
-            z-index: 100;
-            width: 0%;
-            transition: width 0.1s ease-out;
-        }
-
-        /* 3. 電影翻譯：懸浮海報預覽卡 (Desktop) */
-        .movie-hover-preview {
-            position: fixed;
-            pointer-events: none;
-            z-index: 50;
-            width: 190px;
-            height: 275px;
-            border-radius: 4px;
-            overflow: hidden;
-            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.16);
-            opacity: 0;
-            transform: translate(-50%, -50%) scale(0.92);
-            transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-            background-size: cover;
-            background-position: center;
-            background-color: #f3f3f3;
-            border: 1px solid rgba(17, 17, 17, 0.1);
-        }
-        .movie-hover-preview.is-visible {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1);
-        }
-
-        /* 4. 滾動淡入動畫 */
-        .reveal-up {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: opacity, transform;
-        }
-        .reveal-up.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* 開場動畫遮罩與 Logo 特效 */
-        #intro-overlay {
-            position: fixed;
-            inset: 0;
-            background-color: #FAFAFA;
-            z-index: 99999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 1.2s;
-        }
-
-        #intro-logo {
-            opacity: 0;
-            transform: scale(0.9);
-            animation: introFade 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            filter: brightness(0);
-        }
-
-        @keyframes introFade {
-            0% { opacity: 0; transform: scale(0.9); }
-            35% { opacity: 1; transform: scale(1); }
-            75% { opacity: 1; transform: scale(1.02); }
-            100% { opacity: 0; transform: scale(1.06); }
-        }
-
-        .intro-loading-text {
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Arial", sans-serif;
-            animation: introBreathe 2s infinite ease-in-out, introTextFade 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
-            will-change: opacity, transform;
-        }
-
-        @keyframes introBreathe {
-            0%, 100% { opacity: 0.15; filter: blur(0.2px); }
-            50% { opacity: 1; filter: blur(0px); }
-        }
-
-        @keyframes introTextFade {
-            0% { opacity: 0; transform: scale(0.96); }
-            30% { opacity: 1; transform: scale(1); }
-            75% { opacity: 1; transform: scale(1.01); }
-            100% { opacity: 0; transform: scale(1.04); }
-        }
-
-        body {
-            background-color: #FAFAFA;
-            color: #222222;
-            background-image: linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px);
-            background-size: 80px 80px;
-            background-attachment: fixed;
-        }
-
-        .glass-header { 
-            background: rgba(250, 250, 250, 0.9); 
-            backdrop-filter: blur(10px); 
-            border-bottom: 1px solid #E5E5E5;
-        }
-        
-        .crop-mark { position: absolute; width: 10px; height: 10px; border-color: #d1d5db; border-style: solid; pointer-events: none; }
-        .crop-mark-tl { top: -6px; left: -6px; border-width: 1px 0 0 1px; }
-        .crop-mark-tr { top: -6px; right: -6px; border-width: 1px 1px 0 0; }
-        .crop-mark-bl { bottom: -6px; left: -6px; border-width: 0 0 1px 1px; }
-        .crop-mark-br { bottom: -6px; right: -6px; border-width: 0 1px 1px 0; }
-
-        .spotlight-card {
-            background: transparent;
-            transition: transform 0.3s ease;
-        }
-        .spotlight-card:hover {
-            transform: translate(-2px, -2px);
-        }
-        
-        .img-container {
-            border: 1px solid #111;
-            box-shadow: 2px 2px 0px 0px rgba(17,17,17,0.7);
-            transition: all 0.3s ease;
-        }
-        .spotlight-card:hover .img-container {
-            box-shadow: 4px 4px 0px 0px rgba(17,17,17,0.85);
-        }
-
-        .vertical-text {
-            writing-mode: vertical-rl;
-            text-orientation: mixed;
-        }
-
-        #toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 9999; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
-        .custom-toast { background: #111; color: #FAFAFA; padding: 12px 24px; border: 1px solid #111; font-size: 13px; font-weight: 500; box-shadow: 2px 2px 0 0 rgba(0,0,0,0.2); animation: toastEnter 0.4s ease forwards; display: flex; align-items: center; gap: 8px; }
-        .custom-toast.error-toast { background: #b91c1c; border-color: #991b1b; }
-        .custom-toast.toast-leave { animation: toastLeave 0.4s ease forwards; }
-        @keyframes toastEnter { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes toastLeave { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-20px); } }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Johnson Yau — 多媒體設計 × 日本 IP 在地化</title>
+  <meta name="description" content="Johnson Yau，香港多媒體設計師，JLPT N1。專注日本 IP 物料在地化、字體與標誌改編、快閃店與展覽視覺設計、實體包裝周邊，以及日文字幕翻譯。">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
 </head>
-<body class="font-sans antialiased selection:bg-minimal-accent selection:text-white overflow-x-hidden relative">
+<body>
 
-    <!-- 頂部 2px 滾動進度條 -->
-    <div id="scroll-progress"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- 開場 Logo 遮罩 (含 Loading... 動畫) -->
-    <div id="intro-overlay">
-        <div class="relative flex flex-col items-center">
-            <div class="crop-mark crop-mark-tl"></div>
-            <div class="crop-mark crop-mark-tr"></div>
-            <div class="crop-mark crop-mark-bl"></div>
-            <div class="crop-mark crop-mark-br"></div>
-            
-            <div class="p-10 flex flex-col items-center gap-4">
-                <img id="intro-logo" src="logo.png" alt="Johnson Yau" class="h-20 md:h-28 w-auto object-contain" onerror="this.src='https://via.placeholder.com/260x90?text=JOHNSON+YAU'">
-                <span class="intro-loading-text text-[9px] font-bold text-[#888888] uppercase block text-center" style="letter-spacing: 0.85em !important; text-indent: 0.85em !important; margin-top: 18px;">LOADING...</span>
-            </div>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="#top" aria-label="Johnson Yau Home">
+        <img class="brand-mark" src="logo.png" alt="" width="24" height="24">
+        <span>JOHNSON YAU<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#scope" data-nav="scope">工作範疇</a>
+        <a href="#works" data-nav="works">精選作品</a>
+        <a href="#translation" data-nav="translation">翻譯紀錄</a>
+        <a href="#about" data-nav="about">關於我</a>
+        <a href="#contact" data-nav="contact">聯絡</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="zh" aria-pressed="true">中</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="ja" aria-pressed="false">日</button>
         </div>
+      </div>
     </div>
 
-    <div id="toast-container"></div>
+    <nav class="mobile-nav" aria-label="行動導覽">
+      <div class="mobile-nav-inner">
+        <a href="#scope" data-nav="scope">工作範疇</a>
+        <a href="#works" data-nav="works">精選作品</a>
+        <a href="#translation" data-nav="translation">翻譯紀錄</a>
+        <a href="#about" data-nav="about">關於我</a>
+        <a href="#contact" data-nav="contact">聯絡</a>
+      </div>
+    </nav>
+  </header>
 
-    <!-- Header 導覽列 -->
-    <header class="sticky top-0 z-50 glass-header">
-        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between text-xs tracking-wide relative">
-            <a href="index.html" class="group flex items-center z-10">
-                <img src="logo.png" alt="Johnson Yau Logo" class="h-8 w-auto object-contain transition duration-300" style="filter: brightness(0) !important;" onerror="this.src='https://via.placeholder.com/150x50?text=LOGO'">
-            </a>
-            <nav class="hidden md:flex items-center space-x-10 text-minimal-gray absolute left-1/2 -translate-x-1/2 font-medium tracking-widest">
-                <a href="index.html#works" class="nav-works hover:text-minimal-accent transition">精選專案</a>
-                <a href="index.html#translation" class="nav-trans hover:text-minimal-accent transition">電影翻譯紀錄</a>
-                <a href="index.html#about" class="nav-about hover:text-minimal-accent transition">關於我</a>
-            </nav>
-            <div class="z-10 flex items-center gap-3">
-                <!-- 語言切換按鈕 -->
-                <button onclick="switchLanguage()" id="lang-btn" class="px-4 py-1.5 bg-transparent text-minimal-accent border border-minimal-accent hover:bg-minimal-accent hover:text-white transition font-medium shadow-hard">
-                    EN
-                </button>
-                <!-- 低調管理員登入按鈕 -->
-                <button onclick="openPasswordModal()" title="後台管理" class="px-3 py-1.5 bg-white text-minimal-gray hover:text-minimal-accent border border-minimal-border hover:border-minimal-accent transition font-medium shadow-hard">
-                    <i class="fa-solid fa-lock text-xs"></i>
-                </button>
-            </div>
+  <main id="top">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker en" id="hero-kicker">IP Localization × Multimedia Design</p>
+          <h1>
+            <span class="h-line" id="hero-line-1">多媒體設計 ×</span>
+            <span class="h-line thin" id="hero-line-2">日本 IP 在地化</span>
+          </h1>
+          <p class="hero-role" id="hero-role">Johnson Yau — Manager – Multimedia Design</p>
+          <p class="hero-lede" id="hero-lede"></p>
+          <ul class="hero-tags" id="hero-tags"></ul>
+          <div class="cta-row">
+            <a class="btn primary" id="hero-cta-primary" href="#works">瀏覽精選作品</a>
+            <a class="btn ghost" id="hero-cta-secondary" href="#translation">查看翻譯紀錄</a>
+          </div>
         </div>
-    </header>
 
-    <!-- Hero Section (方案 C 標題與簡介) -->
-    <section class="min-h-[80vh] max-w-5xl mx-auto px-6 pt-32 pb-24 flex flex-col justify-center items-center text-center relative reveal-up active">
-        <div class="relative p-8">
-            <div class="crop-mark crop-mark-tl"></div><div class="crop-mark crop-mark-tr"></div>
-            <div class="crop-mark crop-mark-bl"></div><div class="crop-mark crop-mark-br"></div>
+        <figure class="hero-photo">
+          <div class="photo-frame">
+            <img src="profile.jpg" alt="Johnson Yau Portrait" width="500" height="625">
+          </div>
+          <figcaption>
+            <span class="en" id="hero-cap-left">Johnson Yau</span>
+            <span id="hero-cap-right">Hong Kong</span>
+          </figcaption>
+        </figure>
 
-            <span class="hero-tag inline-block text-[10px] uppercase tracking-[0.25em] text-minimal-accent font-semibold mb-8 px-4 py-1.5 border border-minimal-border bg-white shadow-hard">
-                IP LOCALIZATION & MULTIMEDIA DESIGN
-            </span>
-            <h1 class="hero-title text-5xl md:text-7xl font-bold tracking-tight text-minimal-accent mb-8 leading-[1.1] text-center">
-                視覺的凝練，<br><span class="text-minimal-gray">語意的延伸</span>
-            </h1>
-            <p class="hero-desc text-lg md:text-xl text-minimal-gray font-normal max-w-2xl mx-auto leading-relaxed mb-12 text-center">
-                融合設計美學與語文敏銳度，服務包括日本 IP 物料、品牌字型改編、<br class="hidden md:inline">快閃店展覽與院線動畫字幕。
-            </p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="#works" class="btn-works px-8 py-3 bg-minimal-accent text-white text-sm font-medium border border-minimal-accent hover:bg-transparent hover:text-minimal-accent transition shadow-hard">
-                    探索作品
-                </a>
-                <a href="#translation" class="btn-trans px-8 py-3 bg-white text-minimal-accent text-sm font-medium border border-minimal-border hover:border-minimal-accent transition shadow-hard">
-                    電影翻譯紀錄
-                </a>
-            </div>
+        <span class="vtext" id="hero-vtext" aria-hidden="true"><i></i>デザインとローカライズ</span>
+      </div>
+    </div>
+
+    <!-- 01 Scope of Work -->
+    <section id="scope" class="band" aria-labelledby="scope-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-no">01</span>
+          <h2 id="scope-h">工作範疇</h2>
+          <span class="sec-en en" id="scope-en">Scope of Work</span>
+          <span class="sec-jp" id="scope-jp" aria-hidden="true">仕事の範囲</span>
         </div>
+        <p class="sec-intro" id="scope-intro"></p>
+        <div class="scope-grid" id="scope-grid"></div>
+      </div>
     </section>
 
-    <!-- Works Section (選粹作品) -->
-    <section id="works" class="max-w-7xl mx-auto px-6 py-32 reveal-up relative">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 border-b border-minimal-border pb-6">
-            <div>
-                <h2 id="works-sub" class="text-[10px] uppercase tracking-[0.2em] text-minimal-gray font-semibold mb-2">Selected Projects</h2>
-                <h3 id="works-heading" class="text-3xl md:text-4xl font-bold tracking-tight text-minimal-accent">專案分類</h3>
-            </div>
-            <div id="pagination-controls" class="hidden items-center space-x-3 shrink-0 self-end md:self-auto">
-                <button onclick="prevPage()" class="w-10 h-10 bg-white border border-minimal-border text-minimal-accent flex items-center justify-center hover:bg-minimal-accent hover:text-white transition shadow-hard">
-                    <i class="fa-solid fa-chevron-left text-sm"></i>
-                </button>
-                <button onclick="nextPage()" class="w-10 h-10 bg-white border border-minimal-border text-minimal-accent flex items-center justify-center hover:bg-minimal-accent hover:text-white transition shadow-hard">
-                    <i class="fa-solid fa-chevron-right text-sm"></i>
-                </button>
-            </div>
+    <!-- 02 Selected Works -->
+    <section id="works" class="band" aria-labelledby="works-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-no">02</span>
+          <h2 id="works-h">精選作品</h2>
+          <span class="sec-en en" id="works-en">Selected Works</span>
+          <span class="sec-jp" id="works-jp" aria-hidden="true">制作実績</span>
         </div>
-        
-        <!-- 分類按鈕 (8 個分類按鈕均支援三語即時切換) -->
-        <div id="filter-buttons" class="flex flex-wrap gap-2 text-xs mb-12 font-medium tracking-wider">
-            <button onclick="filterProjects('featured', this)" class="filter-btn active px-5 py-2.5 bg-minimal-accent text-white border border-minimal-accent transition shadow-hard" id="btn-featured">精選作品</button>
-            <button onclick="filterProjects('字體設計', this)" class="filter-btn px-5 py-2.5 bg-white text-minimal-gray hover:text-minimal-accent transition border border-minimal-border shadow-hard" id="btn-type">字體設計</button>
-            <button onclick="filterProjects('展覽', this)" class="filter-btn px-5 py-2.5 bg-white text-minimal-gray hover:text-minimal-accent transition border border-minimal-border shadow-hard" id="btn-exhibition">展覽</button>
-            <button onclick="filterProjects('快閃店', this)" class="filter-btn px-5 py-2.5 bg-white text-minimal-gray hover:text-minimal-accent transition border border-minimal-border shadow-hard" id="btn-popup">快閃店</button>
-            <button onclick="filterProjects('包裝設計', this)" class="filter-btn px-5 py-2.5 bg-white text-minimal-gray hover:text-minimal-accent transition border border-minimal-border shadow-hard" id="btn-pkg">包裝設計</button>
-            <button onclick="filterProjects('周邊設計', this)" class="filter-btn px-5 py-2.5 bg-white text-minimal-gray hover:text-minimal-accent transition border border-minimal-border shadow-hard" id="btn-merch">周邊設計</button>
-            <button onclick="filterProjects('影片剪接', this)" class="filter-btn px-5 py-2.5 bg-white text-minimal-gray hover:text-minimal-accent transition border border-minimal-border shadow-hard" id="btn-video">影片剪接</button>
-            <button onclick="filterProjects('其他', this)" class="filter-btn px-5 py-2.5 bg-white text-minimal-gray hover:text-minimal-accent transition border border-minimal-border shadow-hard" id="btn-other">其他</button>
-        </div>
-        <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12"></div>
+        <p class="sec-intro" id="works-intro"></p>
+
+        <div class="filter-bar" id="work-filters" role="group" aria-label="按類別篩選作品"></div>
+        <div class="projects-grid" id="projects-grid"></div>
+
+        <p class="section-note" id="works-note"></p>
+      </div>
     </section>
 
-    <!-- 電影翻譯區塊 (極簡雜誌清單風 + 懸浮海報預覽) -->
-    <section id="translation" class="max-w-6xl mx-auto px-6 py-28 reveal-up relative">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-minimal-border pb-6">
-            <div>
-                <span class="text-[10px] font-mono text-minimal-gray tracking-widest uppercase block mb-1">02 // TRANSLATION ARCHIVE</span>
-                <h2 id="trans-heading" class="text-2xl font-bold tracking-tight text-minimal-accent">電影翻譯紀錄</h2>
-            </div>
-            <p id="trans-desc" class="text-xs text-minimal-gray font-mono mt-4 md:mt-0">
-                日語院線字幕 · 日本動漫 IP 本地化
-            </p>
+    <!-- 03 Film Subtitle Translation -->
+    <section id="translation" class="band" aria-labelledby="trans-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-no">03</span>
+          <h2 id="trans-h">電影翻譯紀錄</h2>
+          <span class="sec-en en" id="trans-en">Subtitle Translation</span>
+          <span class="sec-jp" id="trans-jp" aria-hidden="true">翻訳記録</span>
         </div>
+        <p class="sec-intro" id="trans-intro"></p>
 
-        <!-- 電腦端懸浮海報畫布（滑鼠指向時跟隨游標） -->
-        <div id="movie-preview" class="movie-hover-preview hidden md:block"></div>
+        <div class="stats-strip" id="trans-stats"></div>
+        <div class="highlights-grid" id="trans-highlights"></div>
 
-        <!-- 電影清單容器 -->
-        <div id="translation-list" class="divide-y divide-minimal-border border-y border-minimal-border"></div>
+        <div class="filter-bar" id="film-filters" role="group" aria-label="按年份篩選翻譯紀錄"></div>
+        <div id="film-list"></div>
 
-        <!-- 分頁控制 -->
-        <div id="trans-pagination-controls" class="hidden justify-center items-center gap-4 mt-12 font-mono text-xs">
-            <button id="trans-prev-page" class="px-4 py-2 border border-minimal-border hover:border-minimal-accent transition-colors">PREV</button>
-            <span id="trans-page-indicator" class="text-minimal-gray">1 / 1</span>
-            <button id="trans-next-page" class="px-4 py-2 border border-minimal-border hover:border-minimal-accent transition-colors">NEXT</button>
-        </div>
+        <p class="role-line" id="trans-role-line"></p>
+      </div>
     </section>
 
-    <!-- About Section (關於我) -->
-    <section id="about" class="bg-minimal-lightgray py-40 reveal-up border-t border-minimal-border relative">
-        <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
-            <div class="md:col-span-5 flex justify-center relative">
-                <div class="crop-mark crop-mark-tl"></div><div class="crop-mark crop-mark-tr"></div>
-                <div class="crop-mark crop-mark-bl"></div><div class="crop-mark crop-mark-br"></div>
-                
-                <div class="w-64 h-64 md:w-72 md:h-72 overflow-hidden border border-minimal-accent shadow-hard bg-white group z-10">
-                    <img src="profile.jpg" alt="Johnson Yau" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" onerror="this.src='https://via.placeholder.com/300x300?text=Profile'">
-                </div>
-            </div>
-            <div class="md:col-span-7 space-y-6">
-                <div class="border-b border-minimal-border pb-4">
-                    <h2 id="about-sub" class="text-[10px] uppercase tracking-[0.2em] text-minimal-gray font-semibold mb-2">About Me & Contact</h2>
-                    <h3 id="about-title" class="text-3xl font-bold text-minimal-accent tracking-tight">自我介紹・聯絡方式</h3>
-                </div>
-                <div id="about-desc" class="text-[#444] font-normal leading-relaxed text-sm space-y-4"></div>
-                <div class="pt-4 flex items-center space-x-4">
-                    <a href="mailto:johnson0661@gmail.com" class="px-6 py-2.5 bg-white text-minimal-accent border border-minimal-accent font-medium hover:bg-minimal-accent hover:text-white transition shadow-hard flex items-center">
-                        <i class="fa-solid fa-envelope mr-2"></i> johnson0661@gmail.com
-                    </a>
-                </div>
-            </div>
+    <!-- 04 About, Career Timeline & Toolkit -->
+    <section id="about" class="band" aria-labelledby="about-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-no">04</span>
+          <h2 id="about-h">關於我</h2>
+          <span class="sec-en en" id="about-en">About &amp; Experience</span>
+          <span class="sec-jp" id="about-jp" aria-hidden="true">私について</span>
         </div>
+
+        <div class="about-grid">
+          <div class="about-bio" id="about-bio"></div>
+          <ul class="facts" id="about-facts"></ul>
+        </div>
+
+        <div class="sub-head">
+          <h3 id="career-h">工作經歷</h3>
+          <span class="en" id="career-en">Career Timeline</span>
+        </div>
+        <ol class="timeline" id="career-list"></ol>
+
+        <div class="sub-head">
+          <h3 id="tools-h">常用軟件與工具</h3>
+          <span class="en" id="tools-en">Toolkit</span>
+        </div>
+        <div class="tools-grid" id="tools-grid"></div>
+      </div>
     </section>
 
-    <!-- 固定右下角的控制器 -->
-    <div class="fixed bottom-8 right-8 z-40 flex flex-col items-center justify-end min-h-[120px]">
-        <div id="scroll-indicator" class="flex flex-col items-center gap-4 transition-all duration-500 opacity-60">
-            <span class="vertical-text text-[9px] text-[#888888] font-bold tracking-[0.4em]">SCROLL DOWN</span>
-            <div class="w-px h-10 bg-[#bbbbbb]"></div>
+    <!-- 05 Contact -->
+    <section id="contact" class="band contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-no">05</span>
+          <span class="sec-en en" id="contact-en">Contact</span>
+          <span class="sec-jp" id="contact-jp" aria-hidden="true">連絡</span>
         </div>
-        <button id="back-to-top" onclick="scrollToTop()" class="absolute bottom-0 w-11 h-11 bg-white border border-[#dddddd] text-minimal-accent flex items-center justify-center transition-all duration-500 shadow-btn hover:bg-[#f8f8f8] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] opacity-0 pointer-events-none">
-            <span class="text-xl font-light leading-none mb-0.5">&uarr;</span>
-        </button>
-    </div>
-
-    <footer class="py-12 text-center text-[11px] text-minimal-gray border-t border-minimal-border bg-minimal-lightgray">
-        <p class="font-medium tracking-widest cursor-pointer select-none" ondblclick="openPasswordModal()">&copy; 2026 JOHNSON YAU.</p>
-    </footer>
-
-    <!-- Password Prompt Modal -->
-    <div id="password-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-white border border-minimal-accent rounded-none max-w-sm w-full p-8 relative shadow-hard text-center">
-            <h3 class="text-lg font-bold text-minimal-accent mb-4 border-b border-minimal-border pb-2">系統登入</h3>
-            <form onsubmit="verifyPassword(event)" class="space-y-4">
-                <input type="password" id="admin-password-input" placeholder="輸入密碼" required class="w-full px-4 py-3 bg-minimal-lightgray border border-minimal-border text-minimal-accent text-sm focus:border-minimal-accent outline-none text-center transition">
-                <div class="flex space-x-3">
-                    <button type="button" onclick="closePasswordModal()" class="w-1/2 py-2.5 bg-white text-minimal-accent font-medium border border-minimal-border hover:bg-minimal-lightgray transition shadow-hard">取消</button>
-                    <button type="submit" class="w-1/2 py-2.5 bg-minimal-accent text-white font-medium border border-minimal-accent hover:bg-gray-800 transition shadow-hard">確認登入</button>
-                </div>
-            </form>
+        <h2 class="contact-title" id="contact-h">歡迎聯絡</h2>
+        <p class="sec-intro" id="contact-intro" style="margin:20px 0 0"></p>
+        <div class="mail-row">
+          <a class="mail-link" id="contact-mail" href="mailto:johnson0661@gmail.com">johnson0661@gmail.com</a>
+          <button type="button" class="copy-btn" id="copy-mail">複製電郵地址</button>
         </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot-inner">
+      <span class="foot-brand">
+        <img src="logo.png" alt="" width="18" height="18">
+        <span id="foot-left">© 2026 Johnson Yau — Multimedia Design × IP Localization</span>
+      </span>
+      <span id="foot-right">Hong Kong</span>
     </div>
+  </footer>
 
-    <!-- Admin Modal -->
-    <div id="admin-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-white border border-minimal-accent rounded-none max-w-5xl w-full p-8 relative max-h-[95vh] overflow-y-auto shadow-hard">
-            <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 border-b border-minimal-border pb-4 gap-4 pr-12">
-                <h3 class="text-xl font-bold text-minimal-accent flex items-center"><i class="fa-solid fa-cloud text-minimal-gray mr-3"></i> 雲端管理中心</h3>
-                <div class="flex flex-wrap gap-2 items-center font-medium tracking-wider">
-                    <button onclick="switchAdminTab('projects')" id="tab-projects-btn" class="px-4 py-2 bg-minimal-accent text-white border border-minimal-accent transition shadow-hard text-xs">精選專案</button>
-                    <button onclick="switchAdminTab('translations')" id="tab-trans-btn" class="px-4 py-2 bg-white text-minimal-gray border border-minimal-border hover:text-minimal-accent transition text-xs">電影翻譯紀錄</button>
-                    <button onclick="switchAdminTab('about')" id="tab-about-btn" class="px-4 py-2 bg-white text-minimal-gray border border-minimal-border hover:text-minimal-accent transition text-xs">關於我</button>
-                    <button onclick="exportDataJS()" class="px-4 py-2 bg-white text-minimal-accent border border-minimal-accent hover:bg-minimal-accent hover:text-white transition text-xs shadow-hard"><i class="fa-solid fa-download mr-1"></i> 備份資料</button>
-                    <button onclick="adminLogout()" class="px-4 py-2 bg-[#ffdfdf] text-red-600 border border-red-300 hover:bg-red-600 hover:text-white transition text-xs shadow-hard"><i class="fa-solid fa-right-from-bracket mr-1"></i> 登出</button>
-                </div>
-            </div>
-            <button onclick="toggleAdminModal(false)" class="absolute top-6 right-6 text-minimal-accent w-10 h-10 bg-white border border-minimal-border flex items-center justify-center transition shadow-hard hover:bg-minimal-accent hover:text-white">
-                <i class="fa-solid fa-xmark text-sm"></i>
-            </button>
+  <button type="button" class="to-top" id="to-top" aria-label="回到頂部">↑</button>
 
-            <!-- 專案管理面板 -->
-            <div id="admin-projects-panel" class="space-y-4 text-minimal-accent">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex flex-wrap gap-2 text-xs font-medium" id="admin-proj-filter-btns">
-                        <button onclick="filterAdminProjects('all', this)" class="admin-filter-btn px-4 py-1.5 bg-minimal-accent text-white border border-minimal-accent transition shadow-hard">全部</button>
-                        <button onclick="filterAdminProjects('字體設計', this)" class="admin-filter-btn px-4 py-1.5 bg-white text-minimal-gray border border-minimal-border hover:text-minimal-accent transition">字體設計</button>
-                        <button onclick="filterAdminProjects('展覽', this)" class="admin-filter-btn px-4 py-1.5 bg-white text-minimal-gray border border-minimal-border hover:text-minimal-accent transition">展覽</button>
-                        <button onclick="filterAdminProjects('快閃店', this)" class="admin-filter-btn px-4 py-1.5 bg-white text-minimal-gray border border-minimal-border hover:text-minimal-accent transition">快閃店</button>
-                        <button onclick="filterAdminProjects('包裝設計', this)" class="admin-filter-btn px-4 py-1.5 bg-white text-minimal-gray border border-minimal-border hover:text-minimal-accent transition">包裝設計</button>
-                        <button onclick="filterAdminProjects('周邊設計', this)" class="admin-filter-btn px-4 py-1.5 bg-white text-minimal-gray border border-minimal-border hover:text-minimal-accent transition">周邊設計</button>
-                        <button onclick="filterAdminProjects('影片剪接', this)" class="admin-filter-btn px-4 py-1.5 bg-white text-minimal-gray border border-minimal-border hover:text-minimal-accent transition">影片剪接</button>
-                        <button onclick="filterAdminProjects('其他', this)" class="admin-filter-btn px-4 py-1.5 bg-white text-minimal-gray border border-minimal-border hover:text-minimal-accent transition">其他</button>
-                    </div>
-                    <button type="button" onclick="openNewProjectModal()" class="px-4 py-2 bg-minimal-accent text-white border border-minimal-accent font-medium text-xs hover:bg-gray-800 transition shadow-hard flex items-center shrink-0">
-                        <i class="fa-solid fa-plus mr-1.5"></i> 新增專案
-                    </button>
-                </div>
-                <div id="admin-project-list" class="space-y-3 min-h-[300px] mt-6"></div>
-                <div id="admin-project-pagination" class="flex items-center justify-between pt-6 border-t border-minimal-border text-xs text-minimal-gray font-medium">
-                    <button onclick="prevAdminProjPage()" class="px-4 py-2 bg-white border border-minimal-border hover:bg-minimal-accent hover:text-white transition shadow-hard">上一頁</button>
-                    <span id="admin-project-page-indicator" class="px-4 py-2 bg-minimal-lightgray border border-minimal-border">1 / 1</span>
-                    <button onclick="nextAdminProjPage()" class="px-4 py-2 bg-white border border-minimal-border hover:bg-minimal-accent hover:text-white transition shadow-hard">下一頁</button>
-                </div>
-            </div>
-
-            <!-- 電影翻譯管理面板 -->
-            <div id="admin-trans-panel" class="space-y-4 text-minimal-accent hidden">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex items-center space-x-2 font-medium text-xs">
-                        <span class="text-minimal-gray"><i class="fa-solid fa-filter mr-1"></i> 篩選年份:</span>
-                        <select id="admin-year-filter" onchange="adminTransPageIndex=0; renderAdminTransLists()" class="px-3 py-1.5 bg-white text-minimal-accent border border-minimal-border outline-none transition shadow-hard">
-                            <option value="all">全部年份</option>
-                        </select>
-                    </div>
-                    <button type="button" onclick="openNewTransModal()" class="px-4 py-2 bg-minimal-accent text-white border border-minimal-accent font-medium text-xs hover:bg-gray-800 transition shadow-hard flex items-center shrink-0">
-                        <i class="fa-solid fa-plus mr-1.5"></i> 新增紀錄
-                    </button>
-                </div>
-                <div id="admin-trans-list" class="space-y-3 min-h-[300px] mt-6"></div>
-                <div id="admin-trans-pagination" class="flex items-center justify-between pt-6 border-t border-minimal-border text-xs text-minimal-gray font-medium">
-                    <button onclick="prevAdminTransPage()" class="px-4 py-2 bg-white border border-minimal-border hover:bg-minimal-accent hover:text-white transition shadow-hard">上一頁</button>
-                    <span id="admin-trans-page-indicator" class="px-4 py-2 bg-minimal-lightgray border border-minimal-border">1 / 1</span>
-                    <button onclick="nextAdminTransPage()" class="px-4 py-2 bg-white border border-minimal-border hover:bg-minimal-accent hover:text-white transition shadow-hard">下一頁</button>
-                </div>
-            </div>
-
-            <!-- 關於我管理面板 -->
-            <div id="admin-about-panel" class="space-y-6 text-minimal-accent hidden">
-                <form onsubmit="saveAbout(event)" class="space-y-4 text-xs font-medium">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div>
-                            <label class="block text-minimal-gray mb-2 tracking-widest">繁體中文</label>
-                            <textarea id="about-zh" rows="8" required class="w-full px-4 py-3 bg-minimal-lightgray border border-minimal-border text-minimal-accent focus:border-minimal-accent outline-none resize-none transition shadow-hard"></textarea>
-                        </div>
-                        <div>
-                            <label class="block text-minimal-gray mb-2 tracking-widest">ENGLISH</label>
-                            <textarea id="about-en" rows="8" required class="w-full px-4 py-3 bg-minimal-lightgray border border-minimal-border text-minimal-accent focus:border-minimal-accent outline-none resize-none transition shadow-hard"></textarea>
-                        </div>
-                        <div>
-                            <label class="block text-minimal-gray mb-2 tracking-widest">日本語</label>
-                            <textarea id="about-ja" rows="8" required class="w-full px-4 py-3 bg-minimal-lightgray border border-minimal-border text-minimal-accent focus:border-minimal-accent outline-none resize-none transition shadow-hard"></textarea>
-                        </div>
-                    </div>
-                    <div class="pt-6 flex justify-end border-t border-minimal-border">
-                        <button type="submit" class="px-8 py-2.5 bg-minimal-accent text-white border border-minimal-accent hover:bg-gray-800 transition shadow-hard text-sm">儲存變更</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Edit Project Modal -->
-    <div id="edit-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-white border border-minimal-accent rounded-none max-w-2xl w-full p-8 relative max-h-[90vh] overflow-y-auto shadow-hard text-minimal-accent">
-            <button onclick="closeEditModal()" class="absolute top-6 right-6 text-minimal-accent w-10 h-10 bg-white border border-minimal-border flex items-center justify-center transition shadow-hard hover:bg-minimal-accent hover:text-white z-10">
-                <i class="fa-solid fa-xmark text-sm"></i>
-            </button>
-            <h3 id="edit-modal-title" class="text-xl font-bold mb-6 border-b border-minimal-border pb-3">編輯專案</h3>
-            
-            <form id="edit-form" onsubmit="saveProject(event)" class="space-y-6 text-xs font-medium">
-                <input type="hidden" id="edit-id">
-                
-                <div class="p-5 bg-minimal-lightgray border border-minimal-border space-y-4 shadow-hard">
-                    <h4 class="text-minimal-gray tracking-widest mb-3">1. 標題與分類</h4>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div>
-                            <label class="block mb-1">標題 (繁體)</label>
-                            <input type="text" id="edit-title-zh" required class="w-full px-3 py-2 bg-white border border-minimal-border focus:border-minimal-accent outline-none transition">
-                        </div>
-                        <div>
-                            <label class="block mb-1">Title (EN)</label>
-                            <input type="text" id="edit-title-en" required class="w-full px-3 py-2 bg-white border border-minimal-border focus:border-minimal-accent outline-none transition">
-                        </div>
-                        <div>
-                            <label class="block mb-1">タイトル (JA)</label>
-                            <input type="text" id="edit-title-ja" required class="w-full px-3 py-2 bg-white border border-minimal-border focus:border-minimal-accent outline-none transition">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div>
-                            <label class="block mb-1">選擇分類</label>
-                            <select id="edit-cat-zh" onchange="onCategorySelectChange()" required class="w-full px-3 py-2 bg-white border border-minimal-border focus:border-minimal-accent outline-none transition">
-                                <option value="字體設計">字體設計</option>
-                                <option value="展覽">展覽</option>
-                                <option value="快閃店">快閃店</option>
-                                <option value="包裝設計">包裝設計</option>
-                                <option value="周邊設計">周邊設計</option>
-                                <option value="影片剪接">影片剪接</option>
-                                <option value="其他">其他</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-minimal-gray mb-1">Category (EN)</label>
-                            <input type="text" id="edit-cat-en" readonly required class="w-full px-3 py-2 bg-gray-200 border border-minimal-border text-minimal-gray outline-none cursor-not-allowed">
-                        </div>
-                        <div>
-                            <label class="block text-minimal-gray mb-1">カテゴリ (JA)</label>
-                            <input type="text" id="edit-cat-ja" readonly required class="w-full px-3 py-2 bg-gray-200 border border-minimal-border text-minimal-gray outline-none cursor-not-allowed">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="p-5 bg-minimal-lightgray border border-minimal-border space-y-4 shadow-hard">
-                    <h4 class="text-minimal-gray tracking-widest mb-3">2. 媒體素材</h4>
-                    <div class="flex gap-4 items-end">
-                        <div class="flex-grow">
-                            <label class="block mb-1">主圖圖片路徑</label>
-                            <input type="text" id="edit-image" required oninput="previewAdminImage('edit-image', 'preview-main', 'preview-main-icon')" class="w-full px-4 py-2.5 bg-white border border-minimal-border focus:border-minimal-accent outline-none transition">
-                        </div>
-                        <div class="shrink-0 w-16 h-12 bg-white border border-minimal-border overflow-hidden flex items-center justify-center shadow-hard">
-                            <img id="preview-main" src="" class="max-w-full max-h-full object-cover hidden">
-                            <i id="preview-main-icon" class="fa-regular fa-image text-minimal-gray"></i>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block mb-1">更多細節圖庫路徑 (逗號隔開)</label>
-                        <input type="text" id="edit-gallery" placeholder="image/a.jpg, image/b.jpg" class="w-full px-4 py-2.5 bg-white border border-minimal-border focus:border-minimal-accent outline-none transition">
-                    </div>
-                    <div>
-                        <label class="block mb-1">YouTube 連結 (選填)</label>
-                        <input type="text" id="edit-youtube" placeholder="https://youtu.be/..." class="w-full px-4 py-2.5 bg-white border border-minimal-border focus:border-minimal-accent outline-none transition">
-                    </div>
-                </div>
-
-                <div class="p-5 bg-minimal-lightgray border border-minimal-border space-y-4 shadow-hard">
-                    <h4 class="text-minimal-gray tracking-widest mb-3">3. 專案詳情</h4>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div>
-                            <label class="block mb-1">簡介 (繁體)</label>
-                            <textarea id="edit-desc-zh" rows="4" required class="w-full px-3 py-2 bg-white border border-minimal-border focus:border-minimal-accent outline-none resize-none transition"></textarea>
-                        </div>
-                        <div>
-                            <label class="block mb-1">Description (EN)</label>
-                            <textarea id="edit-desc-en" rows="4" required class="w-full px-3 py-2 bg-white border border-minimal-border focus:border-minimal-accent outline-none resize-none transition"></textarea>
-                        </div>
-                        <div>
-                            <label class="block mb-1">説明 (JA)</label>
-                            <textarea id="edit-desc-ja" rows="4" required class="w-full px-3 py-2 bg-white border border-minimal-border focus:border-minimal-accent outline-none resize-none transition"></textarea>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex space-x-4 pt-4 border-t border-minimal-border">
-                    <button type="button" onclick="closeEditModal()" class="w-1/3 py-2.5 bg-white text-minimal-accent border border-minimal-border hover:bg-minimal-lightgray transition shadow-hard">取消</button>
-                    <button type="submit" class="w-2/3 py-2.5 bg-minimal-accent text-white border border-minimal-accent hover:bg-gray-800 transition shadow-hard">儲存</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Edit Translation Modal -->
-    <div id="trans-edit-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-white border border-minimal-accent rounded-none max-w-lg w-full p-8 relative max-h-[90vh] overflow-y-auto shadow-hard text-minimal-accent">
-            <button onclick="closeTransEditModal()" class="absolute top-6 right-6 text-minimal-accent w-10 h-10 bg-white border border-minimal-border flex items-center justify-center transition shadow-hard hover:bg-minimal-accent hover:text-white">
-                <i class="fa-solid fa-xmark text-sm"></i>
-            </button>
-            <h3 id="trans-modal-title" class="text-xl font-bold mb-6 border-b border-minimal-border pb-3">編輯電影翻譯</h3>
-            <form onsubmit="saveTranslation(event)" class="space-y-6 text-xs font-medium">
-                <input type="hidden" id="trans-edit-id">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div>
-                        <label class="block mb-1">名稱 (繁體)</label>
-                        <input type="text" id="trans-title-zh" required class="w-full px-3 py-2 bg-minimal-lightgray border border-minimal-border focus:border-minimal-accent outline-none transition">
-                    </div>
-                    <div>
-                        <label class="block mb-1">Title (EN)</label>
-                        <input type="text" id="trans-title-en" required class="w-full px-3 py-2 bg-minimal-lightgray border border-minimal-border focus:border-minimal-accent outline-none transition">
-                    </div>
-                    <div>
-                        <label class="block mb-1">タイトル (JA)</label>
-                        <input type="text" id="trans-title-ja" required class="w-full px-3 py-2 bg-minimal-lightgray border border-minimal-border focus:border-minimal-accent outline-none transition">
-                    </div>
-                </div>
-                <div>
-                    <label class="block mb-1">上映年份</label>
-                    <input type="text" id="trans-edit-year" required class="w-full px-4 py-2 bg-minimal-lightgray border border-minimal-border focus:border-minimal-accent outline-none transition">
-                </div>
-                
-                <div class="flex gap-4 items-end">
-                    <div class="flex-grow">
-                        <label class="block mb-1">海報圖片路徑</label>
-                        <input type="text" id="trans-edit-image" required oninput="previewAdminImage('trans-edit-image', 'preview-trans', 'preview-trans-icon')" class="w-full px-4 py-2 bg-minimal-lightgray border border-minimal-border focus:border-minimal-accent outline-none transition">
-                    </div>
-                    <div class="shrink-0 w-12 h-16 bg-white border border-minimal-border overflow-hidden flex items-center justify-center shadow-hard">
-                        <img id="preview-trans" src="" class="max-w-full max-h-full object-cover hidden">
-                        <i id="preview-trans-icon" class="fa-regular fa-image text-minimal-gray"></i>
-                    </div>
-                </div>
-
-                <div class="flex space-x-4 pt-4 border-t border-minimal-border">
-                    <button type="button" onclick="closeTransEditModal()" class="w-1/3 py-2.5 bg-white text-minimal-accent border border-minimal-border hover:bg-minimal-lightgray transition shadow-hard">取消</button>
-                    <button type="submit" class="w-2/3 py-2.5 bg-minimal-accent text-white border border-minimal-accent hover:bg-gray-800 transition shadow-hard">儲存</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Script Logic -->
-    <script>
-        // ==========================================
-        // 全域防呆：3.5 秒後強制解鎖 Loading，保證永不卡住
-        // ==========================================
-        setTimeout(() => {
-            const overlay = document.getElementById('intro-overlay');
-            if (overlay) overlay.remove();
-        }, 3500);
-
-        // ==========================================
-        // 1. Firebase 初始化與管理員設定
-        // ==========================================
-        const firebaseConfig = {
-            apiKey: "AIzaSyBjpDZAYRiTgr_-N1rw862cdzGHy_fJ6qM",
-            authDomain: "johnsonportfolio-1262d.firebaseapp.com",
-            projectId: "johnsonportfolio-1262d",
-            storageBucket: "johnsonportfolio-1262d.firebasestorage.app",
-            messagingSenderId: "656225433263",
-            appId: "1:656225433263:web:545e29b1b5ec71c737065a"
-        };
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.firestore();
-
-        const ADMIN_PASSWORD = 'johnson2026';
-        let isAdminAuthenticated = false;
-
-        // 語系與翻譯文字
-        const langs = ['zh', 'en', 'ja'];
-        let currentLangIndex = 0;
-
-        const langMap = {
-            zh: {
-                siteTitle: "Johnson Yau | 多媒體設計與創意作品集",
-                navWorks: "精選專案",
-                navTrans: "電影翻譯紀錄",
-                navAbout: "關於我",
-                heroTag: "IP LOCALIZATION & MULTIMEDIA DESIGN",
-                heroTitle: "視覺的凝練，<br><span class=\"text-minimal-gray\">語意的延伸</span>",
-                heroDesc: "融合設計美學與語文敏銳度，服務包括日本 IP 物料、品牌字型改編、<br class=\"hidden md:inline\">快閃店展覽與院線動畫字幕。",
-                btnWorks: "探索作品",
-                btnTrans: "電影翻譯紀錄",
-                worksSub: "Selected Projects",
-                worksHeading: "專案分類",
-                aboutSub: "About Me & Contact",
-                aboutTitle: "自我介紹・聯絡方式",
-                transHeading: "電影翻譯紀錄",
-                transDesc: "日語院線字幕 · 日本動漫 IP 本地化",
-                categories: {
-                    featured: "精選作品",
-                    type: "字體設計",
-                    exhibition: "展覽",
-                    popup: "快閃店",
-                    pkg: "包裝設計",
-                    merch: "周邊設計",
-                    video: "影片剪接",
-                    other: "其他"
-                }
-            },
-            en: {
-                siteTitle: "Johnson Yau | Multimedia Design & Creative Portfolio",
-                navWorks: "Selected Works",
-                navTrans: "Film Subtitles",
-                navAbout: "About Me",
-                heroTag: "IP LOCALIZATION & MULTIMEDIA DESIGN",
-                heroTitle: "Distilling Vision,<br><span class=\"text-minimal-gray\">Expanding Meaning.</span>",
-                heroDesc: "Bridging visual aesthetics and linguistic nuance — specializing in Japanese IP licensing,<br class=\"hidden md:inline\">typeface localization, pop-up exhibitions, and film subtitling.",
-                btnWorks: "Explore Works",
-                btnTrans: "Film Subtitles",
-                worksSub: "Selected Projects",
-                worksHeading: "Project Categories",
-                aboutSub: "About Me & Contact",
-                aboutTitle: "About Me & Contact",
-                transHeading: "Film Subtitles Archive",
-                transDesc: "Japanese Film Subtitles · Anime IP Localization",
-                categories: {
-                    featured: "Featured Works",
-                    type: "Typography",
-                    exhibition: "Exhibition",
-                    popup: "Pop-up Store",
-                    pkg: "Packaging",
-                    merch: "Merchandise",
-                    video: "Video Editing",
-                    other: "Others"
-                }
-            },
-            ja: {
-                siteTitle: "Johnson Yau | マルチメディアデザイン・制作実績",
-                navWorks: "プロジェクト",
-                navTrans: "映画字幕翻訳",
-                navAbout: "自己紹介",
-                heroTag: "IP LOCALIZATION & MULTIMEDIA DESIGN",
-                heroTitle: "視覚の凝縮、<br><span class=\"text-minimal-gray\">語義の共鳴</span>",
-                heroDesc: "デザイン美学と言語の感性を融合し、日本アニメ・マンガIPのプロモーション、<br class=\"hidden md:inline\">フォントローカライズ、ポップアップ展示企画、劇場版アニメ字幕翻訳に注力しています。",
-                btnWorks: "作品を見る",
-                btnTrans: "字幕翻訳実績",
-                worksSub: "Selected Projects",
-                worksHeading: "プロジェクトカテゴリー",
-                aboutSub: "About Me & Contact",
-                aboutTitle: "自己紹介・お問い合わせ",
-                transHeading: "映画字幕翻訳実績",
-                transDesc: "劇場版日本語字幕 · アニメIPローカライズ",
-                categories: {
-                    featured: "注目作品",
-                    type: "文字デザイン",
-                    exhibition: "展示",
-                    popup: "ポップアップストア",
-                    pkg: "パッケージデザイン",
-                    merch: "グッズデザイン",
-                    video: "映像編集",
-                    other: "その他"
-                }
-            }
-        };
-
-        let aboutData = {
-            zh: "專注於日本動漫 IP 授權宣傳物料、Typeface 本地化、Pop-up Store 展覽規劃、實體包裝與日文字幕電影翻譯。",
-            en: "Focused on Japanese anime IP licensing promotions, typography localization, pop-up exhibitions, packaging design, and Japanese subtitle translation.",
-            ja: "日本のアニメ・マンガIPの宣伝資料、ロゴのローカライズ、ポップアップストアの展示企画、パッケージデザイン、および日本語字幕付き映画の翻訳に注力しています。"
-        };
-
-        function getLocalized(val) {
-            if (!val) return '';
-            if (typeof val === 'object') {
-                const langKey = langs[currentLangIndex] || 'zh';
-                return val[langKey] || val.zh || val.en || Object.values(val)[0] || '';
-            }
-            return val;
-        }
-
-        // ==========================================
-        // 2. 作品集與電影翻譯狀態
-        // ==========================================
-        let projects = [];
-        let currentFilter = 'featured';
-        let currentPageIndex = 0;
-        const itemsPerPage = 8;
-
-        let translations = [];
-        let transPageIndex = 0;
-        const transItemsPerPage = 12;
-
-        let adminProjPageIndex = 0;
-        const adminProjItemsPerPage = 6;
-        let adminCurrentFilter = 'all';
-
-        let adminTransPageIndex = 0;
-        const adminTransItemsPerPage = 6;
-
-        const fallbackTranslations = [
-            { title: { zh: "假面騎士 555 20th PARADISE REGAINED", en: "Masked Rider 555 20th PARADISE REGAINED", ja: "仮面ライダー555 20th パラダイス・リゲインド" }, year: "2024", type: "日文字幕 ➔ 繁體中文", image: "https://johnson0661-lang.github.io/johnsonyau_design/assets/images/movies/faiz.jpg" },
-            { title: { zh: "假面騎士 THE WINTER MOVIE 歌查德與極狐", en: "Kamen Rider The Winter Movie Gotchard & Geats", ja: "仮面ライダー THE WINTER MOVIE ガッチャード＆ギーツ" }, year: "2023", type: "日文字幕 ➔ 繁體中文", image: "" },
-            { title: { zh: "少女與戰車 最終章 第4話", en: "Girls und Panzer das Finale: Part 4", ja: "ガールズ＆パンツァー 最終章 第4話" }, year: "2023", type: "日文字幕 ➔ 繁體中文", image: "" },
-            { title: { zh: "新・假面騎士", en: "Shin Masked Rider", ja: "シン・仮面ライダー" }, year: "2023", type: "日文字幕 ➔ 繁體中文", image: "" },
-            { title: { zh: "假面騎士 Geats × Revice Battle Royale", en: "Kamen Rider Geats × Revice Battle Royale", ja: "仮面ライダーギーツ×リバイス MOVIEバトルロワイヤル" }, year: "2022", type: "日文字幕 ➔ 繁體中文", image: "" },
-            { title: { zh: "電影 五等分的新娘", en: "The Quintessential Quintuplets Movie", ja: "映画 五等分の花嫁" }, year: "2022", type: "日文字幕 ➔ 繁體中文", image: "" },
-            { title: { zh: "來自深淵 深沉靈魂的黎明", en: "Made in Abyss: Dawn of the Deep Soul", ja: "劇場版メイドインアビス 深き魂の黎明" }, year: "2020", type: "日文字幕 ➔ 繁體中文", image: "" },
-            { title: { zh: "數碼暴龍 Last Evolution 絆", en: "Digimon Adventure: Last Evolution Kizuna", ja: "デジモンアドベンチャー LAST EVOLUTION 絆" }, year: "2020", type: "日文字幕 ➔ 繁體中文", image: "" },
-            { title: { zh: "為美好的世界獻上祝福！紅傳說", en: "KonoSuba: Legend of Crimson", ja: "この素晴らしい世界に祝福を！紅伝説" }, year: "2019", type: "日文字幕 ➔ 繁體中文", image: "" },
-            { title: { zh: "Fate/stay night [Heaven's Feel] II. lost butterfly", en: "Fate/stay night [Heaven's Feel] II", ja: "劇場版 Fate/stay night [Heaven's Feel] II" }, year: "2019", type: "日文字幕 ➔ 繁體中文", image: "" }
-        ];
-
-        // ==========================================
-        // 3. Loading 動畫控制
-        // ==========================================
-        function initLoader() {
-            const overlay = document.getElementById('intro-overlay');
-            if (!overlay) return;
-
-            setTimeout(() => {
-                overlay.classList.add('fade-out');
-                overlay.addEventListener('transitionend', () => {
-                    overlay.remove();
-                }, { once: true });
-
-                setTimeout(() => {
-                    if (document.getElementById('intro-overlay')) {
-                        overlay.remove();
-                    }
-                }, 800);
-            }, 2000);
-        }
-
-        // ==========================================
-        // 4. 滾動效果與回到頂部
-        // ==========================================
-        function initScrollEffects() {
-            window.addEventListener('scroll', () => {
-                const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-                if (totalHeight > 0) {
-                    const progress = (window.scrollY / totalHeight) * 100;
-                    const bar = document.getElementById('scroll-progress');
-                    if (bar) bar.style.width = `${progress}%`;
-                }
-
-                const scrollY = window.scrollY;
-                const backToTop = document.getElementById('back-to-top');
-                const indicator = document.getElementById('scroll-indicator');
-                if (scrollY > 280) {
-                    if (backToTop) {
-                        backToTop.classList.remove('opacity-0', 'pointer-events-none');
-                        backToTop.classList.add('opacity-100', 'pointer-events-auto');
-                    }
-                    if (indicator) {
-                        indicator.classList.remove('opacity-60');
-                        indicator.classList.add('opacity-0');
-                    }
-                } else {
-                    if (backToTop) {
-                        backToTop.classList.add('opacity-0', 'pointer-events-none');
-                        backToTop.classList.remove('opacity-100', 'pointer-events-auto');
-                    }
-                    if (indicator) {
-                        indicator.classList.add('opacity-60');
-                        indicator.classList.remove('opacity-0');
-                    }
-                }
-            });
-
-            const revealObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    }
-                });
-            }, {
-                threshold: 0.05,
-                rootMargin: '0px 0px -40px 0px'
-            });
-
-            document.querySelectorAll('.reveal-up').forEach(el => revealObserver.observe(el));
-        }
-
-        function scrollToTop() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // ==========================================
-        // 5. 語言切換（8 個分類按鈕三語切換）
-        // ==========================================
-        function switchLanguage() {
-            currentLangIndex = (currentLangIndex + 1) % langs.length;
-            const langKey = langs[currentLangIndex];
-            const nextLang = langs[(currentLangIndex + 1) % langs.length].toUpperCase();
-
-            const langBtn = document.getElementById('lang-btn');
-            if (langBtn) langBtn.textContent = nextLang;
-
-            const t = langMap[langKey] || langMap.zh;
-            document.title = t.siteTitle;
-
-            document.querySelectorAll('.nav-works').forEach(el => el.textContent = t.navWorks);
-            document.querySelectorAll('.nav-trans').forEach(el => el.textContent = t.navTrans);
-            document.querySelectorAll('.nav-about').forEach(el => el.textContent = t.navAbout);
-
-            const heroTag = document.querySelector('.hero-tag');
-            if (heroTag) heroTag.textContent = t.heroTag;
-            const heroTitle = document.querySelector('.hero-title');
-            if (heroTitle) heroTitle.innerHTML = t.heroTitle;
-            const heroDesc = document.querySelector('.hero-desc');
-            if (heroDesc) heroDesc.innerHTML = t.heroDesc;
-            const btnWorks = document.querySelector('.btn-works');
-            if (btnWorks) btnWorks.textContent = t.btnWorks;
-            const btnTrans = document.querySelector('.btn-trans');
-            if (btnTrans) btnTrans.textContent = t.btnTrans;
-
-            const worksHeading = document.getElementById('works-heading');
-            if (worksHeading) worksHeading.textContent = t.worksHeading;
-
-            // 8 個分類按鈕即時翻譯
-            const cats = t.categories;
-            if (cats) {
-                const bFeatured = document.getElementById('btn-featured'); if (bFeatured) bFeatured.textContent = cats.featured;
-                const bType = document.getElementById('btn-type');         if (bType) bType.textContent = cats.type;
-                const bExhib = document.getElementById('btn-exhibition');  if (bExhib) bExhib.textContent = cats.exhibition;
-                const bPopup = document.getElementById('btn-popup');       if (bPopup) bPopup.textContent = cats.popup;
-                const bPkg = document.getElementById('btn-pkg');           if (bPkg) bPkg.textContent = cats.pkg;
-                const bMerch = document.getElementById('btn-merch');       if (bMerch) bMerch.textContent = cats.merch;
-                const bVideo = document.getElementById('btn-video');       if (bVideo) bVideo.textContent = cats.video;
-                const bOther = document.getElementById('btn-other');       if (bOther) bOther.textContent = cats.other;
-            }
-
-            const transHeading = document.getElementById('trans-heading');
-            if (transHeading) transHeading.textContent = t.transHeading;
-            const transDesc = document.getElementById('trans-desc');
-            if (transDesc) transDesc.textContent = t.transDesc;
-
-            const aboutTitle = document.getElementById('about-title');
-            if (aboutTitle) aboutTitle.textContent = t.aboutTitle;
-
-            renderProjects();
-            renderTranslations();
-            renderAbout();
-        }
-
-        function renderAbout() {
-            const descEl = document.getElementById('about-desc');
-            if (!descEl) return;
-            const langKey = langs[currentLangIndex] || 'zh';
-            const text = aboutData[langKey] || aboutData.zh || '';
-            descEl.innerHTML = text.split('\n').filter(p => p.trim()).map(p => `<p>${p}</p>`).join('') || `<p>${text}</p>`;
-
-            const zhInput = document.getElementById('about-zh');
-            const enInput = document.getElementById('about-en');
-            const jaInput = document.getElementById('about-ja');
-            if (zhInput && !zhInput.value) zhInput.value = aboutData.zh || '';
-            if (enInput && !enInput.value) enInput.value = aboutData.en || '';
-            if (jaInput && !jaInput.value) jaInput.value = aboutData.ja || '';
-        }
-
-        // ==========================================
-        // 6. 電影翻譯：清單渲染與懸浮海報預覽
-        // ==========================================
-        function renderTranslations() {
-            const container = document.getElementById('translation-list');
-            const preview = document.getElementById('movie-preview');
-            const transControls = document.getElementById('trans-pagination-controls');
-            if (!container) return;
-
-            const data = (translations && translations.length > 0) ? translations : fallbackTranslations;
-            const totalPages = Math.ceil(data.length / transItemsPerPage) || 1;
-
-            if (transPageIndex >= totalPages) transPageIndex = 0;
-            if (transPageIndex < 0) transPageIndex = totalPages - 1;
-
-            if (transControls) {
-                if (data.length > transItemsPerPage) {
-                    transControls.classList.remove('hidden');
-                    transControls.classList.add('flex');
-                    const indicator = document.getElementById('trans-page-indicator');
-                    if (indicator) indicator.textContent = `${transPageIndex + 1} / ${totalPages}`;
-                } else {
-                    transControls.classList.add('hidden');
-                    transControls.classList.remove('flex');
-                }
-            }
-
-            const startIdx = transPageIndex * transItemsPerPage;
-            const pageItems = data.slice(startIdx, startIdx + transItemsPerPage);
-
-            container.innerHTML = pageItems.map(item => {
-                const title = getLocalized(item.title);
-                const poster = item.image || 'https://via.placeholder.com/400x600?text=' + encodeURIComponent(title);
-                const typeText = item.type || '日文字幕 ➔ 繁體中文';
-                const yearText = item.year || '—';
-
-                return `
-                    <div class="movie-item group py-4 px-3 flex flex-col md:flex-row md:items-center justify-between cursor-pointer hover:bg-black/5 transition-colors relative"
-                         data-poster="${poster}">
-                        <div class="flex items-start md:items-center gap-4">
-                            <span class="text-xs font-mono text-minimal-gray w-12">${yearText}</span>
-                            <div>
-                                <h4 class="text-sm md:text-base font-semibold text-minimal-accent group-hover:translate-x-1 transition-transform">
-                                    ${title}
-                                </h4>
-                                <p class="text-xs text-minimal-gray font-light mt-0.5 md:hidden">
-                                    ${typeText}
-                                </p>
-                            </div>
-                        </div>
-                        
-                        <div class="hidden md:flex items-center gap-6">
-                            <span class="text-xs font-mono text-minimal-gray">${typeText}</span>
-                            <span class="text-xs text-minimal-accent opacity-0 group-hover:opacity-100 transition-opacity font-mono">VIEW ↗</span>
-                        </div>
-
-                        <div class="mt-3 md:hidden flex items-center gap-3">
-                            <img src="${poster}" class="w-12 h-16 object-cover rounded border border-minimal-border shadow-sm" alt="${title}" onerror="this.style.display='none'">
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            if (preview) {
-                container.querySelectorAll('.movie-item').forEach(row => {
-                    row.addEventListener('mouseenter', () => {
-                        const posterUrl = row.getAttribute('data-poster');
-                        if (posterUrl) {
-                            preview.style.backgroundImage = `url('${posterUrl}')`;
-                            preview.classList.add('is-visible');
-                        }
-                    });
-
-                    row.addEventListener('mousemove', (e) => {
-                        preview.style.left = `${e.clientX + 130}px`;
-                        preview.style.top = `${e.clientY}px`;
-                    });
-
-                    row.addEventListener('mouseleave', () => {
-                        preview.classList.remove('is-visible');
-                    });
-                });
-            }
-        }
-
-        // ==========================================
-        // 7. 作品集渲染、分類篩選與分頁
-        // ==========================================
-        function filterProjects(category, btn) {
-            currentFilter = category;
-            currentPageIndex = 0;
-            document.querySelectorAll('#filter-buttons .filter-btn').forEach(b => {
-                b.classList.remove('active', 'bg-minimal-accent', 'text-white');
-                b.classList.add('bg-white', 'text-minimal-gray');
-            });
-            if (btn) {
-                btn.classList.add('active', 'bg-minimal-accent', 'text-white');
-                btn.classList.remove('bg-white', 'text-minimal-gray');
-            }
-            renderProjects();
-        }
-
-        function getFilteredProjects() {
-            if (!projects || projects.length === 0) return [];
-            if (currentFilter === 'all') return projects;
-            if (currentFilter === 'featured') {
-                const featured = projects.filter(p => p.featured === true || p.isFeatured === true);
-                return featured.length > 0 ? featured : projects;
-            }
-            return projects.filter(p => {
-                const catZh = typeof p.category === 'object' ? (p.category.zh || '') : (p.category || '');
-                const catEn = typeof p.category === 'object' ? (p.category.en || '') : '';
-                const catJa = typeof p.category === 'object' ? (p.category.ja || '') : '';
-                return catZh.includes(currentFilter) || catEn.toLowerCase().includes(currentFilter.toLowerCase()) || catJa.includes(currentFilter);
-            });
-        }
-
-        function renderProjects() {
-            const grid = document.getElementById('project-grid');
-            const paginationControls = document.getElementById('pagination-controls');
-            if (!grid) return;
-
-            const langKey = langs[currentLangIndex] || 'zh';
-            const filtered = getFilteredProjects();
-            const totalPages = Math.ceil(filtered.length / itemsPerPage) || 1;
-
-            if (currentPageIndex >= totalPages) currentPageIndex = 0;
-            if (currentPageIndex < 0) currentPageIndex = totalPages - 1;
-
-            if (paginationControls) {
-                if (filtered.length > itemsPerPage) {
-                    paginationControls.classList.remove('hidden');
-                    paginationControls.classList.add('flex');
-                } else {
-                    paginationControls.classList.add('hidden');
-                    paginationControls.classList.remove('flex');
-                }
-            }
-
-            const startIdx = currentPageIndex * itemsPerPage;
-            const pageItems = filtered.slice(startIdx, startIdx + itemsPerPage);
-
-            grid.innerHTML = pageItems.map(p => {
-                const pTitle = getLocalized(p.title);
-                const pCat = getLocalized(p.category);
-
-                return `
-                    <div onclick="location.href='project.html?id=${p.id}&lang=${langKey}'" 
-                         class="spotlight-card group cursor-pointer col-span-1 md:col-span-2 relative">
-                        <div class="crop-mark crop-mark-tl"></div>
-                        <div class="crop-mark crop-mark-tr"></div>
-                        <div class="crop-mark crop-mark-bl"></div>
-                        <div class="crop-mark crop-mark-br"></div>
-                        
-                        <div class="img-container aspect-[16/9] bg-white relative flex items-center justify-center overflow-hidden z-10">
-                            <img src="${p.coverImage || ''}" alt="${pTitle}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <div class="p-4 border-t border-minimal-border flex justify-between items-center bg-white z-10 relative">
-                            <h3 class="font-bold text-minimal-accent group-hover:translate-x-1 transition-transform">${pTitle}</h3>
-                            <span class="text-xs font-mono text-minimal-gray">${pCat}</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function prevPage() {
-            const filtered = getFilteredProjects();
-            const totalPages = Math.ceil(filtered.length / itemsPerPage) || 1;
-            currentPageIndex = (currentPageIndex - 1 + totalPages) % totalPages;
-            renderProjects();
-        }
-
-        function nextPage() {
-            const filtered = getFilteredProjects();
-            const totalPages = Math.ceil(filtered.length / itemsPerPage) || 1;
-            currentPageIndex = (currentPageIndex + 1) % totalPages;
-            renderProjects();
-        }
-
-        // ==========================================
-        // 8. 雲端資料同步 (Firebase Firestore)
-        // ==========================================
-        async function fetchCloudData() {
-            try {
-                if (typeof db !== 'undefined') {
-                    const projSnap = await db.collection('projects').orderBy('order', 'asc').get();
-                    if (!projSnap.empty) {
-                        projects = projSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-                        renderProjects();
-                    }
-
-                    const transSnap = await db.collection('translations').orderBy('year', 'desc').get();
-                    if (!transSnap.empty) {
-                        translations = transSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-                        renderTranslations();
-                    } else {
-                        renderTranslations();
-                    }
-
-                    const aboutSnap = await db.collection('site').doc('about').get();
-                    if (aboutSnap.exists) {
-                        aboutData = { ...aboutData, ...aboutSnap.data() };
-                        renderAbout();
-                    } else {
-                        renderAbout();
-                    }
-                } else {
-                    renderTranslations();
-                    renderAbout();
-                }
-            } catch (err) {
-                console.warn("Firebase 備用模式:", err);
-                renderTranslations();
-                renderAbout();
-            }
-        }
-
-        // ==========================================
-        // 9. 管理員後台控制
-        // ==========================================
-        function showToast(msg, isError = false) {
-            const container = document.getElementById('toast-container');
-            if (!container) return;
-            const toast = document.createElement('div');
-            toast.className = `custom-toast ${isError ? 'error-toast' : ''}`;
-            toast.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i> <span>${msg}</span>`;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.classList.add('toast-leave');
-                setTimeout(() => toast.remove(), 400);
-            }, 2800);
-        }
-
-        function openPasswordModal() {
-            const modal = document.getElementById('password-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                const input = document.getElementById('admin-password-input');
-                if (input) { input.value = ''; input.focus(); }
-            }
-        }
-
-        function closePasswordModal() {
-            const modal = document.getElementById('password-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        function verifyPassword(event) {
-            if (event) event.preventDefault();
-            const input = document.getElementById('admin-password-input');
-            if (input && input.value.trim() === ADMIN_PASSWORD) {
-                isAdminAuthenticated = true;
-                closePasswordModal();
-                toggleAdminModal(true);
-                showToast('登入成功');
-            } else {
-                showToast('密碼錯誤，請重新輸入', true);
-            }
-        }
-
-        function toggleAdminModal(show) {
-            const modal = document.getElementById('admin-modal');
-            if (!modal) return;
-            if (show) {
-                if (!isAdminAuthenticated) { openPasswordModal(); return; }
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                renderAdminProjectsList();
-                renderAdminTransLists();
-            } else {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        function adminLogout() {
-            isAdminAuthenticated = false;
-            toggleAdminModal(false);
-            showToast('已登出管理系統');
-        }
-
-        function switchAdminTab(tabName) {
-            const pPanel = document.getElementById('admin-projects-panel');
-            const tPanel = document.getElementById('admin-trans-panel');
-            const aPanel = document.getElementById('admin-about-panel');
-            const pBtn = document.getElementById('tab-projects-btn');
-            const tBtn = document.getElementById('tab-trans-btn');
-            const aBtn = document.getElementById('tab-about-btn');
-
-            [pPanel, tPanel, aPanel].forEach(p => p && p.classList.add('hidden'));
-            [pBtn, tBtn, aBtn].forEach(b => {
-                if (b) {
-                    b.classList.remove('bg-minimal-accent', 'text-white');
-                    b.classList.add('bg-white', 'text-minimal-gray');
-                }
-            });
-
-            if (tabName === 'projects' && pPanel && pBtn) {
-                pPanel.classList.remove('hidden');
-                pBtn.classList.add('bg-minimal-accent', 'text-white');
-                pBtn.classList.remove('bg-white', 'text-minimal-gray');
-                renderAdminProjectsList();
-            } else if (tabName === 'translations' && tPanel && tBtn) {
-                tPanel.classList.remove('hidden');
-                tBtn.classList.add('bg-minimal-accent', 'text-white');
-                tBtn.classList.remove('bg-white', 'text-minimal-gray');
-                renderAdminTransLists();
-            } else if (tabName === 'about' && aPanel && aBtn) {
-                aPanel.classList.remove('hidden');
-                aBtn.classList.add('bg-minimal-accent', 'text-white');
-                aBtn.classList.remove('bg-white', 'text-minimal-gray');
-            }
-        }
-
-        // 後台專案管理
-        function filterAdminProjects(cat, btn) {
-            adminCurrentFilter = cat;
-            adminProjPageIndex = 0;
-            document.querySelectorAll('#admin-proj-filter-btns .admin-filter-btn').forEach(b => {
-                b.classList.remove('bg-minimal-accent', 'text-white');
-                b.classList.add('bg-white', 'text-minimal-gray');
-            });
-            if (btn) {
-                btn.classList.add('bg-minimal-accent', 'text-white');
-                btn.classList.remove('bg-white', 'text-minimal-gray');
-            }
-            renderAdminProjectsList();
-        }
-
-        function getAdminFilteredProjects() {
-            if (adminCurrentFilter === 'all') return projects;
-            return projects.filter(p => {
-                const cat = typeof p.category === 'object' ? (p.category.zh || '') : (p.category || '');
-                return cat.includes(adminCurrentFilter);
-            });
-        }
-
-        function renderAdminProjectsList() {
-            const listEl = document.getElementById('admin-project-list');
-            const indicator = document.getElementById('admin-project-page-indicator');
-            if (!listEl) return;
-            const filtered = getAdminFilteredProjects();
-            const totalPages = Math.ceil(filtered.length / adminProjItemsPerPage) || 1;
-            if (adminProjPageIndex >= totalPages) adminProjPageIndex = 0;
-            if (indicator) indicator.textContent = `${adminProjPageIndex + 1} / ${totalPages}`;
-
-            const start = adminProjPageIndex * adminProjItemsPerPage;
-            const pageItems = filtered.slice(start, start + adminProjItemsPerPage);
-
-            if (pageItems.length === 0) {
-                listEl.innerHTML = `<div class="p-8 text-center text-minimal-gray">目前沒有專案項目</div>`;
-                return;
-            }
-
-            listEl.innerHTML = pageItems.map(p => {
-                const pTitle = typeof p.title === 'object' ? (p.title.zh || p.title.en) : p.title;
-                const pCat = typeof p.category === 'object' ? (p.category.zh || p.category.en) : p.category;
-                return `
-                    <div class="flex items-center justify-between p-3 bg-minimal-lightgray border border-minimal-border">
-                        <div class="flex items-center gap-3">
-                            <img src="${p.coverImage || ''}" class="w-12 h-12 object-cover border border-minimal-border" onerror="this.src='https://via.placeholder.com/100?text=No+Img'">
-                            <div>
-                                <div class="font-bold text-sm text-minimal-accent">${pTitle}</div>
-                                <div class="text-xs text-minimal-gray font-mono">${pCat}</div>
-                            </div>
-                        </div>
-                        <div class="flex gap-2">
-                            <button onclick="openEditProjectModal('${p.id}')" class="px-3 py-1 bg-white border border-minimal-border text-xs hover:bg-minimal-accent hover:text-white transition">編輯</button>
-                            <button onclick="deleteProject('${p.id}')" class="px-3 py-1 bg-white border border-red-300 text-red-600 text-xs hover:bg-red-600 hover:text-white transition">刪除</button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function prevAdminProjPage() {
-            const filtered = getAdminFilteredProjects();
-            const totalPages = Math.ceil(filtered.length / adminProjItemsPerPage) || 1;
-            adminProjPageIndex = (adminProjPageIndex - 1 + totalPages) % totalPages;
-            renderAdminProjectsList();
-        }
-
-        function nextAdminProjPage() {
-            const filtered = getAdminFilteredProjects();
-            const totalPages = Math.ceil(filtered.length / adminProjItemsPerPage) || 1;
-            adminProjPageIndex = (adminProjPageIndex + 1) % totalPages;
-            renderAdminProjectsList();
-        }
-
-        function openNewProjectModal() {
-            document.getElementById('edit-modal-title').textContent = '新增專案';
-            document.getElementById('edit-id').value = '';
-            document.getElementById('edit-title-zh').value = '';
-            document.getElementById('edit-title-en').value = '';
-            document.getElementById('edit-title-ja').value = '';
-            document.getElementById('edit-cat-zh').value = '字體設計';
-            onCategorySelectChange();
-            document.getElementById('edit-image').value = '';
-            document.getElementById('preview-main').src = '';
-            document.getElementById('preview-main').classList.add('hidden');
-            document.getElementById('preview-main-icon').classList.remove('hidden');
-            document.getElementById('edit-gallery').value = '';
-            document.getElementById('edit-youtube').value = '';
-            document.getElementById('edit-desc-zh').value = '';
-            document.getElementById('edit-desc-en').value = '';
-            document.getElementById('edit-desc-ja').value = '';
-
-            const modal = document.getElementById('edit-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function openEditProjectModal(id) {
-            const p = projects.find(item => item.id === id);
-            if (!p) return;
-            document.getElementById('edit-modal-title').textContent = '編輯專案';
-            document.getElementById('edit-id').value = p.id;
-            document.getElementById('edit-title-zh').value = typeof p.title === 'object' ? (p.title.zh || '') : p.title;
-            document.getElementById('edit-title-en').value = typeof p.title === 'object' ? (p.title.en || '') : '';
-            document.getElementById('edit-title-ja').value = typeof p.title === 'object' ? (p.title.ja || '') : '';
-            
-            const catZh = typeof p.category === 'object' ? (p.category.zh || '字體設計') : (p.category || '字體設計');
-            document.getElementById('edit-cat-zh').value = catZh;
-            onCategorySelectChange();
-
-            document.getElementById('edit-image').value = p.coverImage || '';
-            previewAdminImage('edit-image', 'preview-main', 'preview-main-icon');
-
-            document.getElementById('edit-gallery').value = Array.isArray(p.gallery) ? p.gallery.join(', ') : (p.gallery || '');
-            document.getElementById('edit-youtube').value = p.youtube || '';
-
-            document.getElementById('edit-desc-zh').value = typeof p.description === 'object' ? (p.description.zh || '') : (p.description || '');
-            document.getElementById('edit-desc-en').value = typeof p.description === 'object' ? (p.description.en || '') : '';
-            document.getElementById('edit-desc-ja').value = typeof p.description === 'object' ? (p.description.ja || '') : '';
-
-            const modal = document.getElementById('edit-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeEditModal() {
-            const modal = document.getElementById('edit-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        async function saveProject(event) {
-            if (event) event.preventDefault();
-            const id = document.getElementById('edit-id').value;
-            const projectData = {
-                title: {
-                    zh: document.getElementById('edit-title-zh').value.trim(),
-                    en: document.getElementById('edit-title-en').value.trim(),
-                    ja: document.getElementById('edit-title-ja').value.trim()
-                },
-                category: {
-                    zh: document.getElementById('edit-cat-zh').value.trim(),
-                    en: document.getElementById('edit-cat-en').value.trim(),
-                    ja: document.getElementById('edit-cat-ja').value.trim()
-                },
-                coverImage: document.getElementById('edit-image').value.trim(),
-                gallery: document.getElementById('edit-gallery').value.split(',').map(s => s.trim()).filter(Boolean),
-                youtube: document.getElementById('edit-youtube').value.trim(),
-                description: {
-                    zh: document.getElementById('edit-desc-zh').value.trim(),
-                    en: document.getElementById('edit-desc-en').value.trim(),
-                    ja: document.getElementById('edit-desc-ja').value.trim()
-                },
-                order: Date.now()
-            };
-
-            try {
-                if (id) {
-                    await db.collection('projects').doc(id).set(projectData, { merge: true });
-                    const idx = projects.findIndex(p => p.id === id);
-                    if (idx !== -1) projects[idx] = { id, ...projectData };
-                } else {
-                    const docRef = await db.collection('projects').add(projectData);
-                    projects.unshift({ id: docRef.id, ...projectData });
-                }
-                closeEditModal();
-                renderProjects();
-                renderAdminProjectsList();
-                showToast('專案儲存成功');
-            } catch (err) {
-                showToast('儲存失敗: ' + err.message, true);
-            }
-        }
-
-        async function deleteProject(id) {
-            if (!confirm('確定要刪除此專案嗎？')) return;
-            try {
-                await db.collection('projects').doc(id).delete();
-                projects = projects.filter(p => p.id !== id);
-                renderProjects();
-                renderAdminProjectsList();
-                showToast('專案已刪除');
-            } catch (err) {
-                showToast('刪除失敗: ' + err.message, true);
-            }
-        }
-
-        const catMapping = {
-            '字體設計': { en: 'Typography', ja: '文字デザイン' },
-            '展覽': { en: 'Exhibition', ja: '展示' },
-            '快閃店': { en: 'Pop-up Store', ja: 'ポップアップストア' },
-            '包裝設計': { en: 'Packaging', ja: 'パッケージデザイン' },
-            '周邊設計': { en: 'Merchandise', ja: 'グッズデザイン' },
-            '影片剪接': { en: 'Video Editing', ja: '映像編集' },
-            '其他': { en: 'Others', ja: 'その他' }
-        };
-
-        function onCategorySelectChange() {
-            const zh = document.getElementById('edit-cat-zh').value;
-            const mapping = catMapping[zh] || { en: zh, ja: zh };
-            document.getElementById('edit-cat-en').value = mapping.en;
-            document.getElementById('edit-cat-ja').value = mapping.ja;
-        }
-
-        function previewAdminImage(inputId, imgId, iconId) {
-            const url = document.getElementById(inputId).value.trim();
-            const img = document.getElementById(imgId);
-            const icon = document.getElementById(iconId);
-            if (url) {
-                img.src = url;
-                img.onload = () => { img.classList.remove('hidden'); icon.classList.add('hidden'); };
-                img.onerror = () => { img.classList.add('hidden'); icon.classList.remove('hidden'); };
-            } else {
-                img.src = '';
-                img.classList.add('hidden');
-                icon.classList.remove('hidden');
-            }
-        }
-
-        // 後台電影翻譯管理
-        function getAdminFilteredTranslations() {
-            const yearSelect = document.getElementById('admin-year-filter');
-            const selectedYear = yearSelect ? yearSelect.value : 'all';
-            if (selectedYear === 'all') return translations;
-            return translations.filter(t => t.year === selectedYear);
-        }
-
-        function renderAdminTransLists() {
-            const listEl = document.getElementById('admin-trans-list');
-            const indicator = document.getElementById('admin-trans-page-indicator');
-            const yearSelect = document.getElementById('admin-year-filter');
-            if (!listEl) return;
-
-            if (yearSelect && yearSelect.options.length <= 1) {
-                const years = Array.from(new Set(translations.map(t => t.year).filter(Boolean))).sort().reverse();
-                years.forEach(y => {
-                    const opt = document.createElement('option');
-                    opt.value = y;
-                    opt.textContent = y;
-                    yearSelect.appendChild(opt);
-                });
-            }
-
-            const filtered = getAdminFilteredTranslations();
-            const totalPages = Math.ceil(filtered.length / adminTransItemsPerPage) || 1;
-            if (adminTransPageIndex >= totalPages) adminTransPageIndex = 0;
-            if (indicator) indicator.textContent = `${adminTransPageIndex + 1} / ${totalPages}`;
-
-            const start = adminTransPageIndex * adminTransItemsPerPage;
-            const pageItems = filtered.slice(start, start + adminTransItemsPerPage);
-
-            if (pageItems.length === 0) {
-                listEl.innerHTML = `<div class="p-8 text-center text-minimal-gray">目前沒有翻譯紀錄</div>`;
-                return;
-            }
-
-            listEl.innerHTML = pageItems.map(t => {
-                const tTitle = typeof t.title === 'object' ? (t.title.zh || t.title.en) : t.title;
-                return `
-                    <div class="flex items-center justify-between p-3 bg-minimal-lightgray border border-minimal-border">
-                        <div class="flex items-center gap-3">
-                            <img src="${t.image || ''}" class="w-10 h-14 object-cover border border-minimal-border" onerror="this.src='https://via.placeholder.com/80x110?text=Movie'">
-                            <div>
-                                <div class="font-bold text-sm text-minimal-accent">${tTitle}</div>
-                                <div class="text-xs text-minimal-gray font-mono">${t.year || '—'} · ${t.type || '字幕翻譯'}</div>
-                            </div>
-                        </div>
-                        <div class="flex gap-2">
-                            <button onclick="openEditTransModal('${t.id}')" class="px-3 py-1 bg-white border border-minimal-border text-xs hover:bg-minimal-accent hover:text-white transition">編輯</button>
-                            <button onclick="deleteTranslation('${t.id}')" class="px-3 py-1 bg-white border border-red-300 text-red-600 text-xs hover:bg-red-600 hover:text-white transition">刪除</button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function prevAdminTransPage() {
-            const filtered = getAdminFilteredTranslations();
-            const totalPages = Math.ceil(filtered.length / adminTransItemsPerPage) || 1;
-            adminTransPageIndex = (adminTransPageIndex - 1 + totalPages) % totalPages;
-            renderAdminTransLists();
-        }
-
-        function nextAdminTransPage() {
-            const filtered = getAdminFilteredTranslations();
-            const totalPages = Math.ceil(filtered.length / adminTransItemsPerPage) || 1;
-            adminTransPageIndex = (adminTransPageIndex + 1) % totalPages;
-            renderAdminTransLists();
-        }
-
-        function openNewTransModal() {
-            document.getElementById('trans-modal-title').textContent = '新增電影翻譯';
-            document.getElementById('trans-edit-id').value = '';
-            document.getElementById('trans-title-zh').value = '';
-            document.getElementById('trans-title-en').value = '';
-            document.getElementById('trans-title-ja').value = '';
-            document.getElementById('trans-edit-year').value = new Date().getFullYear().toString();
-            document.getElementById('trans-edit-image').value = '';
-            document.getElementById('preview-trans').src = '';
-            document.getElementById('preview-trans').classList.add('hidden');
-            document.getElementById('preview-trans-icon').classList.remove('hidden');
-
-            const modal = document.getElementById('trans-edit-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function openEditTransModal(id) {
-            const t = translations.find(item => item.id === id);
-            if (!t) return;
-            document.getElementById('trans-modal-title').textContent = '編輯電影翻譯';
-            document.getElementById('trans-edit-id').value = t.id;
-            document.getElementById('trans-title-zh').value = typeof t.title === 'object' ? (t.title.zh || '') : t.title;
-            document.getElementById('trans-title-en').value = typeof t.title === 'object' ? (t.title.en || '') : '';
-            document.getElementById('trans-title-ja').value = typeof t.title === 'object' ? (t.title.ja || '') : '';
-            document.getElementById('trans-edit-year').value = t.year || '';
-            document.getElementById('trans-edit-image').value = t.image || '';
-            previewAdminImage('trans-edit-image', 'preview-trans', 'preview-trans-icon');
-
-            const modal = document.getElementById('trans-edit-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeTransEditModal() {
-            const modal = document.getElementById('trans-edit-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        async function saveTranslation(event) {
-            if (event) event.preventDefault();
-            const id = document.getElementById('trans-edit-id').value;
-            const transData = {
-                title: {
-                    zh: document.getElementById('trans-title-zh').value.trim(),
-                    en: document.getElementById('trans-title-en').value.trim(),
-                    ja: document.getElementById('trans-title-ja').value.trim()
-                },
-                year: document.getElementById('trans-edit-year').value.trim(),
-                image: document.getElementById('trans-edit-image').value.trim(),
-                type: '日文字幕 ➔ 繁體中文'
-            };
-
-            try {
-                if (id) {
-                    await db.collection('translations').doc(id).set(transData, { merge: true });
-                    const idx = translations.findIndex(t => t.id === id);
-                    if (idx !== -1) translations[idx] = { id, ...transData };
-                } else {
-                    const docRef = await db.collection('translations').add(transData);
-                    translations.unshift({ id: docRef.id, ...transData });
-                }
-                closeTransEditModal();
-                renderTranslations();
-                renderAdminTransLists();
-                showToast('電影翻譯儲存成功');
-            } catch (err) {
-                showToast('儲存失敗: ' + err.message, true);
-            }
-        }
-
-        async function deleteTranslation(id) {
-            if (!confirm('確定要刪除此翻譯紀錄嗎？')) return;
-            try {
-                await db.collection('translations').doc(id).delete();
-                translations = translations.filter(t => t.id !== id);
-                renderTranslations();
-                renderAdminTransLists();
-                showToast('翻譯紀錄已刪除');
-            } catch (err) {
-                showToast('刪除失敗: ' + err.message, true);
-            }
-        }
-
-        async function saveAbout(event) {
-            if (event) event.preventDefault();
-            aboutData = {
-                zh: document.getElementById('about-zh').value.trim(),
-                en: document.getElementById('about-en').value.trim(),
-                ja: document.getElementById('about-ja').value.trim()
-            };
-            try {
-                await db.collection('site').doc('about').set(aboutData, { merge: true });
-                renderAbout();
-                showToast('自我介紹已儲存');
-            } catch (err) {
-                showToast('儲存失敗: ' + err.message, true);
-            }
-        }
-
-        function exportDataJS() {
-            const data = {
-                projects,
-                translations,
-                aboutData,
-                exportedAt: new Date().toISOString()
-            };
-            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `johnsonyau_backup_${new Date().toISOString().slice(0,10)}.json`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('備份檔案已下載');
-        }
-
-        // 雙擊頁尾版權文字或按 Ctrl+E / Cmd+E 快速喚出管理員登入
-        window.addEventListener('keydown', (e) => {
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') {
-                e.preventDefault();
-                openPasswordModal();
-            }
-        });
-
-        // 綁定電影翻譯分頁按鈕
-        const transPrev = document.getElementById('trans-prev-page');
-        const transNext = document.getElementById('trans-next-page');
-        if (transPrev) transPrev.addEventListener('click', () => { transPageIndex--; renderTranslations(); });
-        if (transNext) transNext.addEventListener('click', () => { transPageIndex++; renderTranslations(); });
-
-        // ==========================================
-        // 10. 頁面啟動入口
-        // ==========================================
-        document.addEventListener('DOMContentLoaded', () => {
-            initLoader();
-            initScrollEffects();
-            fetchCloudData();
-
-            // 若網址含有 ?admin，跳過等待立即彈出登入框
-            if (window.location.search.includes('admin') || window.location.hash.includes('admin')) {
-                const overlay = document.getElementById('intro-overlay');
-                if (overlay) overlay.remove();
-                openPasswordModal();
-            }
-        });
-    </script>
+  <script src="data/site.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="data/translations.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
