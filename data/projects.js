@@ -1,0 +1,644 @@
+/**
+ * Portfolio case studies data (trilingual: zh / en / ja)
+ * To add a new project:
+ *   1. Drop images into assets/projects/<slug>/
+ *   2. Add an entry to window.PROJECTS_DATA below
+ */
+window.PROJECT_CATEGORIES = [
+  { id: "all", label: { zh: "全部", en: "All", ja: "すべて" } },
+  { id: "typography", label: { zh: "字體在地化", en: "Typography", ja: "ロゴ・書体" } },
+  { id: "popup", label: { zh: "快閃店／展覽", en: "Pop-up Store", ja: "ポップアップ" } },
+  { id: "packaging", label: { zh: "包裝設計", en: "Packaging", ja: "パッケージ" } },
+  { id: "merchandise", label: { zh: "授權周邊", en: "Merchandise", ja: "グッズ" } },
+  { id: "fb", label: { zh: "餐飲宣傳／平面", en: "F&B & Print", ja: "飲食・グラフィック" } }
+];
+
+window.PROJECTS_DATA = [
+  {
+    id: "digimon-kizuna",
+    category: "typography",
+    year: "2020",
+    tools: ["Ai", "Ps"],
+    cover: "image/Digimon/Digimon Adventure Last Evolution Kizuna_Typeface-01.jpg",
+    title: {
+      zh: "數碼暴龍 Last Evolution 絆 — 標題字體在地化",
+      en: "Digimon Adventure: Last Evolution Kizuna — Typeface Localization",
+      ja: "デジモンアドベンチャー LAST EVOLUTION 絆 — ロゴローカライズ"
+    },
+    subtitle: {
+      zh: "港版繁體標題字體重構・主視覺與預告海報延展",
+      en: "Traditional Chinese Title Typeface & Theatrical Poster Adaptation",
+      ja: "香港版繁体字タイトルロゴ制作・ポスター展開"
+    },
+    scope: {
+      zh: "標題字體改編（橫式／直式・四色／單色）、主視覺海報、前導海報及入場特典設計",
+      en: "Custom TC title logo (horizontal/vertical, 4C/1C), key art poster, teaser posters & 2nd-week novelty",
+      ja: "繁体字ロゴ制作（横組・縦組／4C・1C）、メインポスター、ティザー、入場者特典"
+    },
+    overview: {
+      zh: "以日本原廠標題的幾何網格、數碼透視弧線及橘紅漸層語彙為基礎，重新建構《數碼暴龍》繁體中文標題字體。針對繁體字筆畫密度重新平衡字框比例與留白，製作橫式、直式、四色及單色規範版本，並延伸應用至香港主視覺海報、Super Teaser、Teaser 及第二週入場特典明信片。",
+      en: "Built a custom Traditional Chinese title typeface from scratch based on Japan's geometric grid, digital perspective curve, and orange-to-red gradient system. Balanced dense Traditional Chinese stroke structures across horizontal, vertical, 4-color, and 1-color specifications, then extended the identity to the Hong Kong Main Key Art, Super Teaser, Teaser posters, and 2nd-week novelty cards.",
+      ja: "日本版ロゴが持つ幾何学的グリッド、デジタルなパース曲線、オレンジ〜レッドのグラデーション構造を解析し、繁体字『數碼暴龍』の専用タイトルロゴをゼロから構築。横組・縦組および4C・1C仕様を整備し、香港版メインポスター・ティザー・2週目入場特典へ展開しました。"
+    },
+    gallery: [
+      {
+        src: "image/Digimon/Digimon Adventure Last Evolution Kizuna_Typeface-01.jpg",
+        caption: {
+          zh: "橫式主標題字體規範對照（日方英文版 vs 繁體中文版 4C / 1C）",
+          en: "Horizontal Main Typeface Spec (Original ENG vs. Chinese 4C / 1C)",
+          ja: "横組メインロゴ仕様比較（原版ENG／繁体字 4C・1C）"
+        }
+      },
+      {
+        src: "assets/projects/digimon-kizuna/posters.jpg",
+        caption: {
+          zh: "主視覺海報、Super Teaser、Teaser 海報及第二週入場特典應用",
+          en: "Main Key Art Poster, Super Teaser, Teaser & 2nd-Week Novelty",
+          ja: "メインポスター・ティザー・2週目入場者特典展開"
+        }
+      },
+      {
+        src: "assets/projects/digimon-kizuna/logo-jp-hk.jpg",
+        caption: {
+          zh: "日文原版與香港繁體版標題結構對照",
+          en: "Japanese Original vs. Hong Kong Traditional Chinese Logo Comparison",
+          ja: "日本版ロゴと香港版ロゴの比較"
+        }
+      },
+      {
+        src: "image/Digimon/Digimon Adventure Last Evolution Kizuna_Typeface-02.jpg",
+        caption: {
+          zh: "標題字體第二版（橫式緊湊排版 4C / 1C）",
+          en: "Chinese Typeface Version 2 (Compact Horizontal Layout 4C / 1C)",
+          ja: "繁体字ロゴ Version 2（横組コンパクト版 4C・1C）"
+        }
+      },
+      {
+        src: "image/Digimon/Digimon Adventure Last Evolution Kizuna_Typeface-03.jpg",
+        caption: {
+          zh: "直式標題字體規範（4C / 1C）",
+          en: "Vertical Main Typeface Spec (4C / 1C)",
+          ja: "縦組メインロゴ仕様（4C・1C）"
+        }
+      }
+    ]
+  },
+
+  {
+    id: "shin-masked-rider",
+    category: "typography",
+    year: "2023",
+    tools: ["Ai"],
+    cover: "assets/projects/shin-masked-rider/cover.jpg",
+    title: {
+      zh: "新・幪面超人 — 三語標題字體在地化",
+      en: "Shin Masked Rider — Multilingual Typeface Localization",
+      ja: "シン・仮面ライダー — 多言語ロゴローカライズ"
+    },
+    subtitle: {
+      zh: "繁體中文（香港）・簡體中文（新加坡）・英文（馬來西亞）三語標誌",
+      en: "Traditional Chinese (HK), Simplified Chinese (SG) & English (MY) Title Logos",
+      ja: "香港（繁体字）・シンガポール（簡体字）・マレーシア（英語）3言語ロゴ"
+    },
+    scope: {
+      zh: "三語標題字體重構（香港／新加坡／馬來西亞）、各區院線海報排版與在地化",
+      en: "Three-language title typeface creation (TC / SC / EN) & regional theatrical poster localization",
+      ja: "3言語タイトルロゴ制作（繁体字・簡体字・英語）および各地域版ポスター制作"
+    },
+    overview: {
+      zh: "承襲日本原版標誌凌厲的斜切速度感、銳利收筆與紅黑視覺張力，分別打造香港繁體版《新・幪面超人》、新加坡簡體版《新・假面騎士》及馬來西亞英文版《SHIN-MASKED RIDER》三套完整標題字體，並落實於三地正式院線宣傳海報。",
+      en: "Preserving the razor-sharp diagonal momentum, serrated brushwork, and bold crimson tension of the Japanese original, created three distinct localized title logos—Traditional Chinese (Hong Kong), Simplified Chinese (Singapore), and English (Malaysia)—and applied them across regional theatrical posters.",
+      ja: "日本版ロゴの鋭利な斜体フォルムとスピード感あふれる筆致を継承し、香港版（繁体字）・シンガポール版（簡体字）・マレーシア版（英語）の3種類のタイトルロゴを制作。各地域の劇場公開ポスターへ展開しました。"
+    },
+    gallery: [
+      {
+        src: "assets/projects/shin-masked-rider/typeface-versions.jpg",
+        caption: {
+          zh: "日文原版與香港繁體、英文、簡體中文四版本字體總覽",
+          en: "Four-Version Logo Comparison: Japanese, HK Traditional, English & Simplified Chinese",
+          ja: "日本版・香港繁体字・英語・簡体字の4バージョン比較"
+        }
+      },
+      {
+        src: "assets/projects/shin-masked-rider/hk-poster.jpg",
+        caption: {
+          zh: "香港區正式院線主視覺海報",
+          en: "Hong Kong Theatrical Main Poster",
+          ja: "香港版メイン劇場ポスター"
+        }
+      },
+      {
+        src: "assets/projects/shin-masked-rider/regional-posters.jpg",
+        caption: {
+          zh: "新加坡（簡體中文）與馬來西亞（英文）區域院線海報",
+          en: "Singapore (SC) & Malaysia (EN) Regional Posters",
+          ja: "シンガポール版・マレーシア版ポスター"
+        }
+      }
+    ]
+  },
+
+  {
+    id: "ultraman-popup-2025",
+    category: "popup",
+    year: "2025",
+    tools: ["Ai", "Ps", "Blender"],
+    cover: "assets/projects/ultraman-popup-2025/mockup.jpg",
+    title: {
+      zh: "ULTRAMAN The Hero Premiere 2025 in Hong Kong",
+      en: "ULTRAMAN The Hero Premiere 2025 — Pop-up Store & MD",
+      ja: "ULTRAMAN The Hero Premiere 2025 — ポップアップ＆限定グッズ"
+    },
+    subtitle: {
+      zh: "朗豪坊 L4 中庭快閃店空間規劃・3D 模擬圖與限定周邊",
+      en: "Langham Place L4 Atrium Floor Plan, 3D Mockup & Limited Merchandise",
+      ja: "ランガム・プレイス L4 アトリウム空間計画・3D設計・限定グッズ"
+    },
+    scope: {
+      zh: "1:100 空間平面動線圖、3D 場地模擬圖、立體陳列與限定亞加力鎖匙扣／夾設計",
+      en: "1:100 floor plan, 3D spatial mockup, exhibition zoning & limited acrylic keychain / clip design",
+      ja: "1:100 平面動線図、3Dモックアップ、展示グラフィック、限定アクリルグッズ設計"
+    },
+    overview: {
+      zh: "負責朗豪坊四樓通天廣場舉辦之 Ultraman 2025 香港快閃店視覺與空間設計。整合場地方、營運團隊與日本版權方多方意見，繪製 1:100 精準平面配置圖（涵蓋等身 FRP 雕像區、燈箱背板、卡牌試玩桌與貨架動線），並以 Blender 建立 3D 實景預覽圖及同步開發多款香港限定亞加力周邊。",
+      en: "Led spatial and visual design for the ULTRAMAN The Hero Premiere 2025 pop-up store at Langham Place L4 Grand Atrium. Consolidated feedback across mall operations, vendors, and Japanese licensors to deliver a detailed 1:100 floor plan (FRP hero displays, lightboxes, card game zone, and retail shelving), a 3D Blender mockup, and limited-edition acrylic keychains and clips.",
+      ja: "香港ランガム・プレイス L4 グランドアトリウムで開催された『ULTRAMAN The Hero Premiere 2025』ポップアップストアを担当。商業施設・制作会社・日本版権元の要望を統合し、1:100平面図、Blenderによる3Dモックアップ、限定アクリルキーホルダー＆クリップを制作しました。"
+    },
+    gallery: [
+      {
+        src: "assets/projects/ultraman-popup-2025/mockup.jpg",
+        caption: {
+          zh: "快閃店 3D 空間模擬圖（主視覺入口、FRP 角色展示台與零售動線）",
+          en: "3D Pop-up Store Spatial Mockup",
+          ja: "ポップアップストア 3D モックアップ"
+        }
+      },
+      {
+        src: "assets/projects/ultraman-popup-2025/floorplan.jpg",
+        caption: {
+          zh: "朗豪坊 L4 Grand Atrium（L4-K401）1:100 平面配置圖與尺寸清單",
+          en: "Langham Place L4-K401 Floor Plan (Scale 1:100)",
+          ja: "会場平面図（縮尺 1:100・什器寸法表付き）"
+        }
+      },
+      {
+        src: "assets/projects/ultraman-popup-2025/keychain.jpg",
+        caption: {
+          zh: "限定周邊設計 — 亞加力鎖匙扣（Ultraman / Ultraman Tiga）",
+          en: "Limited Merchandise — Acrylic Keychain",
+          ja: "限定グッズ — アクリルキーホルダー"
+        }
+      },
+      {
+        src: "assets/projects/ultraman-popup-2025/clip.jpg",
+        caption: {
+          zh: "限定周邊設計 — 趣味警示牌造型亞加力夾",
+          en: "Limited Merchandise — Acrylic Clip",
+          ja: "限定グッズ — アクリルクリップ"
+        }
+      }
+    ]
+  },
+
+  {
+    id: "crayon-shinchan-popup-2025",
+    category: "popup",
+    year: "2025",
+    tools: ["Ai", "Ps", "Dn", "Blender"],
+    cover: "assets/projects/crayon-shinchan-popup-2025/mockup.jpg",
+    title: {
+      zh: "蠟筆小新 2025 快閃店及限定周邊",
+      en: "Crayon Shinchan 2025 — Pop-up Store & Limited MD",
+      ja: "クレヨンしんちゃん 2025 — ポップアップ＆限定グッズ"
+    },
+    subtitle: {
+      zh: "AIRSIDE 2/F 商舖快閃店動線規劃・3D 模擬圖與生活雜貨周邊",
+      en: "AIRSIDE 2/F Shop L210 Spatial Layout, 3D Mockup & Lifestyle Merchandise",
+      ja: "AIRSIDE 2F 店舗レイアウト・3D設計・限定雑貨グッズ"
+    },
+    scope: {
+      zh: "商舖 1:100 平面動線圖、3D 場地模擬圖、立牌打卡區與透明收納袋／便攜餐具周邊",
+      en: "1:100 shop floor plan, 3D mockup, photo-spot zoning & clear plastic pouch / portable tableware",
+      ja: "店舗1:100平面図、3Dモックアップ、フォトスポット、クリアポーチ＆携帯カトラリー"
+    },
+    overview: {
+      zh: "為啟德 AIRSIDE 二樓 L210 舖位規劃《蠟筆小新 2025》主題快閃店。面對不規則商舖格局，細緻劃分入口打卡立牌區、拍貼機、貨架展示區與收銀動線，提供完整 1:100 施工平面圖及 3D 模擬圖予承建商落實，同時設計透明隨身袋與便攜餐具組等限定周邊。",
+      en: "Planned the Crayon Shinchan 2025 themed pop-up store for Shop L210 at AIRSIDE, Hong Kong. Navigating an angled retail footprint, balanced character standee photo zones, photo booths, apparel/merch racks, and cashier queues in a 1:100 architectural plan and 3D mockup, paired with limited clear pouches and portable tableware sets.",
+      ja: "香港AIRSIDE 2F（Shop L210）の『クレヨンしんちゃん 2025』ポップアップストアを設計。変則的な店舗形状に対し、フォトスポット・プリクラ機・陳列棚・レジ動線を整理した1:100平面図と3Dモックアップを作成し、クリアポーチや携帯用カトラリーなどの限定グッズもデザインしました。"
+    },
+    gallery: [
+      {
+        src: "assets/projects/crayon-shinchan-popup-2025/mockup.jpg",
+        caption: {
+          zh: "快閃店 3D 空間模擬圖（主題入口立牌與店內陳列分區）",
+          en: "3D Pop-up Store Spatial Mockup",
+          ja: "ポップアップストア 3D モックアップ"
+        }
+      },
+      {
+        src: "assets/projects/crayon-shinchan-popup-2025/floorplan.jpg",
+        caption: {
+          zh: "Shop L210 @ 2/F AIRSIDE 1:100 平面配置圖與結構規格",
+          en: "Shop L210 @ 2/F AIRSIDE Floor Plan (Scale 1:100)",
+          ja: "AIRSIDE 2F 平面図（縮尺 1:100）"
+        }
+      },
+      {
+        src: "assets/projects/crayon-shinchan-popup-2025/pouch.jpg",
+        caption: {
+          zh: "限定周邊 — 透明 PVC 隨身收納袋",
+          en: "Limited Merchandise — Clear Plastic Pouch",
+          ja: "限定グッズ — クリアプラスチックポーチ"
+        }
+      },
+      {
+        src: "assets/projects/crayon-shinchan-popup-2025/tableware.jpg",
+        caption: {
+          zh: "限定周邊 — 角色造型便攜餐具套裝",
+          en: "Limited Merchandise — Portable Tableware",
+          ja: "限定グッズ — 携帯カトラリーセット"
+        }
+      }
+    ]
+  },
+
+  {
+    id: "milky-subway-popup",
+    category: "popup",
+    year: "2026",
+    tools: ["Ai", "Ps", "Dn", "Blender"],
+    cover: "assets/projects/milky-subway-popup/mockup.jpg",
+    title: {
+      zh: "銀河特急 Milky Subway 劇場版快閃店",
+      en: "Milky Subway: The Galactic Limited Express — Pop-up Store",
+      ja: "銀河特急 ミルキー☆サブウェイ — ポップアップ＆限定グッズ"
+    },
+    subtitle: {
+      zh: "大面積場地平面動線・3D 空間視覺與模型板件／黑膠唱片造型周邊",
+      en: "Large-Scale Pop-up Floor Plan, 3D Mockup & Model-Kit / Vinyl Merchandise",
+      ja: "大型会場レイアウト・3D空間設計・プラモ風キーホルダー＆レコード型コースター"
+    },
+    scope: {
+      zh: "1:100 場地平面圖、3D 空間預覽、角色立牌打卡牆與模型框鎖匙扣／黑膠唱片杯墊設計",
+      en: "1:100 floor plan, 3D spatial preview, character standee wall & model-kit keychain / vinyl coaster",
+      ja: "1:100平面図、3Dモックアップ、キャラクターパネル壁面、プラモ風キーホルダー・コースター"
+    },
+    overview: {
+      zh: "負責《Milky Subway The Galactic Limited Express - The Movie》快閃店之空間規劃與限定商品開發。整合日方主視覺與承建結構尺寸，繪製詳細 1:100 動線圖及暗調霓虹氛圍 3D 模擬圖；周邊部分則呼應作品復古科幻風格，設計模型板件造型鎖匙扣與黑膠唱片造型杯墊。",
+      en: "Designed the pop-up store layout and limited merchandise for Milky Subway: The Galactic Limited Express - The Movie. Delivered a 1:100 technical floor plan and moody 3D spatial mockup around column constraints, complemented by retro sci-fi model-runner style acrylic keychains and vinyl-record coasters.",
+      ja: "劇場版『銀河特急 ミルキー☆サブウェイ』ポップアップストアの空間設計と限定グッズを担当。柱周りの制約を踏まえた1:100平面図と作品世界観に合わせた3Dモックアップを制作し、プラモデルランナー風キーホルダーやアナログレコード型コースターを企画デザインしました。"
+    },
+    gallery: [
+      {
+        src: "assets/projects/milky-subway-popup/mockup.jpg",
+        caption: {
+          zh: "快閃店 3D 空間模擬圖（角色等身立牌與主視覺牆面）",
+          en: "3D Pop-up Store Mockup",
+          ja: "ポップアップストア 3D モックアップ"
+        }
+      },
+      {
+        src: "assets/projects/milky-subway-popup/floorplan.jpg",
+        caption: {
+          zh: "場地 1:100 平面動線與尺寸標註圖",
+          en: "Venue Floor Plan (Scale 1:100)",
+          ja: "会場平面図（縮尺 1:100）"
+        }
+      },
+      {
+        src: "assets/projects/milky-subway-popup/keychain.jpg",
+        caption: {
+          zh: "限定周邊 — 模型板件造型亞加力鎖匙扣",
+          en: "Limited Merchandise — Model Package Style Keychain",
+          ja: "限定グッズ — プラモデル風キーホルダー"
+        }
+      },
+      {
+        src: "assets/projects/milky-subway-popup/coaster.jpg",
+        caption: {
+          zh: "限定周邊 — 黑膠唱片造型杯墊",
+          en: "Limited Merchandise — Vinyl Records Style Coaster",
+          ja: "限定グッズ — レコード型コースター"
+        }
+      }
+    ]
+  },
+
+  {
+    id: "evangelion-video-package",
+    category: "packaging",
+    year: "2024",
+    tools: ["Ai", "Ps", "Id", "Blender"],
+    cover: "assets/projects/evangelion-video-package/4kuhd-set.jpg",
+    title: {
+      zh: "EVANGELION: 3.0+1.11 限量版影碟包裝與特典",
+      en: "EVANGELION: 3.0+1.11 — Limited Video Package & Novelty",
+      ja: "シン・エヴァンゲリオン劇場版 3.0+1.11 — 限定パッケージ＆特典"
+    },
+    subtitle: {
+      zh: "4KUHD + Blu-ray 收藏盒裝・畫冊排版・亞加力立牌特典與生產統籌",
+      en: "4KUHD + Blu-ray Collector Box Sets, Booklet, Acrylic Panel & Production",
+      ja: "4KUHD+BD限定ボックス・ブックレット・アクリルパネル特典および製造進行"
+    },
+    scope: {
+      zh: "4KUHD + Blu-ray 及 Blu-ray 限量包裝設計、特典畫冊排版、亞加力相框、3D 渲染及供應商打樣跟進",
+      en: "4KUHD + Blu-ray / Blu-ray box sets, booklet editorial layout, acrylic frame novelty, 3D renders & vendor sourcing",
+      ja: "4KUHD+BD／BD限定版パッケージ、ブックレット編集組版、アクリルスタンド特典、3Dレンダリング・業者進行"
+    },
+    overview: {
+      zh: "依據日本官方視覺素材，操刀《新・福音戰士劇場版：終（3.0+1.11）》香港限定版 4KUHD + Blu-ray 與 Blu-ray 雙版本收藏套裝。以極簡純白浮雕外盒配搭折頁碟托與深色劇照小冊子，同時企劃亞加力相框配角色寫真卡特典，並全程統籌紙材挑選、報價、打樣與包裝生產。",
+      en: "Art-directed and produced the Hong Kong limited-edition 4KUHD + Blu-ray and Blu-ray box sets for EVANGELION: 3.0+1.11. Paired a minimalist embossed white slipcase and fold-out disc tray with an editorial booklet and collectible acrylic bromide frame—handling 3D product visualization, vendor sourcing, material specs, and production management.",
+      ja: "日本公式素材をもとに『シン・エヴァンゲリオン劇場版 3.0+1.11』香港限定版（4KUHD+BD／BD）を制作。ミニマルな白のエンボス仕様ケース、見開きデジパック、ブックレット組版、ブロマイド付きアクリルパネル特典まで、3Dレンダリングから紙質選定・見積・生産手配まで一貫して統括しました。"
+    },
+    gallery: [
+      {
+        src: "assets/projects/evangelion-video-package/4kuhd-set.jpg",
+        caption: {
+          zh: "限量版 4KUHD + Blu-ray 套裝全貌（三碟折頁盒、小冊子、劇照卡與亞加力立牌）",
+          en: "Limited 4KUHD + Blu-ray Edition Set",
+          ja: "限定版 4KUHD + Blu-ray セット全体"
+        }
+      },
+      {
+        src: "assets/projects/evangelion-video-package/bluray-set.jpg",
+        caption: {
+          zh: "限量版 Blu-ray 雙碟套裝與收藏卡組",
+          en: "Limited Blu-ray Edition Set",
+          ja: "限定版 Blu-ray セット"
+        }
+      },
+      {
+        src: "assets/projects/evangelion-video-package/acrylic-panel.jpg",
+        caption: {
+          zh: "限定特典 — 可替換式亞加力立牌連角色寫真卡組",
+          en: "Video Novelty — Acrylic Panel with Collectible Bromide Cards",
+          ja: "映像特典 — アクリルパネル＆ブロマイドセット"
+        }
+      },
+      {
+        src: "assets/projects/evangelion-video-package/booklet-3d.jpg",
+        caption: {
+          zh: "收藏外盒與內附設定小冊子 3D 實物模擬",
+          en: "Slipcase & Editorial Booklet 3D Render",
+          ja: "特製ケース＆ブックレット 3D レンダリング"
+        }
+      },
+      {
+        src: "assets/projects/evangelion-video-package/booklet-spread.jpg",
+        caption: {
+          zh: "內附小冊子（Rebuild of EVANGELION: 3.0+1.11）繁體中文版面編排",
+          en: "Booklet Interior Spread Layout (Traditional Chinese)",
+          ja: "ブックレット中面レイアウト（繁体字版）"
+        }
+      }
+    ]
+  },
+
+  {
+    id: "spy-x-family-packaging",
+    category: "packaging",
+    year: "2024",
+    tools: ["Ai", "Ps", "Dn"],
+    cover: "assets/projects/spy-x-family-packaging/food-packaging-set1.jpg",
+    title: {
+      zh: "劇場版 SPY×FAMILY CODE: White — 戲院餐飲包裝",
+      en: "SPY×FAMILY CODE: White — Cinema Food Packaging",
+      ja: "劇場版 SPY×FAMILY CODE: White — 劇場フードパッケージ"
+    },
+    subtitle: {
+      zh: "飲品紙杯・熱狗盒・紙爆谷盒・膠杯及金屬爆谷桶刀模與 3D 模擬",
+      en: "Paper Cups, Hot Dog Box, Popcorn Boxes, Plastic Cup & Metal Bucket",
+      ja: "紙コップ・ホットドッグ箱・ポップコーン箱・プラカップ・メタルバケツ"
+    },
+    scope: {
+      zh: "全套五款戲院聯乘餐飲包裝平面設計、展開刀模製作及 Adobe Dimension 3D 效果模擬",
+      en: "Five cinema F&B packaging items, production die-lines & Adobe Dimension 3D mockups",
+      ja: "劇場コラボ飲食パッケージ5種のグラフィック・展開図・Dimension 3Dモックアップ"
+    },
+    overview: {
+      zh: "配合《劇場版 SPY×FAMILY CODE: White》香港上映宣傳，開發一系列戲院限定餐飲聯乘包裝，包括軟飲紙杯、熱狗盒、紙爆谷盒、塑膠隨行杯及「BABY!」金屬爆谷桶。精準對應各式弧面與折盒刀模（Die-line）防止圖案變形，並以 Adobe Dimension 製作立體模擬圖供日方審批與戲院確認。",
+      en: "Developed a full suite of theatrical F&B promotional packaging for SPY×FAMILY CODE: White, spanning paper drink cups, hot dog boxes, paper popcorn boxes, reusable plastic cups, and collectible metal popcorn buckets. Engineered warp-compensated curved die-lines and photorealistic Adobe Dimension 3D mockups for licensor sign-off and cinema production.",
+      ja: "『劇場版 SPY×FAMILY CODE: White』劇場公開プロモーション用の飲食パッケージ一式（紙コップ、ホットドッグ箱、ポップコーン箱、プラカップ、メタルポップコーンバケツ）を開発。曲面補正を施した展開図とAdobe Dimensionによる3Dモックアップで版権監修と製造進行をスムーズに実現しました。"
+    },
+    gallery: [
+      {
+        src: "assets/projects/spy-x-family-packaging/food-packaging-set1.jpg",
+        caption: {
+          zh: "戲院餐飲套裝（一）— 飲品紙杯、熱狗盒及紙爆谷盒 3D 模擬",
+          en: "Cinema Packaging Set 1 — Paper Cup, Hot Dog Box & Popcorn Box",
+          ja: "劇場パッケージセット① — 紙コップ・ホットドッグ箱・ポップコーン箱"
+        }
+      },
+      {
+        src: "assets/projects/spy-x-family-packaging/dielines-set1.jpg",
+        caption: {
+          zh: "紙杯、熱狗盒（HDB-7）及爆谷盒印刷刀模展開圖",
+          en: "Production Die-lines — Soft Drink Cup, Hot Dog Box & Popcorn Box",
+          ja: "印刷展開図 — 紙コップ・ホットドッグ箱・ポップコーン箱"
+        }
+      },
+      {
+        src: "assets/projects/spy-x-family-packaging/food-packaging-set2.jpg",
+        caption: {
+          zh: "戲院餐飲套裝（二）— 金屬爆谷桶與軟飲膠杯 3D 模擬",
+          en: "Cinema Packaging Set 2 — Metal Popcorn Bucket & Plastic Cup",
+          ja: "劇場パッケージセット② — メタルポップコーンバケツ＆プラカップ"
+        }
+      },
+      {
+        src: "assets/projects/spy-x-family-packaging/dielines-set2.jpg",
+        caption: {
+          zh: "軟飲膠杯與金屬爆谷桶展開刀模圖",
+          en: "Production Die-lines — Plastic Cup & Metal Popcorn Bucket",
+          ja: "印刷展開図 — プラカップ＆メタルポップコーンバケツ"
+        }
+      }
+    ]
+  },
+
+  {
+    id: "shin-ultraman-merch",
+    category: "merchandise",
+    year: "2022",
+    tools: ["Ai", "Ps", "Lr"],
+    cover: "assets/projects/shin-ultraman-merch/cover.jpg",
+    title: {
+      zh: "新・超人（Shin Ultraman）Beta Capsule 限定周邊",
+      en: "Shin Ultraman — Beta Capsule Merchandise Design",
+      ja: "シン・ウルトラマン — ベータカプセル 限定グッズ企画"
+    },
+    subtitle: {
+      zh: "變身器造型縮骨遮與原子筆商品企劃・包裝及 SNS 宣傳攝影視覺",
+      en: "Beta Capsule Folding Umbrella & Ballpoint Pen Product Design, Packaging & SNS Visuals",
+      ja: "変身アイテム着想の折りたたみ傘・ボールペン商品設計・SNSビジュアル"
+    },
+    scope: {
+      zh: "商品概念與結構外觀設計、傘套／筆身包裝設計、產品實拍修圖及 SNS 宣傳海報",
+      en: "Product concept & appearance specs, packaging design, product photography retouching & SNS visuals",
+      ja: "商品企画・仕様書作成、パッケージデザイン、商品撮影レタッチ、SNS販促ビジュアル"
+    },
+    overview: {
+      zh: "將《新・超人》經典變身器「Beta Capsule」融入影迷日常生活，企劃並設計兩款話題周邊：附變身器造型傘套的紅白胸紋縮骨遮，以及還原按鈕細節的金屬質感原子筆。由商品外觀規格圖、包裝盒設計，一路執行至實物攝影修圖與社群宣傳視覺。",
+      en: "Transformed Shin Ultraman's iconic Beta Capsule into everyday collectibles—a red-and-silver chest-pattern folding umbrella housed in a Beta Capsule sleeve, and a sculpted metallic ballpoint pen. Delivered end-to-end product specification sheets, retail packaging, studio product retouching, and social media launch visuals.",
+      ja: "『シン・ウルトラマン』の象徴的な変身アイテム「ベータカプセル」を日常に取り入れるグッズ2種（折りたたみ傘・ボールペン）を企画デザイン。商品仕様書・パッケージ制作から実物撮影レタッチ、SNSプロモーションビジュアルまで一貫して手掛けました。"
+    },
+    gallery: [
+      {
+        src: "assets/projects/shin-ultraman-merch/sns-umbrella.jpg",
+        caption: {
+          zh: "SNS 宣傳視覺 — Beta Capsule 造型縮骨遮",
+          en: "SNS Promotion Visual — Beta Capsule Umbrella",
+          ja: "SNSプロモーションビジュアル — ベータカプセル傘"
+        }
+      },
+      {
+        src: "assets/projects/shin-ultraman-merch/sns-pen.jpg",
+        caption: {
+          zh: "SNS 宣傳視覺 — Beta Capsule 造型原子筆",
+          en: "SNS Promotion Visual — Beta Capsule Ballpoint Pen",
+          ja: "SNSプロモーションビジュアル — ベータカプセルボールペン"
+        }
+      },
+      {
+        src: "assets/projects/shin-ultraman-merch/umbrella-spec.jpg",
+        caption: {
+          zh: "縮骨遮傘面與變身器傘套設計規格圖",
+          en: "Umbrella Canopy & Beta Capsule Sleeve Design Spec",
+          ja: "傘面パターンおよび傘袋デザイン仕様書"
+        }
+      },
+      {
+        src: "assets/projects/shin-ultraman-merch/pen-spec.jpg",
+        caption: {
+          zh: "原子筆本體細節與零售包裝盒設計圖",
+          en: "Ballpoint Pen & Retail Package Design Spec",
+          ja: "ボールペン本体およびパッケージ仕様書"
+        }
+      }
+    ]
+  },
+
+  {
+    id: "suzume-merch",
+    category: "merchandise",
+    year: "2023",
+    tools: ["Ai", "Ps", "Dn"],
+    cover: "assets/projects/suzume-merch/lenticular-pkg.jpg",
+    title: {
+      zh: "鈴芽之旅（Suzume）預售套票限定周邊",
+      en: "Suzume — Pre-sell Ticket Packages & Collectibles",
+      ja: "すずめの戸締まり — 前売券限定パッケージ＆特典"
+    },
+    subtitle: {
+      zh: "閃卡套裝（Set A）與透明幻燈片套裝（Set B）概念與結構包裝",
+      en: "Lenticular Card Set A & Clear Slides Set B Packaging Design",
+      ja: "レンチキュラーカード仕様（Set A）・クリアスライド仕様（Set B）"
+    },
+    scope: {
+      zh: "兩款預售套票概念發想、信封式燙銀包裝結構、雙面變換閃卡及透明膠片幻燈片設計",
+      en: "Pre-sell ticket concept, envelope packaging structure, dual-scene lenticular card & clear slides",
+      ja: "前売券パッケージ企画、封筒型台紙設計、レンチキュラーカード・クリアスライド制作"
+    },
+    overview: {
+      zh: "為新海誠動畫電影《鈴芽之旅》香港上映企劃兩款預售限定套票。呼應電影中「遺忘與時間流逝」的情感主題，Set A 以轉動角度即可切換門扉前後場景的雙面閃卡呈現記憶交錯；Set B 則透過可舉向陽光與風景重疊的透明幻燈片，讓影迷在日常光影裡重現電影畫面。",
+      en: "Designed two collector pre-sell ticket packages for Makoto Shinkai's Suzume in Hong Kong. Echoing the film's themes of memory, forgetting, and the passage of time, Set A pairs a sky-blue envelope folder with a dual-image lenticular card shifting between scenes, while Set B features clear transparent slides designed to be held up against real-world light and scenery.",
+      ja: "新海誠監督『すずめの戸締まり』香港公開向け前売券限定セット2種を制作。「忘却と時の流れ」というテーマを形にするため、Set Aでは角度で場面が切り替わるレンチキュラーカード、Set Bでは実際の風景や光にかざして楽しむクリアスライドを企画・パッケージ設計しました。"
+    },
+    gallery: [
+      {
+        src: "assets/projects/suzume-merch/lenticular-pkg.jpg",
+        caption: {
+          zh: "預售套票 Set A — 閃卡（Lenticular Card）信封套裝與燙印細節",
+          en: "Pre-sell Ticket Package Set A — Lenticular Card Edition",
+          ja: "前売券セット A — レンチキュラーカード仕様"
+        }
+      },
+      {
+        src: "assets/projects/suzume-merch/lenticular-cards.jpg",
+        caption: {
+          zh: "雙面光柵閃卡效果對照（Side A / Side B 場景切換）",
+          en: "Lenticular Card Effect — Side A / Side B Scene Transition",
+          ja: "レンチキュラーカード視覚効果（Side A / Side B）"
+        }
+      },
+      {
+        src: "assets/projects/suzume-merch/slides-pkg.jpg",
+        caption: {
+          zh: "預售套票 Set B — 透明幻燈片（Clear Slides）純白套裝",
+          en: "Pre-sell Ticket Package Set B — Clear Slides Edition",
+          ja: "前売券セット B — クリアスライド仕様"
+        }
+      },
+      {
+        src: "assets/projects/suzume-merch/clear-slide-photo.jpg",
+        caption: {
+          zh: "透明幻燈片實物透光拍攝效果",
+          en: "Clear Slide Physical Sample Against Natural Light",
+          ja: "クリアスライド実物サンプル（自然光での透過イメージ）"
+        }
+      }
+    ]
+  },
+
+  {
+    id: "fb-taste-of-japan",
+    category: "fb",
+    year: "2017",
+    tools: ["Ai", "Ps"],
+    cover: "assets/projects/fb-taste-of-japan/cover.jpg",
+    title: {
+      zh: "板長壽司・上膳食堂・串燒雪村 — 餐飲宣傳與餐牌設計",
+      en: "Taste of Japan Group — F&B Campaigns & Menu Design",
+      ja: "板長寿司・上膳食堂・串焼雪村 — 飲食販促＆メニューデザイン"
+    },
+    subtitle: {
+      zh: "聖誕外賣跨媒體推廣（App／雜誌／傳單／FB）及多品牌季節餐牌",
+      en: "Christmas Multi-Channel Promotion & Seasonal / Sake Print Menus",
+      ja: "クリスマス販促キャンペーンおよび季節・日本酒メニュー制作"
+    },
+    scope: {
+      zh: "食品攝影與修圖、App 彈窗、TVB 雜誌廣告、傳單、Facebook 橫幅及日式直排酒單與季節餐牌",
+      en: "Food photography retouching, APP POP visual, magazine ad, flyer, FB banner & seasonal/sake menus",
+      ja: "料理撮影・レタッチ、アプリPOP、雑誌広告、チラシ、FBバナー、季節メニュー・日本酒リスト"
+    },
+    overview: {
+      zh: "任職 Taste of Japan Group 期間，為旗下板長壽司（Itacho Sushi）、上膳食堂（Agezen Shokudo）及串燒雪村（Kushiyaki Sesson）製作多款節慶推廣及日常餐飲印刷品。從聖誕外賣派對系列的食品拍攝、修圖到跨平台廣告延展，以至龍蝦二人前、秋季和食及直排日本酒單，兼顧食慾視覺呈現與清晰價格資訊層級。",
+      en: "Created seasonal promotional campaigns and print menus across Taste of Japan Group's restaurant brands—Itacho Sushi, Agezen Shokudo, and Kushiyaki Sesson. Handled food photography, image retouching, multi-channel Christmas delivery ads (APP POP, TVB magazine, flyer, Facebook banner), and print menu layouts ranging from seasonal lobster dinner sets to vertical Japanese sake lists.",
+      ja: "Taste of Japan Group 在籍時に、板長寿司・上膳食堂・串焼雪村の販促物およびメニューを制作。クリスマス限定テイクアウト企画の料理撮影・レタッチからアプリPOP・雑誌広告・チラシ・Facebookバナーへの展開、さらに季節御膳や縦書き日本酒メニューまで幅広く担当しました。"
+    },
+    gallery: [
+      {
+        src: "assets/projects/fb-taste-of-japan/itacho-christmas-hero.jpg",
+        caption: {
+          zh: "板長壽司聖誕外賣派對 — APP 彈窗主視覺",
+          en: "Itacho Sushi Christmas Promotion — APP Promotion POP Visual",
+          ja: "板長寿司クリスマス企画 — アプリPOPメインビジュアル"
+        }
+      },
+      {
+        src: "assets/projects/fb-taste-of-japan/itacho-campaign.jpg",
+        caption: {
+          zh: "跨媒體延展 — TVB 雜誌廣告、傳單與 Facebook 宣傳橫幅",
+          en: "Campaign Rollout — TVB Magazine Ad, Flyer & Facebook Banner",
+          ja: "メディア展開 — 雑誌広告・チラシ・Facebookバナー"
+        }
+      },
+      {
+        src: "assets/projects/fb-taste-of-japan/agezen-lobster-menu.jpg",
+        caption: {
+          zh: "上膳食堂 — 龍蝦二人前季節晚餐餐牌",
+          en: "Agezen Shokudo — Lobster Set Dinner Menu",
+          ja: "上膳食堂 — ロブスター二人前ディナーメニュー"
+        }
+      },
+      {
+        src: "assets/projects/fb-taste-of-japan/seasonal-sake-menus.jpg",
+        caption: {
+          zh: "板長壽司／上膳食堂季節餐牌與串燒雪村日式直排酒單",
+          en: "Seasonal Set Dinner Menus & Kushiyaki Sesson Vertical Sake Menu",
+          ja: "季節セットメニューおよび串焼雪村・縦書き日本酒メニュー"
+        }
+      }
+    ]
+  }
+];
