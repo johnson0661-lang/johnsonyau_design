@@ -13,14 +13,14 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/main.css">
 </head>
-<body>
+<body class="has-mobile-nav">
 
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="wrap nav-bar">
       <a class="brand" href="#top" aria-label="Johnson Yau Home">
-        <img class="brand-mark" src="logo.png" alt="" width="25" height="25">
+        <img class="brand-mark" src="logo.png" alt="" width="24" height="24">
         <span>JOHNSON YAU<span class="brand-dot">.</span></span>
       </a>
 
@@ -58,11 +58,6 @@
     <div class="hero">
       <div class="wrap hero-grid">
         <div>
-          <div class="hero-plus-grid" aria-hidden="true">
-            <span>+</span><span>+</span><span class="is-amber">+</span><span>+</span>
-            <span>+</span><span>+</span><span>+</span><span>+</span>
-            <span>+</span><span class="is-amber">+</span><span>+</span><span>+</span>
-          </div>
           <p class="kicker en" id="hero-kicker">IP Localization × Multimedia Design</p>
           <h1>
             <span class="h-line" id="hero-line-1">多媒體設計 ×</span>
@@ -78,8 +73,10 @@
         </div>
 
         <figure class="hero-photo">
-          <div class="photo-frame">
-            <img src="profile.jpg" alt="Johnson Yau Portrait" width="500" height="625">
+          <div class="photo-frame-wrap">
+            <div class="photo-frame">
+              <img src="profile.jpg" alt="Johnson Yau Portrait" width="500" height="625">
+            </div>
           </div>
           <figcaption>
             <span class="en" id="hero-cap-left">Johnson Yau</span>
@@ -87,7 +84,7 @@
           </figcaption>
         </figure>
 
-        <span class="vtext" id="hero-vtext" lang="ja" aria-hidden="true"><i class="v-dot"></i>デザインとロ<svg class="v-choon-svg" viewBox="0 0 12 18" aria-hidden="true"><path d="M5.4 2.2C5.4 1.6 6.6 1.6 6.6 2.2C6.45 6.4 6.45 11.6 6.6 15.8C6.6 16.4 5.4 16.4 5.4 15.8C5.55 11.6 5.55 6.4 5.4 2.2Z" fill="currentColor"/></svg>カライズ</span>
+        <span class="vtext" id="hero-vtext" lang="ja" aria-hidden="true"><i class="v-dot"></i><span class="v-label">デザインとロ<svg class="v-choon-svg" viewBox="0 0 12 16" aria-hidden="true"><path d="M5.45 1.6C5.45 1.1 6.55 1.1 6.55 1.6C6.45 5.4 6.45 10.6 6.55 14.4C6.55 14.9 5.45 14.9 5.45 14.4C5.55 10.6 5.55 5.4 5.45 1.6Z" fill="currentColor"/></svg>カライズ</span></span>
       </div>
     </div>
 
@@ -205,7 +202,12 @@
 
   <button type="button" class="to-top" id="to-top" aria-label="回到頂部">↑</button>
 
-  <!-- Film Poster Lightbox -->
+  <!-- Desktop Hover Floating Key Art Poster -->
+  <div class="poster-hover-card" id="poster-hover-card" aria-hidden="true">
+    <img id="poster-hover-img" src="" alt="">
+  </div>
+
+  <!-- Film Poster Lightbox (click/tap any film row to inspect) -->
   <div class="lightbox" id="poster-lightbox" aria-hidden="true" role="dialog" aria-modal="true">
     <button type="button" class="lightbox-btn lightbox-close" id="plb-close" aria-label="關閉">×</button>
     <button type="button" class="lightbox-btn lightbox-prev" id="plb-prev" aria-label="上一張">‹</button>

@@ -19,37 +19,47 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* Minimalist geometric line icons for 01 Scope of Work */
+  /* Minimalist, domain-accurate bare line icons for 01 Scope of Work */
   var SCOPE_ICONS = {
+    /* A: Vector pen nib + typographic curve (Typography / IP Localization) */
     typography:
       '<svg viewBox="0 0 24 24" aria-hidden="true">' +
-        '<path d="M4 7V5h16v2"/>' +
-        '<path d="M12 5v14"/>' +
-        '<path d="M8.5 19h7"/>' +
-        '<rect x="2.5" y="3.5" width="3" height="3" rx="0.5"/>' +
-        '<rect x="18.5" y="3.5" width="3" height="3" rx="0.5"/>' +
+        '<path d="M12 19l7-7 2 2-7 7-3 .5.5-3z"/>' +
+        '<path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>' +
+        '<path d="M2 2l7.586 7.586"/>' +
+        '<circle cx="11" cy="11" r="2"/>' +
       "</svg>",
+    /* B: Pop-up store awning & display booth (Pop-up Store / Exhibition) */
     popup:
       '<svg viewBox="0 0 24 24" aria-hidden="true">' +
-        '<rect x="3" y="4" width="18" height="16" rx="1.5"/>' +
-        '<path d="M3 10h9v10"/>' +
-        '<path d="M12 4v3"/>' +
-        '<path d="M16 14h2.5"/>' +
-        '<path d="M6.5 15h2"/>' +
+        '<path d="M3 9l1.5-5h15L21 9"/>' +
+        '<path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>' +
+        '<path d="M4.5 11.5V20h15v-8.5"/>' +
+        '<path d="M9.5 20v-5.5h5V20"/>' +
       "</svg>",
+    /* C: Isometric packaging box (Licensed Packaging & Merchandise) */
     packaging:
       '<svg viewBox="0 0 24 24" aria-hidden="true">' +
-        '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>' +
-        '<path d="M12 12l8-4.5"/>' +
-        '<path d="M12 12v9"/>' +
-        '<path d="M12 12L4 7.5"/>' +
+        '<path d="M12 2.8L20.5 7.5v9L12 21.2 3.5 16.5v-9L12 2.8z"/>' +
+        '<path d="M12 12.2l8.5-4.7"/>' +
+        '<path d="M12 12.2v9"/>' +
+        '<path d="M12 12.2L3.5 7.5"/>' +
+        '<path d="M7.8 5.1l8.5 4.7"/>' +
       "</svg>",
+    /* D: Print artwork proofing sheet + approval check (Licensor Approval & Pre-press) */
     print:
       '<svg viewBox="0 0 24 24" aria-hidden="true">' +
-        '<path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/>' +
-        '<path d="M9 12.5l2.2 2.2L15.5 10"/>' +
+        '<path d="M14 2.5H6a1.5 1.5 0 0 0-1.5 1.5v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V8L14 2.5z"/>' +
+        '<path d="M14 2.5V8h5.5"/>' +
+        '<path d="M9 14.5l2 2 4.2-4.2"/>' +
       "</svg>"
   };
+
+  /* Guaranteed-vertical Mincho chōonpu SVG inside single .v-label span (zero extra flex gap) */
+  var VERTICAL_CHOON_SVG =
+    '<svg class="v-choon-svg" viewBox="0 0 12 16" aria-hidden="true">' +
+      '<path d="M5.45 1.6C5.45 1.1 6.55 1.1 6.55 1.6C6.45 5.4 6.45 10.6 6.55 14.4C6.55 14.9 5.45 14.9 5.45 14.4C5.55 10.6 5.55 5.4 5.45 1.6Z" fill="currentColor"/>' +
+    "</svg>";
 
   function resolveInitialLang() {
     var params = new URLSearchParams(window.location.search);
@@ -81,17 +91,11 @@
     return found ? loc(found.label) : catId;
   }
 
-  /* Format vertical Japanese string so long-vowel ー ALWAYS renders vertically (immune to webfont vert stripping) */
-  var VERTICAL_CHOON_SVG =
-    '<svg class="v-choon-svg" viewBox="0 0 12 18" aria-hidden="true">' +
-      '<path d="M5.4 2.2C5.4 1.6 6.6 1.6 6.6 2.2C6.45 6.4 6.45 11.6 6.6 15.8C6.6 16.4 5.4 16.4 5.4 15.8C5.55 11.6 5.55 6.4 5.4 2.2Z" fill="currentColor"/>' +
-    "</svg>";
-
   function formatVerticalJp(text) {
     return escapeHtml(text).replace(/ー/g, VERTICAL_CHOON_SVG);
   }
 
-  /* Circular Adobe & Blender SVG badges inspired by Johnson's CV */
+  /* Circular Adobe & Blender SVG badges (unboxed, directly paired with label) */
   function renderToolSvg(tool) {
     if (tool.id === "blender") {
       return (
@@ -151,7 +155,7 @@
 
     var vtext = document.getElementById("hero-vtext");
     if (vtext) {
-      vtext.innerHTML = '<i class="v-dot"></i>' + formatVerticalJp(t.hero.vtext);
+      vtext.innerHTML = '<i class="v-dot"></i><span class="v-label">' + formatVerticalJp(t.hero.vtext) + "</span>";
     }
   }
 
@@ -163,9 +167,8 @@
     document.getElementById("scope-grid").innerHTML = t.scope.items
       .map(function (item) {
         var iconSvg = SCOPE_ICONS[item.icon] || "";
-        var toneClass = item.tone === "amber" ? " is-amber" : "";
         return (
-          '<article class="scope-item' + toneClass + '">' +
+          '<article class="scope-item">' +
             '<div class="scope-top">' +
               '<span class="scope-icon">' + iconSvg + "</span>" +
               '<span class="no">' + escapeHtml(item.no) + "</span>" +
@@ -242,17 +245,15 @@
             '<span class="project-plate">' +
               '<img src="' + escapeHtml(p.cover) + '" alt="' + title + '" loading="lazy" decoding="async">' +
             "</span>" +
-            '<div class="project-body">' +
-              '<div class="project-meta">' +
-                '<span class="project-cat">' + catLabel + "</span>" +
-                '<span class="project-year">' + escapeHtml(p.year) + " · " + (p.gallery ? p.gallery.length : 1) + escapeHtml(t.works.imagesUnit) + "</span>" +
-              "</div>" +
-              "<h3>" + title + "</h3>" +
-              '<p class="project-sub">' + sub + "</p>" +
-              '<div class="project-foot">' +
-                '<div class="project-tools">' + toolsHtml + "</div>" +
-                '<span class="project-cta">' + escapeHtml(t.works.viewCase) + " →</span>" +
-              "</div>" +
+            '<div class="project-meta">' +
+              '<span class="project-cat">' + catLabel + "</span>" +
+              '<span class="project-year">' + escapeHtml(p.year) + " · " + (p.gallery ? p.gallery.length : 1) + escapeHtml(t.works.imagesUnit) + "</span>" +
+            "</div>" +
+            "<h3>" + title + "</h3>" +
+            '<p class="project-sub">' + sub + "</p>" +
+            '<div class="project-foot">' +
+              '<div class="project-tools">' + toolsHtml + "</div>" +
+              '<span class="project-cta">' + escapeHtml(t.works.viewCase) + " →</span>" +
             "</div>" +
           "</a>"
         );
@@ -393,6 +394,7 @@
       toku: t.translation.tokuTag,
       doc: t.translation.docTag
     };
+    var posterCue = t.translation.posterCue || "KEY ART";
 
     state.posterItems = [];
     var html = "";
@@ -405,30 +407,21 @@
         var secondaryTitle = state.lang === "ja" ? f.title.en : f.title.ja;
         var displayTitle = state.lang === "zh" ? "《" + mainTitle + "》" : mainTitle;
         var kindText = kindLabels[f.kind] || "";
-        var badgeClass = f.kind === "toku" ? "film-badge is-toku" : "film-badge";
         var posterSrc = "assets/keyart/" + f.slug + ".jpg";
         var posterIdx = state.posterItems.length;
         state.posterItems.push({
           src: posterSrc,
           caption: displayTitle + " (" + f.year + ")"
         });
-        var caseLink = f.projectId
-          ? '<a class="film-case-link" href="project.html?id=' + encodeURIComponent(f.projectId) + "&lang=" + encodeURIComponent(state.lang) + '">' +
-              escapeHtml(t.works.viewCase) + " →</a>"
-          : "";
         html +=
-          '<li class="film-row">' +
-            '<button type="button" class="film-thumb-btn" data-poster-idx="' + posterIdx + '" aria-label="' + escapeHtml(displayTitle) + '">' +
-              '<img src="' + escapeHtml(posterSrc) + '" alt="' + escapeHtml(displayTitle) + '" loading="lazy" decoding="async" ' +
-                'onerror="this.parentNode.innerHTML=\'<span class=film-thumb-fallback>KEY</span>\'">' +
-            "</button>" +
-            '<div class="film-content">' +
+          '<li class="film-row" role="button" tabindex="0" data-poster-idx="' + posterIdx + '" data-poster="' + escapeHtml(posterSrc) + '">' +
+            '<div class="film-title-wrap">' +
               '<span class="film-title">' + escapeHtml(displayTitle) + "</span>" +
               (secondaryTitle ? '<span class="film-sub-title">' + escapeHtml(secondaryTitle) + "</span>" : "") +
-              '<div class="film-meta">' +
-                (kindText ? '<span class="' + badgeClass + '">' + escapeHtml(kindText) + "</span>" : "") +
-                caseLink +
-              "</div>" +
+            "</div>" +
+            '<div class="film-meta">' +
+              '<span class="film-poster-cue">' + escapeHtml(posterCue) + " ↗</span>" +
+              (kindText ? '<span class="film-badge">' + escapeHtml(kindText) + "</span>" : "") +
             "</div>" +
           "</li>";
       });
@@ -438,14 +431,62 @@
     var listEl = document.getElementById("film-list");
     listEl.innerHTML = html;
 
-    listEl.querySelectorAll(".film-thumb-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        openPosterLightbox(Number(btn.getAttribute("data-poster-idx")) || 0);
+    var hoverCard = document.getElementById("poster-hover-card");
+    var hoverImg = document.getElementById("poster-hover-img");
+
+    function positionHoverCard(clientX, clientY) {
+      if (!hoverCard) return;
+      var cardW = 176;
+      var cardH = 264;
+      var pad = 20;
+      var x = clientX + 26;
+      if (x + cardW + pad > window.innerWidth) {
+        x = clientX - cardW - 26;
+      }
+      var y = clientY - cardH * 0.5;
+      if (y < pad) y = pad;
+      if (y + cardH + pad > window.innerHeight) {
+        y = window.innerHeight - cardH - pad;
+      }
+      hoverCard.style.transform = "translate3d(" + Math.round(x) + "px," + Math.round(y) + "px,0) scale(1)";
+    }
+
+    listEl.querySelectorAll(".film-row").forEach(function (row) {
+      var idx = Number(row.getAttribute("data-poster-idx")) || 0;
+      var src = row.getAttribute("data-poster");
+
+      row.addEventListener("mouseenter", function (e) {
+        if (!hoverCard || !hoverImg || !src) return;
+        hoverImg.src = src;
+        positionHoverCard(e.clientX, e.clientY);
+        hoverCard.classList.add("is-visible");
+      });
+
+      row.addEventListener("mousemove", function (e) {
+        if (!hoverCard || !hoverCard.classList.contains("is-visible")) return;
+        positionHoverCard(e.clientX, e.clientY);
+      });
+
+      row.addEventListener("mouseleave", function () {
+        if (!hoverCard) return;
+        hoverCard.classList.remove("is-visible");
+      });
+
+      row.addEventListener("click", function () {
+        if (hoverCard) hoverCard.classList.remove("is-visible");
+        openPosterLightbox(idx);
+      });
+
+      row.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openPosterLightbox(idx);
+        }
       });
     });
   }
 
-  /* Poster Lightbox for Translation Thumbnails */
+  /* Poster Lightbox (click/tap any film row) */
   function openPosterLightbox(idx) {
     if (!state.posterItems.length) return;
     state.posterIndex = (idx + state.posterItems.length) % state.posterItems.length;
@@ -533,7 +574,7 @@
     document.getElementById("tools-grid").innerHTML = (SITE.tools || [])
       .map(function (tool) {
         return (
-          '<div class="tool-card" title="' + escapeHtml(tool.name) + '">' +
+          '<div class="tool-item" title="' + escapeHtml(tool.name) + '">' +
             renderToolSvg(tool) +
             '<span class="tool-name">' + escapeHtml(tool.name) + "</span>" +
           "</div>"
@@ -620,7 +661,23 @@
     var progressEl = document.getElementById("scroll-progress");
     var toTopEl = document.getElementById("to-top");
     var vtextEl = document.getElementById("hero-vtext");
+    var hoverCard = document.getElementById("poster-hover-card");
+    var sectionIds = ["scope", "works", "translation", "about", "contact"];
     var ticking = false;
+
+    function updateActiveNav(scrollY) {
+      var activeId = "";
+      var offset = 140;
+      for (var i = 0; i < sectionIds.length; i++) {
+        var el = document.getElementById(sectionIds[i]);
+        if (el && el.offsetTop - offset <= scrollY) {
+          activeId = sectionIds[i];
+        }
+      }
+      document.querySelectorAll("[data-nav]").forEach(function (link) {
+        link.classList.toggle("is-active", link.getAttribute("data-nav") === activeId);
+      });
+    }
 
     function update() {
       ticking = false;
@@ -631,6 +688,10 @@
       }
       if (headerEl) headerEl.classList.toggle("scrolled", y > 8);
       if (toTopEl) toTopEl.classList.toggle("is-show", y > window.innerHeight * 0.7);
+      if (hoverCard && hoverCard.classList.contains("is-visible")) {
+        hoverCard.classList.remove("is-visible");
+      }
+      updateActiveNav(y);
       if (vtextEl) {
         if (reduceMotion.matches || window.innerWidth <= 880) {
           vtextEl.style.transform = "";

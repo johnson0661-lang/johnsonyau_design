@@ -97,7 +97,8 @@ window.SITE_DATA = {
         title: "電影翻譯紀錄",
         en: "Subtitle Translation",
         jp: "翻訳記録",
-        intro: "負責院線動畫與特攝電影之日文字幕翻譯（日文 → 繁體中文），兼顧作品世界觀、角色語氣與專有名詞統一。以下為 2017 至 2024 年累積的 28 項參與紀錄，點擊縮圖可檢視海報。",
+        intro: "負責院線動畫與特攝電影之日文字幕翻譯（日文 → 繁體中文），兼顧作品世界觀、角色語氣與專有名詞統一。以下為 2017 至 2024 年累積的 28 項參與紀錄，滑鼠移至片名可預覽海報。",
+        posterCue: "海報",
         stats: [
           { num: "28", em: " 項", label: "院線字幕翻譯作品" },
           { num: "2017–24", em: "", label: "參與年份" },
@@ -305,7 +306,8 @@ window.SITE_DATA = {
         title: "Film Subtitle Archive",
         en: "Subtitle Translation",
         jp: "翻訳記録",
-        intro: "Japanese-to-Traditional Chinese theatrical subtitle translation across 28 anime and tokusatsu releases from 2017 to 2024. Click any poster thumbnail to enlarge.",
+        intro: "Japanese-to-Traditional Chinese theatrical subtitle translation across 28 anime and tokusatsu releases from 2017 to 2024. Hover or click any title to preview its key art.",
+        posterCue: "KEY ART",
         stats: [
           { num: "28", em: "", label: "Theatrical Titles Translated" },
           { num: "2017–24", em: "", label: "Active Years" },
@@ -513,7 +515,8 @@ window.SITE_DATA = {
         title: "映画字幕翻訳実績",
         en: "Subtitle Translation",
         jp: "翻訳記録",
-        intro: "劇場版アニメ・特撮作品の日本語から繁体字中国語への字幕翻訳を担当。2017〜2024年で計28作品に携わりました。サムネイルをクリックするとポスターを拡大表示できます。",
+        intro: "劇場版アニメ・特撮作品の日本語から繁体字中国語への字幕翻訳を担当。2017〜2024年で計28作品に携わりました。作品名にカーソルを合わせるとキーアートが表示されます。",
+        posterCue: "ポスター",
         stats: [
           { num: "28", em: " 作品", label: "劇場字幕翻訳実績" },
           { num: "2017–24", em: "", label: "担当期間" },
