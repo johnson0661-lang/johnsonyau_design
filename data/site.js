@@ -68,14 +68,14 @@ window.SITE_DATA = {
             icon: "packaging",
             tone: "blue",
             title: "授權周邊與實體包裝開發",
-            desc: "遵循日本授權指南（Style Guide）設計影碟限量套裝、戲院餐飲包裝及限定商品，處理刀模結構、材質溝通與供應商報價打樣。"
+            desc: "遵循日本授權指南（Style Guide）設計限量 4K UHD / Blu-ray 影碟套裝、戲院餐飲包裝及限定商品，處理刀模結構、材質規格與供應商報價打樣。"
           },
           {
             no: "D",
             icon: "print",
             tone: "amber",
-            title: "日方審批修訂與印前輸出檢查",
-            desc: "對應日本版權方審批反饋逐項修訂，並把關印刷稿尺寸、出血、色彩與解像度檢查，配合印刷報價與下單跟進。"
+            title: "日方審批、字幕翻譯與印前檢查",
+            desc: "對應日本版權方審批反饋逐項修訂，負責院線動畫與特攝電影日文字幕翻譯，並把關印刷稿尺寸、出血、色彩與解像度檢查，配合印刷報價與下單跟進。"
           }
         ]
       },
@@ -274,21 +274,21 @@ window.SITE_DATA = {
             icon: "popup",
             tone: "amber",
             title: "Pop-up Store & Exhibition Visuals",
-            desc: "Consolidating licensor assets and feedback to design 1:100 floor plans, 3D spatial mockups, display graphics, and on-site promotional materials."
+            desc: "Consolidating licensor assets and feedback to design floor plans, 3D spatial mockups, display graphics, and on-site promotional materials."
           },
           {
             no: "C",
             icon: "packaging",
             tone: "blue",
             title: "Licensed Merchandise & Packaging",
-            desc: "Designing limited Blu-ray/4KUHD box sets, cinema F&B packaging, and official merchandise following Japanese style guides—including die-lines, material specs, and vendor quotations."
+            desc: "Designing limited 4K UHD / Blu-ray box sets, cinema F&B packaging, and official merchandise following Japanese style guides—including die-lines, material specs, vendor quotations, and sampling."
           },
           {
             no: "D",
             icon: "print",
             tone: "amber",
-            title: "Licensor Approvals & Pre-press",
-            desc: "Revising artwork accurately on Japanese licensor feedback while handling pre-press checks (size, bleed, color, resolution), printing quotations, and order follow-up."
+            title: "Licensor Approvals, Subtitling & Pre-press",
+            desc: "Revising artwork accurately on Japanese licensor feedback, translating Japanese-to-Traditional Chinese theatrical subtitles, and handling pre-press checks (size, bleed, color, resolution), printing quotations, and order follow-up."
           }
         ]
       },
@@ -487,21 +487,21 @@ window.SITE_DATA = {
             icon: "popup",
             tone: "amber",
             title: "ポップアップストア・展示ビジュアル設計",
-            desc: "版権素材と要望を整理し、1:100 平面図（Floor Plan）、3D モックアップ、売場グラフィック・什器展開をデザインします。"
+            desc: "版権素材と要望を整理し、平面図（Floor Plan）、3D モックアップ、売場グラフィック・什器展開をデザインします。"
           },
           {
             no: "C",
             icon: "packaging",
             tone: "blue",
             title: "ライセンスグッズ・パッケージ開発",
-            desc: "スタイルガイドに沿った限定映像パッケージ、劇場フード包材、オリジナルグッズのデザインから展開図・仕様確認・業者見積まで対応します。"
+            desc: "スタイルガイドに沿った限定 4K UHD / Blu-ray パッケージ、劇場フード包材、オリジナルグッズのデザインから展開図・仕様確認・業者見積・サンプル確認まで対応します。"
           },
           {
             no: "D",
             icon: "print",
             tone: "amber",
-            title: "版権元監修対応・入稿前チェック",
-            desc: "日本側からの監修フィードバックを正確に反映し、入稿前のサイズ・塗り足し・解像度チェックや印刷見積・発注手配まで丁寧に対応します。"
+            title: "版権元監修・字幕翻訳・入稿前チェック",
+            desc: "日本側からの監修フィードバックを正確に反映し、劇場版アニメ・特撮の繁体字字幕翻訳を担当。入稿前のサイズ・塗り足し・色・解像度チェックや印刷見積・発注手配まで丁寧に対応します。"
           }
         ]
       },

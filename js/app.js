@@ -227,7 +227,7 @@
       return (
         '<button type="button" data-cat="' + escapeHtml(cat.id) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
           escapeHtml(loc(cat.label)) +
-          '<span class="count">' + count + "</span>" +
+          ' <span class="count">' + count + "</span>" +
         "</button>"
       );
     }).join("");
@@ -421,7 +421,7 @@
         return (
           '<button type="button" data-year="' + escapeHtml(item.value) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
             escapeHtml(item.label) +
-            '<span class="count">' + item.count + "</span>" +
+            ' <span class="count">' + item.count + "</span>" +
           "</button>"
         );
       })
