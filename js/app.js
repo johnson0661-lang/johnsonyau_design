@@ -356,8 +356,6 @@
         state.projectPage = targetPage;
         switchGridWithFade("projects-grid", function () {
           renderProjects(SITE.copy[state.lang]);
-          var sec = document.getElementById("works");
-          if (sec) sec.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
         });
       });
     });
