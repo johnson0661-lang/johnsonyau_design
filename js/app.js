@@ -278,10 +278,15 @@
         return (
           '<a class="work-row" href="' + href + '" data-preview="' + escapeHtml(p.cover) + '">' +
             '<span class="work-year">' + escapeHtml(p.year) + "</span>" +
-            '<div class="work-main">' +
-              '<span class="work-cat-inline">' + catLabel + "</span>" +
-              "<h3>" + title + "</h3>" +
-              '<p class="work-sub">' + sub + "</p>" +
+            '<div class="work-main-wrap">' +
+              '<span class="work-mobile-thumb">' +
+                '<img src="' + escapeHtml(p.cover) + '" alt="" loading="lazy" decoding="async">' +
+              "</span>" +
+              '<div class="work-main">' +
+                '<span class="work-cat-inline">' + catLabel + "</span>" +
+                "<h3>" + title + "</h3>" +
+                '<p class="work-sub">' + sub + "</p>" +
+              "</div>" +
             "</div>" +
             '<div class="work-right">' +
               '<div class="project-tools">' + toolsHtml + "</div>" +
@@ -587,22 +592,33 @@
       })
       .join("");
 
+    function renderTimelineItems(items) {
+      return (items || [])
+        .map(function (item) {
+          return (
+            "<li>" +
+              '<div class="tl-period">' + escapeHtml(item.period) + "</div>" +
+              "<div>" +
+                '<h4 class="tl-role">' + escapeHtml(item.role) + "</h4>" +
+                '<div class="tl-org">' + escapeHtml(item.org) + "</div>" +
+                '<p class="tl-summary">' + escapeHtml(item.summary) + "</p>" +
+              "</div>" +
+            "</li>"
+          );
+        })
+        .join("");
+    }
+
     document.getElementById("career-h").textContent = t.about.careerHeading;
     document.getElementById("career-en").textContent = t.about.careerEn;
-    document.getElementById("career-list").innerHTML = t.about.career
-      .map(function (item) {
-        return (
-          "<li>" +
-            '<div class="tl-period">' + escapeHtml(item.period) + "</div>" +
-            "<div>" +
-              '<h4 class="tl-role">' + escapeHtml(item.role) + "</h4>" +
-              '<div class="tl-org">' + escapeHtml(item.org) + "</div>" +
-              '<p class="tl-summary">' + escapeHtml(item.summary) + "</p>" +
-            "</div>" +
-          "</li>"
-        );
-      })
-      .join("");
+    document.getElementById("career-list").innerHTML = renderTimelineItems(t.about.career);
+
+    var flHeading = document.getElementById("freelance-h");
+    var flEn = document.getElementById("freelance-en");
+    var flList = document.getElementById("freelance-list");
+    if (flHeading) flHeading.textContent = t.about.freelanceHeading;
+    if (flEn) flEn.textContent = t.about.freelanceEn;
+    if (flList) flList.innerHTML = renderTimelineItems(t.about.freelance);
 
     document.getElementById("tools-h").textContent = t.about.toolsHeading;
     document.getElementById("tools-en").textContent = t.about.toolsEn;

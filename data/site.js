@@ -61,7 +61,7 @@ window.SITE_DATA = {
             icon: "popup",
             tone: "amber",
             title: "快閃店與展覽空間視覺規劃",
-            desc: "協調多方意見與日方素材，負責平面動線圖（Floor Plan）、3D 空間模擬圖（Mockup）、陳列視覺與現場宣傳物料。"
+            desc: "整合多方意見與日方素材，製作平面動線圖（Floor Plan）、3D 空間模擬圖（Mockup）、陳列視覺與現場宣傳物料。"
           },
           {
             no: "C",
@@ -74,8 +74,8 @@ window.SITE_DATA = {
             no: "D",
             icon: "print",
             tone: "amber",
-            title: "日方審批修訂與印刷輸出管理",
-            desc: "對應日本版權方審批反饋逐項修訂，同時把關印刷稿出血、色彩、解像度與生產排程，確保設計如期高質落地。"
+            title: "日方審批修訂與印前輸出檢查",
+            desc: "對應日本版權方審批反饋逐項修訂，並把關印刷稿尺寸、出血、色彩與解像度檢查，配合印刷報價與下單跟進。"
           }
         ]
       },
@@ -134,8 +134,8 @@ window.SITE_DATA = {
         jp: "私について",
         paragraphs: [
           "我是 Johnson Yau，香港多媒體設計師，畢業於香港知專設計學院（HKDI）視覺傳意高級文憑，現職 <b>Neofilms Limited — Manager – Multimedia Design</b>。",
-          "多年來深耕日本動漫與特攝 IP 授權領域，專注將日本原廠美學轉化為在地觀眾熟悉且符合授權標準的設計成品——從標題字體重構、實體包裝與限定周邊開發，到商場快閃店 3D 空間規劃及供應商生產統籌，均具備完整實戰經驗。",
-          "持有 <b>JLPT N1</b> 資格，能直接閱讀日文授權手冊與版權方審批反饋，大幅減少跨語言溝通落差；同時累積 28 部日本院線動畫與特攝電影的繁體中文字幕翻譯實績。"
+          "多年來深耕日本動漫與特攝 IP 授權領域，專注將日本原廠美學轉化為在地觀眾熟悉且符合授權標準的設計成品——從標題字體重構、實體包裝與限定周邊開發，到商場快閃店 3D 空間視覺規劃與印刷報價跟進，均具備完整實戰經驗。",
+          "持有 <b>JLPT N1</b> 資格，能直接閱讀日文授權手冊與版權方審批反饋，減少跨語言溝通落差；同時累積 28 部日本院線動畫與特攝電影的繁體中文字幕翻譯實績。"
         ],
         facts: [
           { k: "姓名", v: "Johnson Yau" },
@@ -147,6 +147,8 @@ window.SITE_DATA = {
         ],
         careerHeading: "工作經歷",
         careerEn: "Career Timeline",
+        freelanceHeading: "獨立／兼職專案",
+        freelanceEn: "Freelance",
         toolsHeading: "常用軟件與工具",
         toolsEn: "Software",
         career: [
@@ -154,19 +156,13 @@ window.SITE_DATA = {
             period: "2023.10 – 現職",
             role: "Manager – Multimedia Design",
             org: "Neofilms Limited",
-            summary: "主導日本 IP 電影宣傳物料、字體在地化、授權周邊、商場快閃店設計與供應商報價生產統籌。"
+            summary: "主導日本 IP 電影宣傳物料、字體在地化、授權周邊、商場快閃店設計與供應商印刷報價跟進。"
           },
           {
             period: "2022.06 – 2023.09",
             role: "Senior Multimedia Designer",
             org: "Neofilms Limited",
-            summary: "負責大型院線動畫及特攝作品視覺統籌、實體包裝開發與跨區宣傳延展。"
-          },
-          {
-            period: "2022.12 – 2023.05",
-            role: "Multimedia Designer（Freelance）",
-            org: "Suzume HK（鈴芽之旅）",
-            summary: "參與電影預售套票與限定周邊（閃卡及透明幻燈片）之結構與平面設計。"
+            summary: "負責大型院線動畫及特攝作品視覺製作、實體包裝開發與跨區宣傳延展。"
           },
           {
             period: "2021.11 – 2022.05",
@@ -185,6 +181,14 @@ window.SITE_DATA = {
             role: "Junior Graphic Designer",
             org: "Taste of Japan Group",
             summary: "負責板長壽司、上膳食堂及串燒雪村等餐飲品牌之節慶宣傳、餐牌設計、食品攝影修圖及印刷跟單。"
+          }
+        ],
+        freelance: [
+          {
+            period: "2022.12 – 2023.05",
+            role: "Multimedia Designer（Freelance）",
+            org: "Suzume HK（鈴芽之旅）",
+            summary: "工餘獨立參與電影預售套票與限定周邊（閃卡及透明幻燈片）之結構與平面設計。"
           }
         ]
       },
@@ -235,7 +239,7 @@ window.SITE_DATA = {
         titleLine1: "Multimedia Design ×",
         titleLine2: "Japanese IP Localization",
         role: "Johnson Yau — Manager – Multimedia Design",
-        lede: "Hong Kong-based multimedia designer specializing in Japanese anime & tokusatsu IP localization—from custom Chinese/English typeface adaptation and pop-up store spatial design to physical packaging, merchandise, and theatrical subtitling.",
+        lede: "Hong Kong-based multimedia designer specializing in Japanese anime & tokusatsu IP localization—from custom Chinese/English typeface adaptation and pop-up store visual design to physical packaging, merchandise, and theatrical subtitling.",
         tags: [
           "<b>JLPT N1</b> Japanese",
           "Hong Kong",
@@ -269,22 +273,22 @@ window.SITE_DATA = {
             no: "B",
             icon: "popup",
             tone: "amber",
-            title: "Pop-up Store & Exhibition Planning",
-            desc: "Coordinating stakeholders and licensor assets to produce 1:100 floor plans, 3D spatial mockups, display graphics, and on-site promotional materials."
+            title: "Pop-up Store & Exhibition Visuals",
+            desc: "Consolidating licensor assets and feedback to design 1:100 floor plans, 3D spatial mockups, display graphics, and on-site promotional materials."
           },
           {
             no: "C",
             icon: "packaging",
             tone: "blue",
             title: "Licensed Merchandise & Packaging",
-            desc: "Designing limited Blu-ray/4KUHD box sets, cinema F&B packaging, and official merchandise following Japanese style guides—including die-lines, material sourcing, and vendor coordination."
+            desc: "Designing limited Blu-ray/4KUHD box sets, cinema F&B packaging, and official merchandise following Japanese style guides—including die-lines, material specs, and vendor quotations."
           },
           {
             no: "D",
             icon: "print",
             tone: "amber",
-            title: "Licensor Approvals & Print Production",
-            desc: "Iterating artwork accurately on Japanese licensor feedback while managing pre-press checks, quotations, color/bleed accuracy, and production schedules."
+            title: "Licensor Approvals & Pre-press",
+            desc: "Revising artwork accurately on Japanese licensor feedback while handling pre-press checks (size, bleed, color, resolution), printing quotations, and order follow-up."
           }
         ]
       },
@@ -293,7 +297,7 @@ window.SITE_DATA = {
         title: "Selected Works",
         en: "Portfolio",
         jp: "制作実績",
-        intro: "Curated commercial projects across Japanese IP typeface localization, pop-up store planning, physical packaging, merchandise, and F&B campaigns. Select any project to inspect full design plates and specs.",
+        intro: "Curated commercial projects across Japanese IP typeface localization, pop-up store design, physical packaging, merchandise, and F&B campaigns. Select any project to inspect full design plates and specs.",
         allLabel: "All",
         viewCase: "View Case",
         imagesUnit: " plates",
@@ -343,7 +347,7 @@ window.SITE_DATA = {
         jp: "私について",
         paragraphs: [
           "I'm Johnson Yau, a Hong Kong-based multimedia designer with a deep appreciation for Japanese culture and minimalist visual craft. After graduating with a Higher Diploma in Visual Communication from HKDI, I have spent years in the IP licensing industry and currently serve as <b>Manager – Multimedia Design at Neofilms Limited</b>.",
-          "My work spans the full lifecycle of Japanese IP localization in Hong Kong and regional markets—from crafting custom localized title typefaces and physical Blu-ray/F&B packaging to planning 3D mall pop-up stores and managing vendor quotations and print production.",
+          "My work focuses on hands-on visual execution for Japanese IP localization in Hong Kong and regional markets—from custom localized title typefaces and physical Blu-ray/F&B packaging to 3D mall pop-up store visuals, printing quotations, and pre-press checks.",
           "Holding <b>JLPT N1</b> allows me to interpret Japanese style guides and licensor revision notes directly without losing nuance, alongside translating theatrical subtitles for 28 Japanese anime and tokusatsu films."
         ],
         facts: [
@@ -356,6 +360,8 @@ window.SITE_DATA = {
         ],
         careerHeading: "Career Timeline",
         careerEn: "Experience",
+        freelanceHeading: "Freelance Projects",
+        freelanceEn: "Independent",
         toolsHeading: "Software",
         toolsEn: "Toolkit",
         career: [
@@ -363,19 +369,13 @@ window.SITE_DATA = {
             period: "Oct 2023 – Present",
             role: "Manager – Multimedia Design",
             org: "Neofilms Limited",
-            summary: "Leading Japanese IP key art adaptation, custom typefaces, licensed merchandise, pop-up store design, and vendor production coordination."
+            summary: "Leading Japanese IP key art adaptation, custom typefaces, licensed merchandise, pop-up store visuals, and print vendor quotations."
           },
           {
             period: "Jun 2022 – Sep 2023",
             role: "Senior Multimedia Designer",
             org: "Neofilms Limited",
-            summary: "Directed multimedia campaigns, limited physical video packaging, and regional cinema promotional rollouts."
-          },
-          {
-            period: "Dec 2022 – May 2023",
-            role: "Multimedia Designer (Freelance)",
-            org: "Suzume HK",
-            summary: "Designed pre-sell ticket packages featuring lenticular cards and clear slide collectibles."
+            summary: "Handled multimedia campaign visuals, limited physical video packaging, and regional cinema promotional materials."
           },
           {
             period: "Nov 2021 – May 2022",
@@ -394,6 +394,14 @@ window.SITE_DATA = {
             role: "Junior Graphic Designer",
             org: "Taste of Japan Group",
             summary: "Designed seasonal menus, promotional posters, digital popups, and print ads for Itacho Sushi, Agezen Shokudo, and Kushiyaki Sesson."
+          }
+        ],
+        freelance: [
+          {
+            period: "Dec 2022 – May 2023",
+            role: "Multimedia Designer (Freelance)",
+            org: "Suzume HK",
+            summary: "Independent side engagement designing pre-sell ticket packages featuring lenticular cards and clear slide collectibles."
           }
         ]
       },
@@ -444,7 +452,7 @@ window.SITE_DATA = {
         titleLine1: "マルチメディアデザイン ×",
         titleLine2: "日本IPローカライズ",
         role: "Johnson Yau — Manager – Multimedia Design",
-        lede: "香港を拠点とするマルチメディアデザイナー。日本のアニメ・特撮IPにおける繁体字タイトルロゴ制作、キービジュアル展開、ポップアップストア空間設計、パッケージ・グッズ企画、劇場版字幕翻訳まで一貫して担当しています。",
+        lede: "香港を拠点とするマルチメディアデザイナー。日本のアニメ・特撮IPにおける繁体字タイトルロゴ制作、キービジュアル展開、ポップアップストア空間デザイン、パッケージ・グッズ企画、劇場版字幕翻訳まで幅広く担当しています。",
         tags: [
           "<b>JLPT N1</b> 日本語",
           "香港拠点",
@@ -465,7 +473,7 @@ window.SITE_DATA = {
         title: "業務領域",
         en: "Scope of Work",
         jp: "仕事の範囲",
-        intro: "デザイン制作から実物出力・施工進行までを主軸としつつ、JLPT N1 の日本語力を活かして版権元の監修ガイドライン把握、修正対応、映像字幕翻訳をスムーズに推進します。",
+        intro: "デザイン制作から実物入稿データ作成までを主軸としつつ、JLPT N1 の日本語力を活かして版権元の監修ガイドライン把握、修正対応、映像字幕翻訳をスムーズに推進します。",
         items: [
           {
             no: "A",
@@ -478,22 +486,22 @@ window.SITE_DATA = {
             no: "B",
             icon: "popup",
             tone: "amber",
-            title: "ポップアップストア・展示空間企画",
-            desc: "関係者との調整から版権素材の整理、1:100 平面図（Floor Plan）、3D モックアップ、売場グラフィック・什器展開までを手掛けます。"
+            title: "ポップアップストア・展示ビジュアル設計",
+            desc: "版権素材と要望を整理し、1:100 平面図（Floor Plan）、3D モックアップ、売場グラフィック・什器展開をデザインします。"
           },
           {
             no: "C",
             icon: "packaging",
             tone: "blue",
             title: "ライセンスグッズ・パッケージ開発",
-            desc: "スタイルガイドに沿った限定映像パッケージ、劇場フード包材、オリジナルグッズのデザインから展開図・仕様確認・業者発注まで対応します。"
+            desc: "スタイルガイドに沿った限定映像パッケージ、劇場フード包材、オリジナルグッズのデザインから展開図・仕様確認・業者見積まで対応します。"
           },
           {
             no: "D",
             icon: "print",
             tone: "amber",
-            title: "版権元監修対応・印刷進行管理",
-            desc: "日本側からの監修フィードバックを正確に反映し、入稿前のサイズ・塗り足し・解像度チェックや見積・生産スケジュールを管理します。"
+            title: "版権元監修対応・入稿前チェック",
+            desc: "日本側からの監修フィードバックを正確に反映し、入稿前のサイズ・塗り足し・解像度チェックや印刷見積・発注手配まで丁寧に対応します。"
           }
         ]
       },
@@ -502,7 +510,7 @@ window.SITE_DATA = {
         title: "制作実績",
         en: "Selected Works",
         jp: "制作実績",
-        intro: "ロゴローカライズ、ポップアップストア、映像・食品パッケージ、限定グッズ、飲食プロモーションなど代表的な実案件を掲載しています。各カードから詳細と図版をご覧いただけます。",
+        intro: "ロゴローカライズ、ポップアップストア、映像・食品パッケージ、限定グッズ、飲食プロモーションなど代表的な実案件を掲載しています。各項目から詳細と図版をご覧いただけます。",
         allLabel: "すべて",
         viewCase: "詳細を見る",
         imagesUnit: "点",
@@ -552,7 +560,7 @@ window.SITE_DATA = {
         jp: "私について",
         paragraphs: [
           "香港を拠点とするマルチメディアデザイナーの Johnson Yau です。HKDI（香港知専設計学院）ビジュアルコミュニケーション学科を卒業後、日本IPライセンス業界でキャリアを重ね、現在は <b>Neofilms Limited にて Manager – Multimedia Design</b> を務めています。",
-          "日本文化への深い理解とミニマルな設計美学を強みに、タイトルロゴのローカライズ、限定版パッケージやグッズの商品化、商業施設でのポップアップストア3D設計、協力会社との製造・印刷進行まで幅広く一貫対応しています。",
+          "日本文化への深い理解とミニマルな設計美学を強みに、タイトルロゴのローカライズ、限定版パッケージやグッズの商品化、商業施設でのポップアップストア3Dビジュアル制作、印刷見積・入稿チェックまで一貫して手掛けています。",
           "<b>JLPT N1</b> を取得しており、日本語のスタイルガイドや版権元からの細かな監修指示を直接読み解くことが可能です。あわせて28本の日本劇場作品の繁体字字幕翻訳も手掛けてきました。"
         ],
         facts: [
@@ -565,6 +573,8 @@ window.SITE_DATA = {
         ],
         careerHeading: "職歴",
         careerEn: "Career Timeline",
+        freelanceHeading: "フリーランス実績",
+        freelanceEn: "Freelance",
         toolsHeading: "使用ソフト",
         toolsEn: "Software",
         career: [
@@ -572,19 +582,13 @@ window.SITE_DATA = {
             period: "2023.10 – 現在",
             role: "Manager – Multimedia Design",
             org: "Neofilms Limited",
-            summary: "日本IP映画の宣伝ビジュアル、ロゴローカライズ、限定グッズ、ポップアップストア設計および業者進行管理を統括。"
+            summary: "日本IP映画の宣伝ビジュアル、ロゴローカライズ、限定グッズ、ポップアップストア設計および印刷見積・発注手配を担当。"
           },
           {
             period: "2022.06 – 2023.09",
             role: "Senior Multimedia Designer",
             org: "Neofilms Limited",
-            summary: "劇場版アニメ・特撮のプロモーション統括、映像パッケージ開発、アジア各地域向け素材展開を担当。"
-          },
-          {
-            period: "2022.12 – 2023.05",
-            role: "Multimedia Designer（フリーランス）",
-            org: "Suzume HK（すずめの戸締まり）",
-            summary: "前売券限定パッケージ（レンチキュラーカード／クリアスライド仕様）を企画・デザイン。"
+            summary: "劇場版アニメ・特撮のプロモーション制作、映像パッケージ開発、アジア各地域向け素材展開を担当。"
           },
           {
             period: "2021.11 – 2022.05",
@@ -603,6 +607,14 @@ window.SITE_DATA = {
             role: "Junior Graphic Designer",
             org: "Taste of Japan Group",
             summary: "板長寿司・上膳食堂・串焼雪村などの季節メニュー、販促ポスター、撮影・レタッチ・印刷手配を担当。"
+          }
+        ],
+        freelance: [
+          {
+            period: "2022.12 – 2023.05",
+            role: "Multimedia Designer（フリーランス）",
+            org: "Suzume HK（すずめの戸締まり）",
+            summary: "本業と並行して前売券限定パッケージ（レンチキュラーカード／クリアスライド仕様）を企画・デザイン。"
           }
         ]
       },
