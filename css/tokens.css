@@ -1,26 +1,36 @@
 /* ==========================================================================
    Design Tokens & Base Reset
-   Japanese Print / Editorial Aesthetic for Johnson Yau Portfolio
+   CV & Portfolio-Inspired Japanese Studio Palette for Johnson Yau
+   Cool Studio Paper + Cerulean Blue + Warm Amber Gold + Sumi Charcoal
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* Surface & Ink Palette (Warm Paper + Sumi Ink + Shu-iro Vermilion) */
-  --bg: #f7f6f2;
-  --surface: #fcfbf8;
+  /* Surface & Ink Palette (Inspired by Johnson Yau's CV & Portfolio PDFs) */
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --surface-soft: #f0f4f8;
   --surface-pure: #ffffff;
-  --ink: #23231f;
-  --muted: #5c5a53;
-  --faint: #8c897f;
-  --line: #dbd7cc;
-  --line-soft: #e8e4db;
-  --accent: #a63d2a;
-  --accent-soft: rgba(166, 61, 42, 0.08);
+  --ink: #1e242b;
+  --muted: #525e6d;
+  --faint: #8492a3;
+  --line: #d4dfe9;
+  --line-soft: #e6edf3;
+
+  /* Brand Accents from CV / Portfolio */
+  --accent: #3589c4;         /* Cerulean Sky Blue (Portfolio headings & badges) */
+  --accent-deep: #246a9c;
+  --accent-tint: #edf5fc;
+  --accent-border: #9ecae8;
+
+  --amber: #df9b2d;          /* Warm Amber Gold (CV monogram & icon accents) */
+  --amber-tint: #fdf6e9;
+  --amber-border: #edd19a;
 
   /* Typography */
   --serif: "Noto Serif TC", "Noto Serif JP", Georgia, serif;
-  --serif-jp: "Noto Serif JP", "Noto Serif TC", Georgia, serif;
+  --serif-jp: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif TC", serif;
   --sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans", sans-serif;
   --latin: "Archivo", var(--sans);
 

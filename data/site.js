@@ -51,21 +51,29 @@ window.SITE_DATA = {
         items: [
           {
             no: "A",
+            icon: "typography",
+            tone: "blue",
             title: "日本 IP 物料與字體在地化",
             desc: "按日本原廠設計元素重構繁體中文、簡體中文及英文標題字與標誌，延伸至主視覺海報、預告片及各類宣傳物料。"
           },
           {
             no: "B",
+            icon: "popup",
+            tone: "amber",
             title: "快閃店與展覽空間視覺規劃",
             desc: "協調多方意見與日方素材，負責平面動線圖（Floor Plan）、3D 空間模擬圖（Mockup）、陳列視覺與現場宣傳物料。"
           },
           {
             no: "C",
+            icon: "packaging",
+            tone: "blue",
             title: "授權周邊與實體包裝開發",
             desc: "遵循日本授權指南（Style Guide）設計影碟限量套裝、戲院餐飲包裝及限定商品，處理刀模結構、材質溝通與供應商報價打樣。"
           },
           {
             no: "D",
+            icon: "print",
+            tone: "amber",
             title: "日方審批修訂與印刷輸出管理",
             desc: "對應日本版權方審批反饋逐項修訂，同時把關印刷稿出血、色彩、解像度與生產排程，確保設計如期高質落地。"
           }
@@ -80,6 +88,8 @@ window.SITE_DATA = {
         allLabel: "全部",
         viewCase: "查看案例",
         imagesUnit: "張圖",
+        prevPage: "← 上一頁",
+        nextPage: "下一頁 →",
         note: "<b>關於案例展示：</b>部分商業專案涉及授權方及內部規範，未公開所有原檔或細節；如有需要，歡迎於面談時進一步說明實際製作與審批流程。"
       },
       translation: {
@@ -87,7 +97,7 @@ window.SITE_DATA = {
         title: "電影翻譯紀錄",
         en: "Subtitle Translation",
         jp: "翻訳記録",
-        intro: "負責院線動畫與特攝電影之日文字幕翻譯（日文 → 繁體中文），兼顧作品世界觀、角色語氣與專有名詞統一。以下為 2017 至 2024 年累積的 28 項參與紀錄。",
+        intro: "負責院線動畫與特攝電影之日文字幕翻譯（日文 → 繁體中文），兼顧作品世界觀、角色語氣與專有名詞統一。以下為 2017 至 2024 年累積的 28 項參與紀錄，點擊縮圖可檢視海報。",
         stats: [
           { num: "28", em: " 項", label: "院線字幕翻譯作品" },
           { num: "2017–24", em: "", label: "參與年份" },
@@ -114,7 +124,7 @@ window.SITE_DATA = {
         animeTag: "動畫",
         tokuTag: "特攝",
         docTag: "特輯",
-        roleLine: "各作品的詳細分工與合作形式，可於面談時說明。作品名稱與版權均屬各版權持有人所有。"
+        roleLine: "各作品的詳細分工與合作形式，可於面談時說明。海報圖像版權屬各版權持有人所有，僅作作品識別。"
       },
       about: {
         no: "04",
@@ -137,7 +147,7 @@ window.SITE_DATA = {
         careerHeading: "工作經歷",
         careerEn: "Career Timeline",
         toolsHeading: "常用軟件與工具",
-        toolsEn: "Toolkit",
+        toolsEn: "Software",
         career: [
           {
             period: "2023.10 – 現職",
@@ -187,7 +197,7 @@ window.SITE_DATA = {
         copiedBtn: "已複製 ✓"
       },
       footer: {
-        left: "© 2026 Johnson Yau — Multimedia Design × IP Localization",
+        left: "© 2027 Johnson Yau",
         right: "Hong Kong"
       },
       detail: {
@@ -249,21 +259,29 @@ window.SITE_DATA = {
         items: [
           {
             no: "A",
+            icon: "typography",
+            tone: "blue",
             title: "IP Localization & Typeface Design",
             desc: "Adapting official Japanese title logos into Traditional Chinese, Simplified Chinese, and English while extending key art across posters, trailers, and OOH media."
           },
           {
             no: "B",
+            icon: "popup",
+            tone: "amber",
             title: "Pop-up Store & Exhibition Planning",
             desc: "Coordinating stakeholders and licensor assets to produce 1:100 floor plans, 3D spatial mockups, display graphics, and on-site promotional materials."
           },
           {
             no: "C",
+            icon: "packaging",
+            tone: "blue",
             title: "Licensed Merchandise & Packaging",
             desc: "Designing limited Blu-ray/4KUHD box sets, cinema F&B packaging, and official merchandise following Japanese style guides—including die-lines, material sourcing, and vendor coordination."
           },
           {
             no: "D",
+            icon: "print",
+            tone: "amber",
             title: "Licensor Approvals & Print Production",
             desc: "Iterating artwork accurately on Japanese licensor feedback while managing pre-press checks, quotations, color/bleed accuracy, and production schedules."
           }
@@ -278,6 +296,8 @@ window.SITE_DATA = {
         allLabel: "All",
         viewCase: "View Case",
         imagesUnit: " plates",
+        prevPage: "← Prev",
+        nextPage: "Next →",
         note: "<b>Note on Confidentiality:</b> Selected commercial assets are subject to licensor guidelines. Full production files and approval workflows can be shared during interviews."
       },
       translation: {
@@ -285,7 +305,7 @@ window.SITE_DATA = {
         title: "Film Subtitle Archive",
         en: "Subtitle Translation",
         jp: "翻訳記録",
-        intro: "Japanese-to-Traditional Chinese theatrical subtitle translation across 28 anime and tokusatsu releases from 2017 to 2024, maintaining franchise terminology and character voice.",
+        intro: "Japanese-to-Traditional Chinese theatrical subtitle translation across 28 anime and tokusatsu releases from 2017 to 2024. Click any poster thumbnail to enlarge.",
         stats: [
           { num: "28", em: "", label: "Theatrical Titles Translated" },
           { num: "2017–24", em: "", label: "Active Years" },
@@ -312,7 +332,7 @@ window.SITE_DATA = {
         animeTag: "Anime",
         tokuTag: "Tokusatsu",
         docTag: "Featurette",
-        roleLine: "Specific division of responsibilities can be discussed in interviews. All titles belong to their respective copyright holders."
+        roleLine: "Specific division of responsibilities can be discussed in interviews. Key art posters © respective copyright holders, shown for identification."
       },
       about: {
         no: "04",
@@ -334,8 +354,8 @@ window.SITE_DATA = {
         ],
         careerHeading: "Career Timeline",
         careerEn: "Experience",
-        toolsHeading: "Software & Toolkit",
-        toolsEn: "Tools",
+        toolsHeading: "Software",
+        toolsEn: "Toolkit",
         career: [
           {
             period: "Oct 2023 – Present",
@@ -385,7 +405,7 @@ window.SITE_DATA = {
         copiedBtn: "Copied ✓"
       },
       footer: {
-        left: "© 2026 Johnson Yau — Multimedia Design × IP Localization",
+        left: "© 2027 Johnson Yau",
         right: "Hong Kong"
       },
       detail: {
@@ -447,21 +467,29 @@ window.SITE_DATA = {
         items: [
           {
             no: "A",
+            icon: "typography",
+            tone: "blue",
             title: "日本IPローカライズ・ロゴ制作",
             desc: "日本版ロゴの意匠を継承しつつ、繁体字・簡体字・英語版のタイトルロゴを再構築し、ポスターや予告編・各種プロモーションへ展開します。"
           },
           {
             no: "B",
+            icon: "popup",
+            tone: "amber",
             title: "ポップアップストア・展示空間企画",
             desc: "関係者との調整から版権素材の整理、1:100 平面図（Floor Plan）、3D モックアップ、売場グラフィック・什器展開までを手掛けます。"
           },
           {
             no: "C",
+            icon: "packaging",
+            tone: "blue",
             title: "ライセンスグッズ・パッケージ開発",
             desc: "スタイルガイドに沿った限定映像パッケージ、劇場フード包材、オリジナルグッズのデザインから展開図・仕様確認・業者発注まで対応します。"
           },
           {
             no: "D",
+            icon: "print",
+            tone: "amber",
             title: "版権元監修対応・印刷進行管理",
             desc: "日本側からの監修フィードバックを正確に反映し、入稿前のサイズ・塗り足し・解像度チェックや見積・生産スケジュールを管理します。"
           }
@@ -476,6 +504,8 @@ window.SITE_DATA = {
         allLabel: "すべて",
         viewCase: "詳細を見る",
         imagesUnit: "点",
+        prevPage: "← 前へ",
+        nextPage: "次へ →",
         note: "<b>公開範囲について：</b>一部案件は版権元・クライアント規定により抜粋掲載としています。詳細プロセスは面談時にご説明可能です。"
       },
       translation: {
@@ -483,7 +513,7 @@ window.SITE_DATA = {
         title: "映画字幕翻訳実績",
         en: "Subtitle Translation",
         jp: "翻訳記録",
-        intro: "劇場版アニメ・特撮作品の日本語から繁体字中国語への字幕翻訳を担当。作品固有の用語やキャラクターの口調を大切にし、2017〜2024年で計28作品に携わりました。",
+        intro: "劇場版アニメ・特撮作品の日本語から繁体字中国語への字幕翻訳を担当。2017〜2024年で計28作品に携わりました。サムネイルをクリックするとポスターを拡大表示できます。",
         stats: [
           { num: "28", em: " 作品", label: "劇場字幕翻訳実績" },
           { num: "2017–24", em: "", label: "担当期間" },
@@ -510,7 +540,7 @@ window.SITE_DATA = {
         animeTag: "アニメ",
         tokuTag: "特撮",
         docTag: "特典映像",
-        roleLine: "各作品の詳細な担当範囲は面談時にご説明いたします。作品名および権利は各版権元に帰属します。"
+        roleLine: "各作品の詳細な担当範囲は面談時にご説明いたします。キーアートの著作権は各権利者に帰属します。"
       },
       about: {
         no: "04",
@@ -532,8 +562,8 @@ window.SITE_DATA = {
         ],
         careerHeading: "職歴",
         careerEn: "Career Timeline",
-        toolsHeading: "使用ツール",
-        toolsEn: "Toolkit",
+        toolsHeading: "使用ソフト",
+        toolsEn: "Software",
         career: [
           {
             period: "2023.10 – 現在",
@@ -583,7 +613,7 @@ window.SITE_DATA = {
         copiedBtn: "コピーしました ✓"
       },
       footer: {
-        left: "© 2026 Johnson Yau — Multimedia Design × IP Localization",
+        left: "© 2027 Johnson Yau",
         right: "Hong Kong"
       },
       detail: {
@@ -606,13 +636,13 @@ window.SITE_DATA = {
     }
   },
   tools: [
-    { code: "Ai", name: "Illustrator" },
-    { code: "Ps", name: "Photoshop" },
-    { code: "Id", name: "InDesign" },
-    { code: "Pr", name: "Premiere Pro" },
-    { code: "Ae", name: "After Effects" },
-    { code: "Dn", name: "Dimension" },
-    { code: "Lr", name: "Lightroom" },
-    { code: "3D", name: "Blender" }
+    { id: "ai", code: "Ai", name: "Illustrator", bg: "#330000", fg: "#FF9A00", ring: "#E28714" },
+    { id: "ps", code: "Ps", name: "Photoshop", bg: "#001E36", fg: "#31A8FF", ring: "#298FD9" },
+    { id: "id", code: "Id", name: "InDesign", bg: "#49021F", fg: "#FF3366", ring: "#D92B57" },
+    { id: "pr", code: "Pr", name: "Premiere Pro", bg: "#00005B", fg: "#9999FF", ring: "#7F7FE0" },
+    { id: "ae", code: "Ae", name: "After Effects", bg: "#00005B", fg: "#9999FF", ring: "#7F7FE0" },
+    { id: "dn", code: "Dn", name: "Dimension", bg: "#0E2F1B", fg: "#41D97B", ring: "#32B865" },
+    { id: "lr", code: "Lr", name: "Lightroom", bg: "#001E36", fg: "#31A8FF", ring: "#298FD9" },
+    { id: "blender", code: "3D", name: "Blender", bg: "#1E242B", fg: "#EA7600", ring: "#EA7600" }
   ]
 };
