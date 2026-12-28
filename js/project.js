@@ -53,9 +53,38 @@
     return projectId ? null : PROJECTS[0] || null;
   }
 
+  var lastFocusedEl = null;
+  var SITE_ORIGIN = "https://johnson0661-lang.github.io/johnsonyau_design/";
+
+  function formatYear(str) {
+    return String(str == null ? "" : str).replace(/\{year\}/g, String(new Date().getFullYear()));
+  }
+
+  function setAria(selector, label) {
+    if (!label) return;
+    var el = document.querySelector(selector);
+    if (el) el.setAttribute("aria-label", label);
+  }
+
+  function setMeta(selector, content) {
+    if (!content) return;
+    var el = document.querySelector(selector);
+    if (el) el.setAttribute("content", content);
+  }
+
   function renderProject() {
     var t = SITE.copy[state.lang] || SITE.copy.zh;
+    var a = t.a11y || {};
     document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : state.lang;
+
+    // Localized aria-labels
+    setAria("#brand-link", a.brandHome);
+    setAria("#lang-switch", a.langSwitch);
+    setAria("#detail-nav-sec", a.projectNav);
+    setAria("#lightbox", a.imageLightbox);
+    setAria("#lb-close", a.close);
+    setAria("#lb-prev", a.prev);
+    setAria("#lb-next", a.next);
 
     // Language switcher state
     document.querySelectorAll(".lang-switch button").forEach(function (btn) {
@@ -68,7 +97,7 @@
     document.getElementById("back-text").textContent = t.detail.back;
 
     // Footer
-    document.getElementById("foot-left").textContent = t.footer.left;
+    document.getElementById("foot-left").textContent = formatYear(t.footer.left);
     document.getElementById("foot-right").textContent = t.footer.right;
 
     var mainEl = document.getElementById("project-main");
@@ -93,7 +122,22 @@
     var title = loc(p.title);
     var subtitle = loc(p.subtitle);
     var category = getCategoryLabel(p.category);
-    document.title = title + " — Johnson Yau";
+    var fullTitle = title + " — Johnson Yau";
+    var pageDesc = subtitle || loc(p.overview);
+    var canonicalUrl = SITE_ORIGIN + "project.html?id=" + encodeURIComponent(p.id);
+    var absoluteCover = SITE_ORIGIN + p.cover.replace(/^\/+/, "");
+
+    document.title = fullTitle;
+    setMeta('meta[name="description"]', pageDesc);
+    setMeta('meta[property="og:title"]', fullTitle);
+    setMeta('meta[property="og:description"]', pageDesc);
+    setMeta('meta[property="og:url"]', canonicalUrl);
+    setMeta('meta[property="og:image"]', absoluteCover);
+    setMeta('meta[name="twitter:title"]', fullTitle);
+    setMeta('meta[name="twitter:description"]', pageDesc);
+    setMeta('meta[name="twitter:image"]', absoluteCover);
+    var canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute("href", canonicalUrl);
 
     document.getElementById("detail-cat").textContent = category;
     document.getElementById("detail-year").textContent = p.year;
@@ -103,6 +147,7 @@
     var coverImg = document.getElementById("detail-cover-img");
     coverImg.src = p.cover;
     coverImg.alt = title;
+    setAria("#detail-cover-box", a.zoomCover ? title + " — " + a.zoomCover : title);
 
     document.getElementById("ov-heading").textContent = t.detail.overview;
     document.getElementById("ov-en").textContent = t.detail.overviewEn;
@@ -202,11 +247,18 @@
       });
     });
 
-    // Cover click opens lightbox at matching plate or index 0
+    // Cover click / keyboard opens lightbox at matching plate or index 0
     var coverBox = document.getElementById("detail-cover-box");
-    coverBox.onclick = function () {
+    function openCoverLightbox() {
       var coverIdx = state.lightboxItems.findIndex(function (i) { return i.src === p.cover; });
       openLightbox(coverIdx >= 0 ? coverIdx : 0);
+    }
+    coverBox.onclick = openCoverLightbox;
+    coverBox.onkeydown = function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openCoverLightbox();
+      }
     };
 
     // Prev / Next project navigation
@@ -224,15 +276,26 @@
     document.getElementById("nav-next-name").textContent = loc(nextP.title);
   }
 
-  /* Lightbox */
+  /* Lightbox with keyboard focus trap & focus restore */
+  function getLightboxFocusables(lb) {
+    return Array.prototype.slice.call(
+      lb.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+    ).filter(function (el) {
+      return el.offsetParent !== null;
+    });
+  }
+
   function openLightbox(index) {
     if (!state.lightboxItems.length) return;
+    lastFocusedEl = document.activeElement;
     state.lightboxIndex = (index + state.lightboxItems.length) % state.lightboxItems.length;
     updateLightbox();
     var lb = document.getElementById("lightbox");
     lb.classList.add("is-open");
     lb.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    var closeBtn = document.getElementById("lb-close");
+    if (closeBtn) closeBtn.focus();
   }
 
   function closeLightbox() {
@@ -240,6 +303,10 @@
     lb.classList.remove("is-open");
     lb.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+    }
+    lastFocusedEl = null;
   }
 
   function updateLightbox() {
@@ -268,9 +335,29 @@
     });
     document.addEventListener("keydown", function (e) {
       if (!lb.classList.contains("is-open")) return;
-      if (e.key === "Escape") closeLightbox();
-      else if (e.key === "ArrowLeft") stepLightbox(-1);
-      else if (e.key === "ArrowRight") stepLightbox(1);
+      if (e.key === "Escape") {
+        closeLightbox();
+      } else if (e.key === "ArrowLeft") {
+        stepLightbox(-1);
+      } else if (e.key === "ArrowRight") {
+        stepLightbox(1);
+      } else if (e.key === "Tab") {
+        var focusables = getLightboxFocusables(lb);
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !lb.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last || !lb.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
     });
   }
 

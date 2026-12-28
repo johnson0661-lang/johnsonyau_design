@@ -14,6 +14,23 @@ window.SITE_DATA = {
     zh: {
       pageTitle: "Johnson Yau — 多媒體設計 × 日本 IP 在地化",
       metaDesc: "Johnson Yau，香港多媒體設計師，JLPT N1。專注日本 IP 物料在地化、字體與標誌改編、快閃店與展覽視覺設計、實體包裝周邊，以及日文字幕翻譯。",
+      a11y: {
+        brandHome: "Johnson Yau 首頁",
+        mainNav: "主導覽",
+        mobileNav: "行動導覽",
+        langSwitch: "語言切換",
+        workFilters: "按類別篩選作品",
+        workPagination: "作品分頁",
+        filmFilters: "按年份篩選翻譯紀錄",
+        toTop: "回到頂部",
+        posterLightbox: "海報檢視燈箱",
+        imageLightbox: "圖片檢視燈箱",
+        close: "關閉",
+        prev: "上一張",
+        next: "下一張",
+        projectNav: "專案導覽",
+        zoomCover: "放大檢視封面圖"
+      },
       nav: {
         scope: "工作範疇",
         works: "精選作品",
@@ -47,7 +64,7 @@ window.SITE_DATA = {
         title: "工作範疇",
         en: "Scope of Work",
         jp: "仕事の範囲",
-        intro: "日常工作以視覺設計與實體製作為主，涵蓋日本 IP 授權宣傳到實體落地；日語能力（JLPT N1）則用於準確閱讀授權規範、理解日方審批意見與影片字幕翻譯。",
+        intro: "日常工作以視覺設計與實體製作為主，涵蓋日本 IP 授權宣傳到實體落地；日語能力（JLPT N1）則用於準確閱讀授權規範、理解審批反饋意見與影片字幕翻譯。",
         items: [
           {
             no: "A",
@@ -74,8 +91,8 @@ window.SITE_DATA = {
             no: "D",
             icon: "print",
             tone: "amber",
-            title: "日方審批、字幕翻譯與印前檢查",
-            desc: "對應日本版權方審批反饋逐項修訂，負責院線動畫與特攝電影日文字幕翻譯，並把關印刷稿尺寸、出血、色彩與解像度檢查，配合印刷報價與下單跟進。"
+            title: "審批修訂、字幕翻譯與印前檢查",
+            desc: "按審批反饋逐項修訂設計稿，參與院線動畫與特攝電影字幕翻譯，並把關印刷稿尺寸、出血、色彩與解像度檢查，配合印刷報價與下單跟進。"
           }
         ]
       },
@@ -97,10 +114,10 @@ window.SITE_DATA = {
         title: "電影翻譯紀錄",
         en: "Subtitle Translation",
         jp: "翻訳記録",
-        intro: "負責院線動畫與特攝電影之日文字幕翻譯（日文 → 繁體中文），兼顧作品世界觀、角色語氣與專有名詞統一。以下為 2017 至 2024 年累積的 28 項參與紀錄，滑鼠移至片名可預覽海報。",
+        intro: "參與院線動畫與特攝電影之字幕翻譯（日文 → 繁體中文），兼顧作品世界觀、角色語氣與專有名詞統一。以下為 2017 至 2024 年累積的 {count} 項參與紀錄，滑鼠移至片名可預覽海報。",
         posterCue: "海報",
         stats: [
-          { num: "28", em: " 項", label: "院線字幕翻譯作品" },
+          { num: "{count}", em: " 項", label: "院線字幕參與紀錄" },
           { num: "2017–24", em: "", label: "參與年份" },
           { num: "JLPT", em: " N1", label: "日語能力資格" }
         ],
@@ -135,7 +152,7 @@ window.SITE_DATA = {
         paragraphs: [
           "我是 Johnson Yau，香港多媒體設計師，畢業於香港知專設計學院（HKDI）視覺傳意高級文憑，現職 <b>Neofilms Limited — Manager – Multimedia Design</b>。",
           "多年來深耕日本動漫與特攝 IP 授權領域，專注將日本原廠美學轉化為在地觀眾熟悉且符合授權標準的設計成品——從標題字體重構、實體包裝與限定周邊開發，到商場快閃店 3D 空間視覺規劃與印刷報價跟進，均具備完整實戰經驗。",
-          "持有 <b>JLPT N1</b> 資格，能直接閱讀日文授權手冊與版權方審批反饋，減少跨語言溝通落差；同時累積 28 部日本院線動畫與特攝電影的繁體中文字幕翻譯實績。"
+          "持有 <b>JLPT N1</b> 資格，能直接閱讀日文授權手冊與審批反饋，減少跨語言溝通落差；同時累積 {count} 項日本院線動畫與特攝電影的字幕翻譯參與紀錄。"
         ],
         facts: [
           { k: "姓名", v: "Johnson Yau" },
@@ -143,7 +160,7 @@ window.SITE_DATA = {
           { k: "所在地", v: "香港" },
           { k: "學歷", v: "HKDI 視覺傳意高級文憑" },
           { k: "語言", v: "粵語・日語 (JLPT N1)・普通話・英語" },
-          { k: "翻譯實績", v: "28 部院線作品（2017–2024）" }
+          { k: "翻譯紀錄", v: "{count} 項院線作品參與（2017–2024）" }
         ],
         careerHeading: "工作經歷",
         careerEn: "Career Timeline",
@@ -202,7 +219,7 @@ window.SITE_DATA = {
         copiedBtn: "已複製 ✓"
       },
       footer: {
-        left: "© 2027 Johnson Yau",
+        left: "© {year} Johnson Yau",
         right: "Hong Kong"
       },
       detail: {
@@ -227,6 +244,23 @@ window.SITE_DATA = {
     en: {
       pageTitle: "Johnson Yau — Multimedia Design × Japanese IP Localization",
       metaDesc: "Johnson Yau, Hong Kong Multimedia Designer (JLPT N1). Specializing in Japanese IP localization, typeface adaptation, pop-up store visual planning, physical packaging & merchandise, and film subtitling.",
+      a11y: {
+        brandHome: "Johnson Yau Home",
+        mainNav: "Main navigation",
+        mobileNav: "Mobile navigation",
+        langSwitch: "Language",
+        workFilters: "Filter works by category",
+        workPagination: "Works pagination",
+        filmFilters: "Filter subtitle archive by year",
+        toTop: "Back to top",
+        posterLightbox: "Key art poster viewer",
+        imageLightbox: "Image lightbox viewer",
+        close: "Close",
+        prev: "Previous",
+        next: "Next",
+        projectNav: "Project navigation",
+        zoomCover: "Inspect cover image in fullscreen"
+      },
       nav: {
         scope: "Scope",
         works: "Works",
@@ -260,14 +294,14 @@ window.SITE_DATA = {
         title: "Scope of Work",
         en: "Capabilities",
         jp: "仕事の範囲",
-        intro: "Focused on hands-on visual craft and physical production for Japanese IP licensing. JLPT N1 Japanese fluency bridges official style guides, licensor approval rounds, and theatrical subtitle translation.",
+        intro: "Focused on hands-on visual craft and physical production for Japanese IP licensing. JLPT N1 Japanese fluency helps interpret official style guides, follow approval revision notes, and support theatrical subtitle translation.",
         items: [
           {
             no: "A",
             icon: "typography",
             tone: "blue",
             title: "IP Localization & Typeface Design",
-            desc: "Adapting official Japanese title logos into Traditional Chinese, Simplified Chinese, and English while extending key art across posters, trailers, and OOH media."
+            desc: "Adapting official Japanese title logos into Traditional Chinese, Simplified Chinese, and English while extending key art across posters, trailers, and promotional materials."
           },
           {
             no: "B",
@@ -287,8 +321,8 @@ window.SITE_DATA = {
             no: "D",
             icon: "print",
             tone: "amber",
-            title: "Licensor Approvals, Subtitling & Pre-press",
-            desc: "Revising artwork accurately on Japanese licensor feedback, translating Japanese-to-Traditional Chinese theatrical subtitles, and handling pre-press checks (size, bleed, color, resolution), printing quotations, and order follow-up."
+            title: "Approval Revisions, Subtitling & Pre-press",
+            desc: "Revising artwork accurately based on approval feedback, contributing to theatrical subtitle translation, and handling pre-press checks (size, bleed, color, resolution), printing quotations, and order follow-up."
           }
         ]
       },
@@ -310,10 +344,10 @@ window.SITE_DATA = {
         title: "Film Subtitle Archive",
         en: "Subtitle Translation",
         jp: "翻訳記録",
-        intro: "Japanese-to-Traditional Chinese theatrical subtitle translation across 28 anime and tokusatsu releases from 2017 to 2024. Hover or click any title to preview its key art.",
+        intro: "Contributed to Japanese-to-Traditional Chinese theatrical subtitle translation across {count} anime and tokusatsu releases from 2017 to 2024. Hover or click any title to preview its key art.",
         posterCue: "KEY ART",
         stats: [
-          { num: "28", em: "", label: "Theatrical Titles Translated" },
+          { num: "{count}", em: "", label: "Theatrical Subtitle Credits" },
           { num: "2017–24", em: "", label: "Active Years" },
           { num: "JLPT", em: " N1", label: "Japanese Proficiency" }
         ],
@@ -348,7 +382,7 @@ window.SITE_DATA = {
         paragraphs: [
           "I'm Johnson Yau, a Hong Kong-based multimedia designer with a deep appreciation for Japanese culture and minimalist visual craft. After graduating with a Higher Diploma in Visual Communication from HKDI, I have spent years in the IP licensing industry and currently serve as <b>Manager – Multimedia Design at Neofilms Limited</b>.",
           "My work focuses on hands-on visual execution for Japanese IP localization in Hong Kong and regional markets—from custom localized title typefaces and physical Blu-ray/F&B packaging to 3D mall pop-up store visuals, printing quotations, and pre-press checks.",
-          "Holding <b>JLPT N1</b> allows me to interpret Japanese style guides and licensor revision notes directly without losing nuance, alongside translating theatrical subtitles for 28 Japanese anime and tokusatsu films."
+          "Holding <b>JLPT N1</b> allows me to interpret Japanese style guides and approval revision notes directly without losing nuance, alongside contributing to theatrical subtitles across {count} Japanese anime and tokusatsu releases."
         ],
         facts: [
           { k: "Name", v: "Johnson Yau" },
@@ -356,7 +390,7 @@ window.SITE_DATA = {
           { k: "Location", v: "Hong Kong" },
           { k: "Education", v: "HD in Visual Communication (HKDI)" },
           { k: "Languages", v: "Cantonese · Japanese (N1) · Mandarin · English" },
-          { k: "Subtitling", v: "28 Theatrical Releases (2017–2024)" }
+          { k: "Subtitling", v: "{count} Theatrical Credits (2017–2024)" }
         ],
         careerHeading: "Career Timeline",
         careerEn: "Experience",
@@ -415,7 +449,7 @@ window.SITE_DATA = {
         copiedBtn: "Copied ✓"
       },
       footer: {
-        left: "© 2027 Johnson Yau",
+        left: "© {year} Johnson Yau",
         right: "Hong Kong"
       },
       detail: {
@@ -440,6 +474,23 @@ window.SITE_DATA = {
     ja: {
       pageTitle: "Johnson Yau — マルチメディアデザイン × 日本IPローカライズ",
       metaDesc: "香港拠点のマルチメディアデザイナー Johnson Yau（JLPT N1）。日本アニメ・特撮IPの繁体字ローカライズ、タイトルロゴ改編、ポップアップストア企画、パッケージ・グッズ制作、映画字幕翻訳を手掛けています。",
+      a11y: {
+        brandHome: "Johnson Yau ホーム",
+        mainNav: "メインナビゲーション",
+        mobileNav: "モバイルナビゲーション",
+        langSwitch: "言語切替",
+        workFilters: "カテゴリーで実績を絞り込む",
+        workPagination: "制作実績のページ送り",
+        filmFilters: "公開年で翻訳実績を絞り込む",
+        toTop: "ページの先頭へ戻る",
+        posterLightbox: "キーアート拡大表示",
+        imageLightbox: "画像拡大表示",
+        close: "閉じる",
+        prev: "前へ",
+        next: "次へ",
+        projectNav: "プロジェクトナビゲーション",
+        zoomCover: "カバー画像を拡大表示"
+      },
       nav: {
         scope: "業務領域",
         works: "制作実績",
@@ -500,8 +551,8 @@ window.SITE_DATA = {
             no: "D",
             icon: "print",
             tone: "amber",
-            title: "版権元監修・字幕翻訳・入稿前チェック",
-            desc: "日本側からの監修フィードバックを正確に反映し、劇場版アニメ・特撮の繁体字字幕翻訳を担当。入稿前のサイズ・塗り足し・色・解像度チェックや印刷見積・発注手配まで丁寧に対応します。"
+            title: "監修修正対応・字幕翻訳・入稿前チェック",
+            desc: "監修フィードバックに沿って逐次修正を行い、劇場版アニメ・特撮の字幕翻訳に携わります。入稿前のサイズ・塗り足し・色・解像度チェックや印刷見積・発注手配まで丁寧に対応します。"
           }
         ]
       },
@@ -523,10 +574,10 @@ window.SITE_DATA = {
         title: "映画字幕翻訳実績",
         en: "Subtitle Translation",
         jp: "翻訳記録",
-        intro: "劇場版アニメ・特撮作品の日本語から繁体字中国語への字幕翻訳を担当。2017〜2024年で計28作品に携わりました。作品名にカーソルを合わせるとキーアートが表示されます。",
+        intro: "劇場版アニメ・特撮作品の日本語から繁体字中国語への字幕翻訳に参画。2017〜2024年で計{count}作品に携わりました。作品名にカーソルを合わせるとキーアートが表示されます。",
         posterCue: "ポスター",
         stats: [
-          { num: "28", em: " 作品", label: "劇場字幕翻訳実績" },
+          { num: "{count}", em: " 作品", label: "劇場字幕 参加実績" },
           { num: "2017–24", em: "", label: "担当期間" },
           { num: "JLPT", em: " N1", label: "日本語能力試験" }
         ],
@@ -561,7 +612,7 @@ window.SITE_DATA = {
         paragraphs: [
           "香港を拠点とするマルチメディアデザイナーの Johnson Yau です。HKDI（香港知専設計学院）ビジュアルコミュニケーション学科を卒業後、日本IPライセンス業界でキャリアを重ね、現在は <b>Neofilms Limited にて Manager – Multimedia Design</b> を務めています。",
           "日本文化への深い理解とミニマルな設計美学を強みに、タイトルロゴのローカライズ、限定版パッケージやグッズの商品化、商業施設でのポップアップストア3Dビジュアル制作、印刷見積・入稿チェックまで一貫して手掛けています。",
-          "<b>JLPT N1</b> を取得しており、日本語のスタイルガイドや版権元からの細かな監修指示を直接読み解くことが可能です。あわせて28本の日本劇場作品の繁体字字幕翻訳も手掛けてきました。"
+          "<b>JLPT N1</b> を取得しており、日本語のスタイルガイドや監修フィードバックを直接読み解くことが可能です。あわせて{count}本の日本劇場作品の字幕翻訳にも携わってきました。"
         ],
         facts: [
           { k: "氏名", v: "Johnson Yau" },
@@ -569,7 +620,7 @@ window.SITE_DATA = {
           { k: "拠点", v: "香港" },
           { k: "学歴", v: "HKDI Visual Communication 修了" },
           { k: "言語", v: "広東語・日本語 (N1)・北京語・英語" },
-          { k: "翻訳実績", v: "劇場作品 28 本（2017–2024）" }
+          { k: "翻訳実績", v: "劇場作品 {count} 本参加（2017–2024）" }
         ],
         careerHeading: "職歴",
         careerEn: "Career Timeline",
@@ -628,7 +679,7 @@ window.SITE_DATA = {
         copiedBtn: "コピーしました ✓"
       },
       footer: {
-        left: "© 2027 Johnson Yau",
+        left: "© {year} Johnson Yau",
         right: "Hong Kong"
       },
       detail: {

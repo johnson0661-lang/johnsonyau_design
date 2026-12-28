@@ -158,14 +158,53 @@
     el.style.transform = "translate3d(" + Math.round(x) + "px," + Math.round(y) + "px,0) scale(1)";
   }
 
+  function formatCopy(str) {
+    return String(str == null ? "" : str)
+      .replace(/\{count\}/g, String(TRANSLATIONS.length))
+      .replace(/\{year\}/g, String(new Date().getFullYear()));
+  }
+
+  function setAria(selector, label) {
+    if (!label) return;
+    var el = document.querySelector(selector);
+    if (el) el.setAttribute("aria-label", label);
+  }
+
+  function setMeta(selector, content) {
+    if (!content) return;
+    var el = document.querySelector(selector);
+    if (el) el.setAttribute("content", content);
+  }
+
   function updateDocumentMeta(t) {
     document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : state.lang;
     document.title = t.pageTitle;
-    var desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", t.metaDesc);
+    setMeta('meta[name="description"]', t.metaDesc);
+    setMeta('meta[property="og:title"]', t.pageTitle);
+    setMeta('meta[property="og:description"]', t.metaDesc);
+    setMeta('meta[name="twitter:title"]', t.pageTitle);
+    setMeta('meta[name="twitter:description"]', t.metaDesc);
+  }
+
+  function updateAriaLabels(t) {
+    var a = t.a11y || {};
+    setAria("#brand-link", a.brandHome);
+    setAria("#nav-main", a.mainNav);
+    setAria("#nav-mobile", a.mobileNav);
+    setAria("#lang-switch", a.langSwitch);
+    setAria("#work-filters", a.workFilters);
+    setAria("#work-pagination", a.workPagination);
+    setAria("#film-filters", a.filmFilters);
+    setAria("#to-top", a.toTop);
+    setAria("#poster-lightbox", a.posterLightbox);
+    setAria("#plb-close", a.close);
+    setAria("#plb-prev", a.prev);
+    setAria("#plb-next", a.next);
   }
 
   function renderNavAndHero(t) {
+    updateAriaLabels(t);
+
     ["scope", "works", "translation", "about", "contact"].forEach(function (key) {
       document.querySelectorAll('[data-nav="' + key + '"]').forEach(function (el) {
         el.textContent = t.nav[key];
@@ -370,14 +409,14 @@
     document.getElementById("trans-h").textContent = t.translation.title;
     document.getElementById("trans-en").textContent = t.translation.en;
     document.getElementById("trans-jp").textContent = t.translation.jp;
-    document.getElementById("trans-intro").textContent = t.translation.intro;
+    document.getElementById("trans-intro").textContent = formatCopy(t.translation.intro);
     document.getElementById("trans-role-line").textContent = t.translation.roleLine;
 
     document.getElementById("trans-stats").innerHTML = t.translation.stats
       .map(function (s) {
         return (
           '<div class="stat">' +
-            '<div class="num">' + escapeHtml(s.num) + (s.em ? "<em>" + escapeHtml(s.em) + "</em>" : "") + "</div>" +
+            '<div class="num">' + escapeHtml(formatCopy(s.num)) + (s.em ? "<em>" + escapeHtml(s.em) + "</em>" : "") + "</div>" +
             '<div class="lbl">' + escapeHtml(s.label) + "</div>" +
           "</div>"
         );
@@ -526,9 +565,20 @@
     });
   }
 
-  /* Poster Lightbox (click/tap any film row) */
+  /* Poster Lightbox (click/tap any film row) with keyboard focus trap & restore */
+  var lastPosterFocusedEl = null;
+
+  function getPosterLightboxFocusables(lb) {
+    return Array.prototype.slice.call(
+      lb.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+    ).filter(function (el) {
+      return el.offsetParent !== null;
+    });
+  }
+
   function openPosterLightbox(idx) {
     if (!state.posterItems.length) return;
+    lastPosterFocusedEl = document.activeElement;
     state.posterIndex = (idx + state.posterItems.length) % state.posterItems.length;
     updatePosterLightbox();
     var lb = document.getElementById("poster-lightbox");
@@ -536,6 +586,8 @@
     lb.classList.add("is-open");
     lb.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    var closeBtn = document.getElementById("plb-close");
+    if (closeBtn) closeBtn.focus();
   }
 
   function closePosterLightbox() {
@@ -544,6 +596,10 @@
     lb.classList.remove("is-open");
     lb.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    if (lastPosterFocusedEl && typeof lastPosterFocusedEl.focus === "function") {
+      lastPosterFocusedEl.focus();
+    }
+    lastPosterFocusedEl = null;
   }
 
   function updatePosterLightbox() {
@@ -573,9 +629,29 @@
     });
     document.addEventListener("keydown", function (e) {
       if (!lb.classList.contains("is-open")) return;
-      if (e.key === "Escape") closePosterLightbox();
-      else if (e.key === "ArrowLeft") stepPosterLightbox(-1);
-      else if (e.key === "ArrowRight") stepPosterLightbox(1);
+      if (e.key === "Escape") {
+        closePosterLightbox();
+      } else if (e.key === "ArrowLeft") {
+        stepPosterLightbox(-1);
+      } else if (e.key === "ArrowRight") {
+        stepPosterLightbox(1);
+      } else if (e.key === "Tab") {
+        var focusables = getPosterLightboxFocusables(lb);
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !lb.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last || !lb.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
     });
   }
 
@@ -584,11 +660,11 @@
     document.getElementById("about-en").textContent = t.about.en;
     document.getElementById("about-jp").textContent = t.about.jp;
     document.getElementById("about-bio").innerHTML = t.about.paragraphs
-      .map(function (p) { return "<p>" + p + "</p>"; })
+      .map(function (p) { return "<p>" + formatCopy(p) + "</p>"; })
       .join("");
     document.getElementById("about-facts").innerHTML = t.about.facts
       .map(function (f) {
-        return "<li><span>" + escapeHtml(f.k) + "</span><span>" + escapeHtml(f.v) + "</span></li>";
+        return "<li><span>" + escapeHtml(f.k) + "</span><span>" + escapeHtml(formatCopy(f.v)) + "</span></li>";
       })
       .join("");
 
@@ -644,7 +720,7 @@
     document.getElementById("copy-mail").textContent = t.contact.copyBtn;
 
     // Footer
-    document.getElementById("foot-left").textContent = t.footer.left;
+    document.getElementById("foot-left").textContent = formatCopy(t.footer.left);
     document.getElementById("foot-right").textContent = t.footer.right;
   }
 
