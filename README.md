@@ -20,7 +20,6 @@ johnsonyau_design/
 │   └── translations.js    # 28 部電影字幕翻譯紀錄（2017–2024）
 ├── assets/
 │   └── projects/<slug>/   # 各專案整理後的圖版與細節圖
-├── image/Digimon/         # 原始高解像度《數碼暴龍》字體規範圖
 ├── logo.png               # 個人標誌
 └── profile.jpg            # 個人肖像照
 ```
@@ -30,5 +29,5 @@ johnsonyau_design/
 無需資料庫、後台密碼或建置工具，直接於 GitHub 或本地編輯資料檔即可自動部署至 GitHub Pages：
 
 1. **新增／修改設計專案**：將圖片放入 `assets/projects/<新專案名稱>/`，再於 [`data/projects.js`](data/projects.js) 的 `PROJECTS_DATA` 陣列加入一個物件。
-2. **新增電影翻譯紀錄**：於 [`data/translations.js`](data/translations.js) 的 `TRANSLATIONS_DATA` 頂部新增一筆紀錄（並同步更新 `data/site.js` 中的總數統計）。
+2. **新增電影翻譯紀錄**：於 [`data/translations.js`](data/translations.js) 的 `TRANSLATIONS_DATA` 頂部新增一筆紀錄（頁內總數由 `TRANSLATIONS_DATA.length` 自動計算）。
 3. **更新簡介、職稱或工作經歷**：直接修改 [`data/site.js`](data/site.js) 對應的 `zh` / `en` / `ja` 區塊。

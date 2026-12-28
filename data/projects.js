@@ -19,7 +19,7 @@ window.PROJECTS_DATA = [
     category: "typography",
     year: "2020",
     tools: ["Ai", "Ps"],
-    cover: "image/Digimon/Digimon Adventure Last Evolution Kizuna_Typeface-01.jpg",
+    cover: "assets/projects/digimon-kizuna/cover.jpg",
     title: {
       zh: "數碼暴龍 Last Evolution 絆 — 標題字體在地化",
       en: "Digimon Adventure: Last Evolution Kizuna — Typeface Localization",
@@ -42,7 +42,7 @@ window.PROJECTS_DATA = [
     },
     gallery: [
       {
-        src: "image/Digimon/Digimon Adventure Last Evolution Kizuna_Typeface-01.jpg",
+        src: "assets/projects/digimon-kizuna/typeface-01.jpg",
         caption: {
           zh: "橫式主標題字體規範對照（日方英文版 vs 繁體中文版 4C / 1C）",
           en: "Horizontal Main Typeface Spec (Original ENG vs. Chinese 4C / 1C)",
@@ -66,7 +66,7 @@ window.PROJECTS_DATA = [
         }
       },
       {
-        src: "image/Digimon/Digimon Adventure Last Evolution Kizuna_Typeface-02.jpg",
+        src: "assets/projects/digimon-kizuna/typeface-02.jpg",
         caption: {
           zh: "標題字體第二版（橫式緊湊排版 4C / 1C）",
           en: "Chinese Typeface Version 2 (Compact Horizontal Layout 4C / 1C)",
@@ -74,7 +74,7 @@ window.PROJECTS_DATA = [
         }
       },
       {
-        src: "image/Digimon/Digimon Adventure Last Evolution Kizuna_Typeface-03.jpg",
+        src: "assets/projects/digimon-kizuna/typeface-03.jpg",
         caption: {
           zh: "直式標題字體規範（4C / 1C）",
           en: "Vertical Main Typeface Spec (4C / 1C)",
@@ -336,19 +336,19 @@ window.PROJECTS_DATA = [
       ja: "シン・エヴァンゲリオン劇場版 3.0+1.11 — 限定パッケージ＆特典"
     },
     subtitle: {
-      zh: "4K UHD + Blu-ray 收藏盒裝・畫冊排版・亞加力立牌特典與生產統籌",
-      en: "4K UHD + Blu-ray Collector Box Sets, Booklet, Acrylic Panel & Production",
-      ja: "4K UHD+BD限定ボックス・ブックレット・アクリルパネル特典および製造進行"
+      zh: "4K UHD + Blu-ray 收藏盒裝・畫冊排版・亞加力立牌特典與製作跟進",
+      en: "4K UHD + Blu-ray Collector Box Sets, Booklet, Acrylic Panel & Production Follow-up",
+      ja: "4K UHD+BD限定ボックス・ブックレット・アクリルパネル特典・制作進行サポート"
     },
     scope: {
       zh: "4K UHD + Blu-ray 及 Blu-ray 限量包裝設計、特典畫冊排版、亞加力相框、3D 渲染及供應商打樣跟進",
-      en: "4K UHD + Blu-ray / Blu-ray box sets, booklet editorial layout, acrylic frame novelty, 3D renders & vendor sourcing",
-      ja: "4K UHD+BD／BD限定版パッケージ、ブックレット編集組版、アクリルスタンド特典、3Dレンダリング・業者進行"
+      en: "4K UHD + Blu-ray / Blu-ray box sets, booklet editorial layout, acrylic frame novelty, 3D renders & vendor sampling follow-up",
+      ja: "4K UHD+BD／BD限定版パッケージ、ブックレット編集組版、アクリルスタンド特典、3Dレンダリング・試作進行サポート"
     },
     overview: {
-      zh: "依據日本官方視覺素材，操刀《新・福音戰士劇場版：終（3.0+1.11）》香港限定版 4K UHD + Blu-ray 與 Blu-ray 雙版本收藏套裝。以極簡純白浮雕外盒配搭折頁碟托與深色劇照小冊子，同時企劃亞加力相框配角色寫真卡特典，並全程統籌紙材挑選、報價、打樣與包裝生產。",
-      en: "Art-directed and produced the Hong Kong limited-edition 4K UHD + Blu-ray and Blu-ray box sets for EVANGELION: 3.0+1.11. Paired a minimalist embossed white slipcase and fold-out disc tray with an editorial booklet and collectible acrylic bromide frame—handling 3D product visualization, vendor sourcing, material specs, and production management.",
-      ja: "日本公式素材をもとに『シン・エヴァンゲリオン劇場版 3.0+1.11』香港限定版（4K UHD+BD／BD）を制作。ミニマルな白のエンボス仕様ケース、見開きデジパック、ブックレット組版、ブロマイド付きアクリルパネル特典まで、3Dレンダリングから紙質選定・見積・生産手配まで一貫して統括しました。"
+      zh: "依據日本官方視覺素材，參與《新・福音戰士劇場版：終（3.0+1.11）》香港限定版 4K UHD + Blu-ray 與 Blu-ray 雙版本收藏套裝的設計與製作跟進。以極簡純白浮雕外盒配搭折頁碟托與深色劇照小冊子，並設計亞加力相框配角色寫真卡特典，協助紙材挑選、報價、打樣與包裝印製跟進。",
+      en: "Contributed to design and production follow-up for the Hong Kong limited-edition 4K UHD + Blu-ray and Blu-ray box sets of EVANGELION: 3.0+1.11. Paired a minimalist embossed white slipcase and fold-out disc tray with an editorial booklet and collectible acrylic bromide frame—supporting 3D product visualization, material specs, vendor quotations, and sampling follow-up.",
+      ja: "日本公式素材をもとに、『シン・エヴァンゲリオン劇場版 3.0+1.11』香港限定版（4K UHD+BD／BD）のデザインと制作進行に参画。ミニマルな白のエンボス仕様ケース、見開きデジパック、ブックレット組版、ブロマイド付きアクリルパネル特典を手掛け、3Dレンダリングや紙質確認・見積・試作フォローにも対応しました。"
     },
     gallery: [
       {

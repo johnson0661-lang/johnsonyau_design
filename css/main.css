@@ -1198,13 +1198,11 @@ html[lang="en"] .sec-jp {
   font-size: 10.5px;
   letter-spacing: 0.12em;
   color: var(--faint);
-  opacity: 0.65;
-  transition: color 0.3s var(--ease), opacity 0.3s var(--ease);
+  transition: color 0.3s var(--ease);
 }
 
 .film-row:hover .film-poster-cue {
   color: var(--accent);
-  opacity: 1;
 }
 
 @media (max-width: 600px) {
