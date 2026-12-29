@@ -609,14 +609,8 @@ section.band {
   margin-left: auto;
 }
 
-.sec-jp {
-  font-family: var(--serif-jp);
-  font-size: 12px;
-  letter-spacing: 0.28em;
-  color: var(--faint);
-}
-
-html[lang="en"] .sec-jp {
+html[lang="en"] .sec-head:not(.contact-head) .sec-en,
+html[lang="en"] .sub-head .en {
   display: none;
 }
 
