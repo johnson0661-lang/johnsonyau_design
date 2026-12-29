@@ -9,7 +9,7 @@ window.PROJECT_CATEGORIES = [
   { id: "typography", label: { zh: "字體在地化", en: "Typography", ja: "ロゴ・書体" } },
   { id: "popup", label: { zh: "快閃店／展覽", en: "Pop-up Store", ja: "ポップアップ" } },
   { id: "packaging", label: { zh: "包裝設計", en: "Packaging", ja: "パッケージ" } },
-  { id: "merchandise", label: { zh: "授權周邊", en: "Merchandise", ja: "グッズ" } },
+  { id: "merchandise", label: { zh: "周邊設計", en: "Merchandise", ja: "グッズ" } },
   { id: "fb", label: { zh: "餐飲宣傳／平面", en: "F&B & Print", ja: "飲食・グラフィック" } }
 ];
 
@@ -36,9 +36,9 @@ window.PROJECTS_DATA = [
       ja: "繁体字ロゴ制作（横組・縦組／4C・1C）、メインポスター、ティザー、入場者特典"
     },
     overview: {
-      zh: "以日本原廠標題的幾何網格、數碼透視弧線及橘紅漸層語彙為基礎，重新建構《數碼暴龍》繁體中文標題字體。針對繁體字筆畫密度重新平衡字框比例與留白，製作橫式、直式、四色及單色規範版本，並延伸應用至香港主視覺海報、Super Teaser、Teaser 及第二週入場特典明信片。",
-      en: "Built a custom Traditional Chinese title typeface from scratch based on Japan's geometric grid, digital perspective curve, and orange-to-red gradient system. Balanced dense Traditional Chinese stroke structures across horizontal, vertical, 4-color, and 1-color specifications, then extended the identity to the Hong Kong Main Key Art, Super Teaser, Teaser posters, and 2nd-week novelty cards.",
-      ja: "日本版ロゴが持つ幾何学的グリッド、デジタルなパース曲線、オレンジ〜レッドのグラデーション構造を解析し、繁体字『數碼暴龍』の専用タイトルロゴをゼロから構築。横組・縦組および4C・1C仕様を整備し、香港版メインポスター・ティザー・2週目入場特典へ展開しました。"
+      zh: "於公司項目中，以日本原版標題的幾何網格、數碼透視弧線及橘紅漸層語彙為基礎，參與重構《數碼暴龍》繁體中文標題字體。針對繁體字筆畫密度重新平衡字框比例與留白，製作橫式、直式、四色及單色規範版本，並延伸應用至香港主視覺海報、Super Teaser、Teaser 及第二週入場特典明信片。",
+      en: "Within a company theatrical project, adapted the Japanese title's geometric grid, digital perspective curve, and orange-to-red gradient system into a Traditional Chinese title typeface. Balanced dense Traditional Chinese stroke structures across horizontal, vertical, 4-color, and 1-color specifications, then extended the title design to the Hong Kong Main Key Art, Super Teaser, Teaser posters, and 2nd-week novelty cards.",
+      ja: "社内案件として、日本版ロゴが持つ幾何学的グリッド、デジタルなパース曲線、オレンジ〜レッドのグラデーション構造をもとに、繁体字『數碼暴龍』のタイトルロゴ制作に参画。横組・縦組および4C・1C仕様を整備し、香港版メインポスター・ティザー・2週目入場特典へ展開しました。"
     },
     gallery: [
       {
@@ -106,9 +106,9 @@ window.PROJECTS_DATA = [
       ja: "3言語タイトルロゴ制作（繁体字・簡体字・英語）および各地域版ポスター制作"
     },
     overview: {
-      zh: "承襲日本原版標誌凌厲的斜切速度感、銳利收筆與紅黑視覺張力，分別打造香港繁體版《新・幪面超人》、新加坡簡體版《新・假面騎士》及馬來西亞英文版《SHIN-MASKED RIDER》三套完整標題字體，並落實於三地正式院線宣傳海報。",
-      en: "Preserving the razor-sharp diagonal momentum, serrated brushwork, and bold crimson tension of the Japanese original, created three distinct localized title logos—Traditional Chinese (Hong Kong), Simplified Chinese (Singapore), and English (Malaysia)—and applied them across regional theatrical posters.",
-      ja: "日本版ロゴの鋭利な斜体フォルムとスピード感あふれる筆致を継承し、香港版（繁体字）・シンガポール版（簡体字）・マレーシア版（英語）の3種類のタイトルロゴを制作。各地域の劇場公開ポスターへ展開しました。"
+      zh: "於公司項目中承襲日本原版標誌凌厲的斜切速度感、銳利收筆與紅黑視覺張力，參與製作香港繁體版《新・幪面超人》、新加坡簡體版《新・假面騎士》及馬來西亞英文版《SHIN-MASKED RIDER》三套標題字體，並應用於三地院線宣傳海報。",
+      en: "Within a company theatrical project, adapted the razor-sharp diagonal momentum, serrated brushwork, and crimson tension of the Japanese original into three localized title logos—Traditional Chinese (Hong Kong), Simplified Chinese (Singapore), and English (Malaysia)—and applied them across regional theatrical posters.",
+      ja: "社内案件として、日本版ロゴの鋭利な斜体フォルムとスピード感あふれる筆致をもとに、香港版（繁体字）・シンガポール版（簡体字）・マレーシア版（英語）の3種類のタイトルロゴ制作に参画し、各地域の劇場公開ポスターへ展開しました。"
     },
     gallery: [
       {
@@ -160,9 +160,9 @@ window.PROJECTS_DATA = [
       ja: "1:100 平面動線図、3Dモックアップ、展示グラフィック、限定アクリルグッズ設計"
     },
     overview: {
-      zh: "負責朗豪坊四樓通天廣場舉辦之 Ultraman 2025 香港快閃店視覺與空間設計。整合場地方、營運團隊與日本版權方多方意見，繪製 1:100 精準平面配置圖（涵蓋等身 FRP 雕像區、燈箱背板、卡牌試玩桌與貨架動線），並以 Blender 建立 3D 實景預覽圖及同步開發多款香港限定亞加力周邊。",
-      en: "Led spatial and visual design for the ULTRAMAN The Hero Premiere 2025 pop-up store at Langham Place L4 Grand Atrium. Consolidated feedback across mall operations, vendors, and Japanese licensors to deliver a detailed 1:100 floor plan (FRP hero displays, lightboxes, card game zone, and retail shelving), a 3D Blender mockup, and limited-edition acrylic keychains and clips.",
-      ja: "香港ランガム・プレイス L4 グランドアトリウムで開催された『ULTRAMAN The Hero Premiere 2025』ポップアップストアを担当。商業施設・制作会社・日本版権元の要望を統合し、1:100平面図、Blenderによる3Dモックアップ、限定アクリルキーホルダー＆クリップを制作しました。"
+      zh: "於公司項目中參與朗豪坊四樓通天廣場《ULTRAMAN The Hero Premiere 2025》快閃店的空間與視覺設計。依項目團隊轉達的場地條件與設計反饋，繪製 1:100 平面配置圖（涵蓋等身 FRP 雕像區、燈箱背板、卡牌試玩桌與貨架動線），並以 Blender 建立 3D 實景預覽圖及參與設計多款限定亞加力周邊。",
+      en: "Contributed spatial and visual design for the ULTRAMAN The Hero Premiere 2025 pop-up store at Langham Place L4 Grand Atrium within a company project. Working from relayed venue constraints and design feedback, produced a 1:100 floor plan (FRP hero displays, lightboxes, card game zone, and retail shelving), a 3D Blender mockup, and acrylic keychains and clips.",
+      ja: "社内案件として、香港ランガム・プレイス L4 グランドアトリウムで開催された『ULTRAMAN The Hero Premiere 2025』ポップアップストアの空間・ビジュアルデザインに参画。共有された会場条件・修正要件をもとに、1:100平面図、Blenderによる3Dモックアップ、限定アクリルキーホルダー＆クリップを制作しました。"
     },
     gallery: [
       {
@@ -222,9 +222,9 @@ window.PROJECTS_DATA = [
       ja: "店舗1:100平面図、3Dモックアップ、フォトスポット、クリアポーチ＆携帯カトラリー"
     },
     overview: {
-      zh: "為啟德 AIRSIDE 二樓 L210 舖位規劃《蠟筆小新 2025》主題快閃店。面對不規則商舖格局，細緻劃分入口打卡立牌區、拍貼機、貨架展示區與收銀動線，提供完整 1:100 施工平面圖及 3D 模擬圖予承建商落實，同時設計透明隨身袋與便攜餐具組等限定周邊。",
-      en: "Planned the Crayon Shinchan 2025 themed pop-up store for Shop L210 at AIRSIDE, Hong Kong. Navigating an angled retail footprint, balanced character standee photo zones, photo booths, apparel/merch racks, and cashier queues in a 1:100 architectural plan and 3D mockup, paired with limited clear pouches and portable tableware sets.",
-      ja: "香港AIRSIDE 2F（Shop L210）の『クレヨンしんちゃん 2025』ポップアップストアを設計。変則的な店舗形状に対し、フォトスポット・プリクラ機・陳列棚・レジ動線を整理した1:100平面図と3Dモックアップを作成し、クリアポーチや携帯用カトラリーなどの限定グッズもデザインしました。"
+      zh: "於公司項目中參與啟德 AIRSIDE 二樓 L210 舖位《蠟筆小新 2025》主題快閃店的空間與視覺設計。針對不規則商舖格局，繪製 1:100 平面配置圖與 3D 空間模擬圖，整理入口打卡立牌區、拍貼機、貨架陳列與收銀動線供製作團隊參考，並設計透明隨身袋與便攜餐具組等周邊。",
+      en: "Contributed spatial and visual design for the Crayon Shinchan 2025 themed pop-up store at Shop L210, AIRSIDE, Hong Kong within a company project. Navigating an angled retail footprint, produced a 1:100 layout plan and 3D mockup balancing character standee photo zones, photo booths, display racks, and cashier flow, alongside clear pouch and portable tableware designs.",
+      ja: "社内案件として、香港AIRSIDE 2F（Shop L210）の『クレヨンしんちゃん 2025』ポップアップストアの空間・ビジュアルデザインに参画。変則的な店舗形状に対し、フォトスポット・プリクラ機・陳列棚・レジ動線を整理した1:100平面図と3Dモックアップを作成し、クリアポーチや携帯用カトラリーのデザインも担当しました。"
     },
     gallery: [
       {
@@ -284,9 +284,9 @@ window.PROJECTS_DATA = [
       ja: "1:100平面図、3Dモックアップ、キャラクターパネル壁面、プラモ風キーホルダー・コースター"
     },
     overview: {
-      zh: "負責《Milky Subway The Galactic Limited Express - The Movie》快閃店之空間規劃與限定商品開發。整合日方主視覺與承建結構尺寸，繪製詳細 1:100 動線圖及暗調霓虹氛圍 3D 模擬圖；周邊部分則呼應作品復古科幻風格，設計模型板件造型鎖匙扣與黑膠唱片造型杯墊。",
-      en: "Designed the pop-up store layout and limited merchandise for Milky Subway: The Galactic Limited Express - The Movie. Delivered a 1:100 technical floor plan and moody 3D spatial mockup around column constraints, complemented by retro sci-fi model-runner style acrylic keychains and vinyl-record coasters.",
-      ja: "劇場版『銀河特急 ミルキー☆サブウェイ』ポップアップストアの空間設計と限定グッズを担当。柱周りの制約を踏まえた1:100平面図と作品世界観に合わせた3Dモックアップを制作し、プラモデルランナー風キーホルダーやアナログレコード型コースターを企画デザインしました。"
+      zh: "於公司項目中參與《Milky Subway The Galactic Limited Express - The Movie》快閃店的空間視覺設計與周邊設計。依日方素材與場地結構尺寸，繪製 1:100 動線圖及暗調霓虹氛圍 3D 模擬圖；周邊部分呼應作品復古科幻風格，設計模型板件造型鎖匙扣與黑膠唱片造型杯墊。",
+      en: "Contributed pop-up store spatial design and merchandise visuals for Milky Subway: The Galactic Limited Express - The Movie within a company project. Produced a 1:100 layout plan and moody 3D spatial mockup around venue column constraints, complemented by retro sci-fi model-runner style acrylic keychains and vinyl-record coasters.",
+      ja: "社内案件として、劇場版『銀河特急 ミルキー☆サブウェイ』ポップアップストアの空間デザインとグッズデザインに参画。柱周りの会場制約を踏まえた1:100平面図と作品世界観に合わせた3Dモックアップを制作し、プラモデルランナー風キーホルダーやアナログレコード型コースターをデザインしました。"
     },
     gallery: [
       {
@@ -336,19 +336,19 @@ window.PROJECTS_DATA = [
       ja: "シン・エヴァンゲリオン劇場版 3.0+1.11 — 限定パッケージ＆特典"
     },
     subtitle: {
-      zh: "4K UHD + Blu-ray 收藏盒裝・畫冊排版・亞加力立牌特典與製作跟進",
-      en: "4K UHD + Blu-ray Collector Box Sets, Booklet, Acrylic Panel & Production Follow-up",
-      ja: "4K UHD+BD限定ボックス・ブックレット・アクリルパネル特典・制作進行サポート"
+      zh: "4K UHD + Blu-ray 收藏盒裝・畫冊排版・亞加力立牌特典與打樣跟進",
+      en: "4K UHD + Blu-ray Collector Box Sets, Booklet, Acrylic Panel & Sampling Follow-up",
+      ja: "4K UHD+BD限定ボックス・ブックレット・アクリルパネル特典・試作確認フォロー"
     },
     scope: {
       zh: "4K UHD + Blu-ray 及 Blu-ray 限量包裝設計、特典畫冊排版、亞加力相框、3D 渲染及供應商打樣跟進",
       en: "4K UHD + Blu-ray / Blu-ray box sets, booklet editorial layout, acrylic frame novelty, 3D renders & vendor sampling follow-up",
-      ja: "4K UHD+BD／BD限定版パッケージ、ブックレット編集組版、アクリルスタンド特典、3Dレンダリング・試作進行サポート"
+      ja: "4K UHD+BD／BD限定版パッケージ、ブックレット編集組版、アクリルスタンド特典、3Dレンダリング・試作確認フォロー"
     },
     overview: {
-      zh: "依據日本官方視覺素材，參與《新・福音戰士劇場版：終（3.0+1.11）》香港限定版 4K UHD + Blu-ray 與 Blu-ray 雙版本收藏套裝的設計與製作跟進。以極簡純白浮雕外盒配搭折頁碟托與深色劇照小冊子，並設計亞加力相框配角色寫真卡特典，協助紙材挑選、報價、打樣與包裝印製跟進。",
-      en: "Contributed to design and production follow-up for the Hong Kong limited-edition 4K UHD + Blu-ray and Blu-ray box sets of EVANGELION: 3.0+1.11. Paired a minimalist embossed white slipcase and fold-out disc tray with an editorial booklet and collectible acrylic bromide frame—supporting 3D product visualization, material specs, vendor quotations, and sampling follow-up.",
-      ja: "日本公式素材をもとに、『シン・エヴァンゲリオン劇場版 3.0+1.11』香港限定版（4K UHD+BD／BD）のデザインと制作進行に参画。ミニマルな白のエンボス仕様ケース、見開きデジパック、ブックレット組版、ブロマイド付きアクリルパネル特典を手掛け、3Dレンダリングや紙質確認・見積・試作フォローにも対応しました。"
+      zh: "於公司項目中，依據日本提供之視覺素材，參與《新・福音戰士劇場版：終（3.0+1.11）》香港限定版 4K UHD + Blu-ray 與 Blu-ray 雙版本收藏套裝的設計與打樣跟進。以極簡純白浮雕外盒配搭折頁碟托與深色劇照小冊子，並設計亞加力相框配角色寫真卡特典，協助紙材挑選、報價與樣辦核對。",
+      en: "Within a company project, contributed to packaging design and sampling follow-up for the Hong Kong limited-edition 4K UHD + Blu-ray and Blu-ray box sets of EVANGELION: 3.0+1.11 based on provided Japanese visual assets. Paired a minimalist embossed white slipcase and fold-out disc tray with an editorial booklet and acrylic bromide frame, supporting 3D visualization, material specs, quotations, and physical sample checks.",
+      ja: "社内案件として、提供された日本版ビジュアル素材をもとに『シン・エヴァンゲリオン劇場版 3.0+1.11』香港限定版（4K UHD+BD／BD）のパッケージデザインと試作確認フォローに参画。ミニマルな白のエンボス仕様ケース、見開きデジパック、ブックレット組版、ブロマイド付きアクリルパネル特典を手掛け、3Dレンダリングや紙質・見積・サンプル確認にも対応しました。"
     },
     gallery: [
       {
@@ -416,9 +416,9 @@ window.PROJECTS_DATA = [
       ja: "劇場コラボ飲食パッケージ5種のグラフィック・展開図・Dimension 3Dモックアップ"
     },
     overview: {
-      zh: "配合《劇場版 SPY×FAMILY CODE: White》香港上映宣傳，開發一系列戲院限定餐飲聯乘包裝，包括軟飲紙杯、熱狗盒、紙爆谷盒、塑膠隨行杯及「BABY!」金屬爆谷桶。精準對應各式弧面與折盒刀模（Die-line）防止圖案變形，並以 Adobe Dimension 製作立體模擬圖供日方審批與戲院確認。",
-      en: "Developed a full suite of theatrical F&B promotional packaging for SPY×FAMILY CODE: White, spanning paper drink cups, hot dog boxes, paper popcorn boxes, reusable plastic cups, and collectible metal popcorn buckets. Engineered warp-compensated curved die-lines and photorealistic Adobe Dimension 3D mockups for licensor sign-off and cinema production.",
-      ja: "『劇場版 SPY×FAMILY CODE: White』劇場公開プロモーション用の飲食パッケージ一式（紙コップ、ホットドッグ箱、ポップコーン箱、プラカップ、メタルポップコーンバケツ）を開発。曲面補正を施した展開図とAdobe Dimensionによる3Dモックアップで版権監修と製造進行をスムーズに実現しました。"
+      zh: "於公司項目中參與《劇場版 SPY×FAMILY CODE: White》香港上映宣傳之戲院餐飲聯乘包裝設計，包括軟飲紙杯、熱狗盒、紙爆谷盒、塑膠隨行杯及「BABY!」金屬爆谷桶。精準對應各式弧面與折盒刀模（Die-line）防止圖案變形，並以 Adobe Dimension 製作立體模擬圖供團隊送審與印前確認。",
+      en: "Within a company project, contributed theatrical F&B promotional packaging designs for SPY×FAMILY CODE: White, spanning paper drink cups, hot dog boxes, paper popcorn boxes, reusable plastic cups, and collectible metal popcorn buckets. Prepared warp-compensated curved die-lines and Adobe Dimension 3D mockups for internal submission and pre-press review.",
+      ja: "社内案件として、『劇場版 SPY×FAMILY CODE: White』香港公開プロモーション用の劇場飲食パッケージ一式（紙コップ、ホットドッグ箱、ポップコーン箱、プラカップ、メタルポップコーンバケツ）のデザインに参画。曲面補正を施した展開図とAdobe Dimensionによる社内確認・入稿確認用3Dモックアップを制作しました。"
     },
     gallery: [
       {
@@ -465,22 +465,22 @@ window.PROJECTS_DATA = [
     title: {
       zh: "新・超人（Shin Ultraman）Beta Capsule 限定周邊",
       en: "Shin Ultraman — Beta Capsule Merchandise Design",
-      ja: "シン・ウルトラマン — ベータカプセル 限定グッズ企画"
+      ja: "シン・ウルトラマン — ベータカプセル 限定グッズデザイン"
     },
     subtitle: {
-      zh: "變身器造型縮骨遮與原子筆商品企劃・包裝及 SNS 宣傳攝影視覺",
+      zh: "變身器造型縮骨遮與原子筆商品外觀・包裝及 SNS 宣傳攝影視覺",
       en: "Beta Capsule Folding Umbrella & Ballpoint Pen Product Design, Packaging & SNS Visuals",
       ja: "変身アイテム着想の折りたたみ傘・ボールペン商品設計・SNSビジュアル"
     },
     scope: {
       zh: "商品概念與結構外觀設計、傘套／筆身包裝設計、產品實拍修圖及 SNS 宣傳海報",
       en: "Product concept & appearance specs, packaging design, product photography retouching & SNS visuals",
-      ja: "商品企画・仕様書作成、パッケージデザイン、商品撮影レタッチ、SNS販促ビジュアル"
+      ja: "商品デザイン・仕様書作成、パッケージデザイン、商品撮影レタッチ、SNS販促ビジュアル"
     },
     overview: {
-      zh: "將《新・超人》經典變身器「Beta Capsule」融入影迷日常生活，企劃並設計兩款話題周邊：附變身器造型傘套的紅白胸紋縮骨遮，以及還原按鈕細節的金屬質感原子筆。由商品外觀規格圖、包裝盒設計，一路執行至實物攝影修圖與社群宣傳視覺。",
-      en: "Transformed Shin Ultraman's iconic Beta Capsule into everyday collectibles—a red-and-silver chest-pattern folding umbrella housed in a Beta Capsule sleeve, and a sculpted metallic ballpoint pen. Delivered end-to-end product specification sheets, retail packaging, studio product retouching, and social media launch visuals.",
-      ja: "『シン・ウルトラマン』の象徴的な変身アイテム「ベータカプセル」を日常に取り入れるグッズ2種（折りたたみ傘・ボールペン）を企画デザイン。商品仕様書・パッケージ制作から実物撮影レタッチ、SNSプロモーションビジュアルまで一貫して手掛けました。"
+      zh: "於公司項目中參與《新・超人》「Beta Capsule」主題兩款周邊的視覺與包裝設計：附變身器造型傘套的紅白胸紋縮骨遮，以及還原按鈕細節的金屬質感原子筆。涵蓋外觀規格圖、包裝盒設計，以及實物攝影修圖與社群宣傳視覺製作。",
+      en: "Within a company project, contributed product appearance, packaging, and launch visuals for two Shin Ultraman Beta Capsule items—a red-and-silver chest-pattern folding umbrella in a Beta Capsule sleeve, and a sculpted metallic ballpoint pen. Delivered product specification sheets, retail packaging, product photography retouching, and social media visuals.",
+      ja: "社内案件として、『シン・ウルトラマン』の変身アイテム「ベータカプセル」をモチーフにしたグッズ2種（折りたたみ傘・ボールペン）のデザインに参画。商品仕様書・パッケージ制作から実物撮影レタッチ、SNSプロモーションビジュアル制作まで担当しました。"
     },
     gallery: [
       {
@@ -537,12 +537,12 @@ window.PROJECTS_DATA = [
     scope: {
       zh: "兩款預售套票概念發想、信封式燙銀包裝結構、雙面變換閃卡及透明膠片幻燈片設計",
       en: "Pre-sell ticket concept, envelope packaging structure, dual-scene lenticular card & clear slides",
-      ja: "前売券パッケージ企画、封筒型台紙設計、レンチキュラーカード・クリアスライド制作"
+      ja: "前売券パッケージ設計、封筒型台紙設計、レンチキュラーカード・クリアスライド制作"
     },
     overview: {
-      zh: "為新海誠動畫電影《鈴芽之旅》香港上映企劃兩款預售限定套票。呼應電影中「遺忘與時間流逝」的情感主題，Set A 以轉動角度即可切換門扉前後場景的雙面閃卡呈現記憶交錯；Set B 則透過可舉向陽光與風景重疊的透明幻燈片，讓影迷在日常光影裡重現電影畫面。",
-      en: "Designed two collector pre-sell ticket packages for Makoto Shinkai's Suzume in Hong Kong. Echoing the film's themes of memory, forgetting, and the passage of time, Set A pairs a sky-blue envelope folder with a dual-image lenticular card shifting between scenes, while Set B features clear transparent slides designed to be held up against real-world light and scenery.",
-      ja: "新海誠監督『すずめの戸締まり』香港公開向け前売券限定セット2種を制作。「忘却と時の流れ」というテーマを形にするため、Set Aでは角度で場面が切り替わるレンチキュラーカード、Set Bでは実際の風景や光にかざして楽しむクリアスライドを企画・パッケージ設計しました。"
+      zh: "以獨立設計師身分參與動畫電影《鈴芽之旅》香港上映兩款預售套票之包裝與周邊設計。呼應電影中「遺忘與時間流逝」的情感主題，Set A 以轉動角度即可切換門扉前後場景的雙面閃卡呈現記憶交錯；Set B 則透過可舉向陽光與風景重疊的透明幻燈片，讓影迷在日常光影裡重現電影畫面。",
+      en: "Contributed as an independent freelance designer to two collector pre-sell ticket packages for Makoto Shinkai's Suzume in Hong Kong. Echoing the film's themes of memory, forgetting, and the passage of time, Set A pairs a sky-blue envelope folder with a dual-image lenticular card shifting between scenes, while Set B features clear transparent slides designed to be held up against real-world light and scenery.",
+      ja: "フリーランスデザイナーとして、新海誠監督『すずめの戸締まり』香港公開向け前売券限定セット2種のデザインに参画。「忘却と時の流れ」というテーマを形にするため、Set Aでは角度で場面が切り替わるレンチキュラーカード、Set Bでは実際の風景や光にかざして楽しむクリアスライドのパッケージを設計しました。"
     },
     gallery: [
       {
