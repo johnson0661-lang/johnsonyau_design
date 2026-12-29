@@ -302,7 +302,6 @@
   function renderScope(t) {
     document.getElementById("scope-h").textContent = t.scope.title;
     document.getElementById("scope-en").textContent = t.scope.en;
-    document.getElementById("scope-jp").textContent = t.scope.jp;
     document.getElementById("scope-intro").textContent = t.scope.intro;
     document.getElementById("scope-grid").innerHTML = t.scope.items
       .map(function (item) {
@@ -356,7 +355,6 @@
   function renderProjects(t) {
     document.getElementById("works-h").textContent = t.works.title;
     document.getElementById("works-en").textContent = t.works.en;
-    document.getElementById("works-jp").textContent = t.works.jp;
     document.getElementById("works-intro").textContent = t.works.intro;
     document.getElementById("works-note").innerHTML = t.works.note;
 
@@ -475,7 +473,6 @@
   function renderTranslationSection(t) {
     document.getElementById("trans-h").textContent = t.translation.title;
     document.getElementById("trans-en").textContent = t.translation.en;
-    document.getElementById("trans-jp").textContent = t.translation.jp;
     document.getElementById("trans-intro").textContent = formatCopy(t.translation.intro);
     document.getElementById("trans-role-line").textContent = t.translation.roleLine;
 
@@ -754,7 +751,6 @@
   function renderAboutAndContact(t) {
     document.getElementById("about-h").textContent = t.about.title;
     document.getElementById("about-en").textContent = t.about.en;
-    document.getElementById("about-jp").textContent = t.about.jp;
     document.getElementById("about-bio").innerHTML = t.about.paragraphs
       .map(function (p) { return "<p>" + formatCopy(p) + "</p>"; })
       .join("");
@@ -807,7 +803,6 @@
 
     // Contact
     document.getElementById("contact-en").textContent = t.contact.en;
-    document.getElementById("contact-jp").textContent = t.contact.jp;
     document.getElementById("contact-h").textContent = t.contact.title;
     document.getElementById("contact-intro").textContent = t.contact.intro;
     var mailLink = document.getElementById("contact-mail");
