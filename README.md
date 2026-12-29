@@ -8,19 +8,23 @@ Static, zero-dependency portfolio website built for GitHub Pages (`https://johns
 johnsonyau_design/
 ├── index.html             # 主頁（Hero、工作範疇、精選作品、電影翻譯紀錄、關於我與經歷、聯絡）
 ├── project.html           # 專案詳情頁（規格、設計細節圖版、全螢幕燈箱、前後作品切換）
+├── robots.txt             # 搜尋引擎爬蟲索引設定
+├── sitemap.xml            # 網站與 10 個作品頁 Sitemap
 ├── css/
 │   ├── tokens.css         # 色彩、字體與間距變數（日式印刷美學配色）
 │   └── main.css           # 主頁與專案頁共用樣式（無需 Tailwind CDN）
 ├── js/
-│   ├── app.js             # 主頁互動邏輯（中／英／日三語切換、作品分類、翻譯年份篩選）
-│   └── project.js         # 專案頁邏輯（URL 路由、三語切換、鍵盤燈箱）
+│   ├── shared.js          # 共用工具模組（三語解析、URL 同步、工具圖標 SVG、燈箱無障礙與觸控滑動）
+│   ├── app.js             # 主頁互動邏輯（中／英／日三語切換、作品分類與狀態保留、翻譯年份篩選）
+│   └── project.js         # 專案頁邏輯（URL 路由、三語切換、鍵盤與觸控燈箱）
 ├── data/
-│   ├── site.js            # 全站三語文案、工作經歷、常用軟件與聯絡資料
+│   ├── site.js            # 全站三語文案、工作經歷、常用軟件、聯絡資料與版權聲明
 │   ├── projects.js        # 10 個精選設計案例資料與分類定義
 │   └── translations.js    # 28 部電影字幕翻譯紀錄（2017–2024）
 ├── assets/
+│   ├── keyart/            # 電影字幕翻譯紀錄對應海報縮圖
 │   └── projects/<slug>/   # 各專案整理後的圖版與細節圖
-├── logo.png               # 個人標誌
+├── logo.png               # 個人標誌（192×192 最佳化 PNG）
 └── profile.jpg            # 個人肖像照
 ```
 

@@ -4,45 +4,28 @@
   var SITE = window.SITE_DATA;
   var PROJECTS = window.PROJECTS_DATA || [];
   var CATEGORIES = window.PROJECT_CATEGORIES || [];
-  var LANGS = ["zh", "en", "ja"];
+  var SHARED = window.PORTFOLIO_SHARED;
 
   var params = new URLSearchParams(window.location.search);
   var projectId = params.get("id");
 
   var state = {
-    lang: resolveInitialLang(),
+    lang: SHARED.resolveInitialLang(window.location.search),
     project: null,
     lightboxItems: [],
     lightboxIndex: 0
   };
 
-  function resolveInitialLang() {
-    var q = params.get("lang");
-    if (q && LANGS.indexOf(q) !== -1) return q;
-    try {
-      var saved = window.localStorage.getItem("jy_lang");
-      if (saved && LANGS.indexOf(saved) !== -1) return saved;
-    } catch (_) {}
-    return "zh";
-  }
-
-  function escapeHtml(str) {
-    return String(str == null ? "" : str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
+  var escapeHtml = SHARED.escapeHtml;
+  var setAria = SHARED.setAria;
+  var setMeta = SHARED.setMeta;
 
   function loc(obj) {
-    if (!obj) return "";
-    if (typeof obj === "string") return obj;
-    return obj[state.lang] || obj.zh || obj.en || "";
+    return SHARED.loc(obj, state.lang);
   }
 
   function getCategoryLabel(catId) {
-    var found = CATEGORIES.find(function (c) { return c.id === catId; });
-    return found ? loc(found.label) : catId;
+    return SHARED.getCategoryLabel(CATEGORIES, catId, state.lang);
   }
 
   function findProject() {
@@ -60,22 +43,13 @@
     return String(str == null ? "" : str).replace(/\{year\}/g, String(new Date().getFullYear()));
   }
 
-  function setAria(selector, label) {
-    if (!label) return;
-    var el = document.querySelector(selector);
-    if (el) el.setAttribute("aria-label", label);
-  }
-
-  function setMeta(selector, content) {
-    if (!content) return;
-    var el = document.querySelector(selector);
-    if (el) el.setAttribute("content", content);
-  }
-
   function renderProject() {
     var t = SITE.copy[state.lang] || SITE.copy.zh;
     var a = t.a11y || {};
     document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : state.lang;
+
+    var skipLink = document.getElementById("skip-link");
+    if (skipLink && a.skipToContent) skipLink.textContent = a.skipToContent;
 
     // Localized aria-labels
     setAria("#brand-link", a.brandHome);
@@ -161,46 +135,13 @@
     document.getElementById("ov-en").textContent = t.detail.overviewEn;
     document.getElementById("detail-overview-text").textContent = loc(p.overview);
 
-    function findToolMeta(codeOrName) {
-      var key = String(codeOrName || "").toLowerCase();
-      return (SITE.tools || []).find(function (item) {
-        return item.id === key || item.code.toLowerCase() === key || item.name.toLowerCase() === key;
-      }) || null;
-    }
-
-    function renderMiniToolSvg(tool) {
-      if (tool.id === "blender") {
-        return (
-          '<svg class="tool-mini-icon" viewBox="0 0 48 48" aria-hidden="true">' +
-            '<circle cx="24" cy="24" r="22" fill="#1E242B" stroke="#EA7600" stroke-width="2.2"/>' +
-            '<g transform="translate(0,0.5)">' +
-              '<path d="M21.5 14.5l9.5 6.8" stroke="#EA7600" stroke-width="3.2" stroke-linecap="round"/>' +
-              '<path d="M13 21.5h14.5" stroke="#EA7600" stroke-width="3.2" stroke-linecap="round"/>' +
-              '<path d="M15.2 31.2l8.5-7" stroke="#EA7600" stroke-width="3.2" stroke-linecap="round"/>' +
-              '<circle cx="27.2" cy="25.6" r="7.2" fill="#1E242B" stroke="#EA7600" stroke-width="3"/>' +
-              '<circle cx="27.2" cy="25.6" r="3.4" fill="#3589C4"/>' +
-            "</g>" +
-          "</svg>"
-        );
-      }
-      return (
-        '<svg class="tool-mini-icon" viewBox="0 0 48 48" aria-hidden="true">' +
-          '<circle cx="24" cy="24" r="22" fill="' + escapeHtml(tool.bg) + '" stroke="' + escapeHtml(tool.ring) + '" stroke-width="2.2"/>' +
-          '<text x="24" y="29.5" text-anchor="middle" fill="' + escapeHtml(tool.fg) + '" ' +
-            'font-family="Archivo, -apple-system, sans-serif" font-size="17" font-weight="600" letter-spacing="-0.02em">' +
-            escapeHtml(tool.code) +
-          "</text>" +
-        "</svg>"
-      );
-    }
-
     var toolsHtml = (p.tools || [])
       .map(function (toolKey) {
-        var meta = findToolMeta(toolKey);
+        var meta = SHARED.findToolMeta(SITE.tools, toolKey);
         if (!meta) return "";
         return (
           '<span class="tool-mini-pill">' +
-            renderMiniToolSvg(meta) +
+            SHARED.renderToolSvg(meta, "tool-mini-icon") +
             "<span>" + escapeHtml(meta.name) + "</span>" +
           "</span>"
         );
@@ -284,15 +225,7 @@
     document.getElementById("nav-next-name").textContent = loc(nextP.title);
   }
 
-  /* Lightbox with keyboard focus trap & focus restore */
-  function getLightboxFocusables(lb) {
-    return Array.prototype.slice.call(
-      lb.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
-    ).filter(function (el) {
-      return el.offsetParent !== null;
-    });
-  }
-
+  /* Lightbox with keyboard focus trap, touch swipe & focus restore */
   function openLightbox(index) {
     if (!state.lightboxItems.length) return;
     lastFocusedEl = document.activeElement;
@@ -341,35 +274,7 @@
     lb.addEventListener("click", function (e) {
       if (e.target === lb) closeLightbox();
     });
-    var touchStartX = 0;
-    var touchStartY = 0;
-    var touchActive = false;
-    lb.addEventListener(
-      "touchstart",
-      function (e) {
-        if (!lb.classList.contains("is-open") || e.touches.length !== 1) {
-          touchActive = false;
-          return;
-        }
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-        touchActive = true;
-      },
-      { passive: true }
-    );
-    lb.addEventListener(
-      "touchend",
-      function (e) {
-        if (!touchActive || !lb.classList.contains("is-open") || !e.changedTouches.length) return;
-        touchActive = false;
-        var dx = e.changedTouches[0].clientX - touchStartX;
-        var dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-          stepLightbox(dx < 0 ? 1 : -1);
-        }
-      },
-      { passive: true }
-    );
+    SHARED.bindLightboxSwipe(lb, stepLightbox);
     document.addEventListener("keydown", function (e) {
       if (!lb.classList.contains("is-open")) return;
       if (e.key === "Escape") {
@@ -379,32 +284,9 @@
       } else if (e.key === "ArrowRight") {
         stepLightbox(1);
       } else if (e.key === "Tab") {
-        var focusables = getLightboxFocusables(lb);
-        if (!focusables.length) return;
-        var first = focusables[0];
-        var last = focusables[focusables.length - 1];
-        if (e.shiftKey) {
-          if (document.activeElement === first || !lb.contains(document.activeElement)) {
-            e.preventDefault();
-            last.focus();
-          }
-        } else {
-          if (document.activeElement === last || !lb.contains(document.activeElement)) {
-            e.preventDefault();
-            first.focus();
-          }
-        }
+        SHARED.trapLightboxTab(lb, e);
       }
     });
-  }
-
-  function syncUrlLang(lang) {
-    if (!window.history || !window.history.replaceState) return;
-    try {
-      var url = new URL(window.location.href);
-      url.searchParams.set("lang", lang);
-      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-    } catch (_) {}
   }
 
   function initScrollProgress() {
@@ -438,7 +320,7 @@
         try {
           window.localStorage.setItem("jy_lang", next);
         } catch (_) {}
-        syncUrlLang(next);
+        SHARED.syncUrlLang(next);
         renderProject();
       });
     });
