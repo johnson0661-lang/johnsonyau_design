@@ -91,10 +91,14 @@
       btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === state.lang ? "true" : "false");
     });
 
-    // Back link
+    // Back link & brand home link preserve active language
     var backLink = document.getElementById("back-link");
     backLink.href = "index.html?lang=" + encodeURIComponent(state.lang) + "#works";
     document.getElementById("back-text").textContent = t.detail.back;
+    var brandLink = document.getElementById("brand-link");
+    if (brandLink) {
+      brandLink.href = "index.html?lang=" + encodeURIComponent(state.lang);
+    }
 
     // Footer
     document.getElementById("foot-left").textContent = formatYear(t.footer.left);
@@ -337,6 +341,35 @@
     lb.addEventListener("click", function (e) {
       if (e.target === lb) closeLightbox();
     });
+    var touchStartX = 0;
+    var touchStartY = 0;
+    var touchActive = false;
+    lb.addEventListener(
+      "touchstart",
+      function (e) {
+        if (!lb.classList.contains("is-open") || e.touches.length !== 1) {
+          touchActive = false;
+          return;
+        }
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchActive = true;
+      },
+      { passive: true }
+    );
+    lb.addEventListener(
+      "touchend",
+      function (e) {
+        if (!touchActive || !lb.classList.contains("is-open") || !e.changedTouches.length) return;
+        touchActive = false;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        var dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          stepLightbox(dx < 0 ? 1 : -1);
+        }
+      },
+      { passive: true }
+    );
     document.addEventListener("keydown", function (e) {
       if (!lb.classList.contains("is-open")) return;
       if (e.key === "Escape") {
@@ -363,6 +396,15 @@
         }
       }
     });
+  }
+
+  function syncUrlLang(lang) {
+    if (!window.history || !window.history.replaceState) return;
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.set("lang", lang);
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    } catch (_) {}
   }
 
   function initScrollProgress() {
@@ -396,6 +438,7 @@
         try {
           window.localStorage.setItem("jy_lang", next);
         } catch (_) {}
+        syncUrlLang(next);
         renderProject();
       });
     });
