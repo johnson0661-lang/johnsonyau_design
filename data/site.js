@@ -29,7 +29,10 @@ window.SITE_DATA = {
         prev: "上一張",
         next: "下一張",
         projectNav: "專案導覽",
-        zoomCover: "放大檢視封面圖"
+        zoomCover: "放大檢視封面圖",
+        skipToContent: "跳至主要內容",
+        worksStatus: "顯示 {shown} 個作品（第 {page} / {totalPages} 頁）",
+        filmsStatus: "顯示 {shown} 項翻譯紀錄"
       },
       nav: {
         scope: "工作範疇",
@@ -260,7 +263,10 @@ window.SITE_DATA = {
         prev: "Previous",
         next: "Next",
         projectNav: "Project navigation",
-        zoomCover: "Inspect cover image in fullscreen"
+        zoomCover: "Inspect cover image in fullscreen",
+        skipToContent: "Skip to main content",
+        worksStatus: "Showing {shown} works (Page {page} of {totalPages})",
+        filmsStatus: "Showing {shown} subtitle credits"
       },
       nav: {
         scope: "Scope",
@@ -491,7 +497,10 @@ window.SITE_DATA = {
         prev: "前へ",
         next: "次へ",
         projectNav: "プロジェクトナビゲーション",
-        zoomCover: "カバー画像を拡大表示"
+        zoomCover: "カバー画像を拡大表示",
+        skipToContent: "メインコンテンツへ移動",
+        worksStatus: "{shown}件の実績を表示中（{page} / {totalPages}ページ）",
+        filmsStatus: "{shown}作品の翻訳実績を表示中"
       },
       nav: {
         scope: "業務領域",

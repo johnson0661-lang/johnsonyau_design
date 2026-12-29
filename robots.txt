@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://johnson0661-lang.github.io/johnsonyau_design/sitemap.xml

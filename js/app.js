@@ -5,17 +5,22 @@
   var PROJECTS = window.PROJECTS_DATA || [];
   var CATEGORIES = window.PROJECT_CATEGORIES || [];
   var TRANSLATIONS = window.TRANSLATIONS_DATA || [];
-  var LANGS = ["zh", "en", "ja"];
+  var SHARED = window.PORTFOLIO_SHARED;
   var PROJECTS_PER_PAGE = 6;
 
   var state = {
-    lang: resolveInitialLang(),
+    lang: SHARED.resolveInitialLang(window.location.search),
     projectCat: resolveInitialProjectCat(),
     projectPage: resolveInitialProjectPage(),
     filmYear: "all",
     posterItems: [],
     posterIndex: 0
   };
+
+  var escapeHtml = SHARED.escapeHtml;
+  var setAria = SHARED.setAria;
+  var setMeta = SHARED.setMeta;
+  var syncUrlLang = SHARED.syncUrlLang;
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -57,17 +62,6 @@
       '<path d="M5.45 1.6C5.45 1.1 6.55 1.1 6.55 1.6C6.45 5.4 6.45 10.6 6.55 14.4C6.55 14.9 5.45 14.9 5.45 14.4C5.55 10.6 5.55 5.4 5.45 1.6Z" fill="currentColor"/>' +
     "</svg>";
 
-  function resolveInitialLang() {
-    var params = new URLSearchParams(window.location.search);
-    var q = params.get("lang");
-    if (q && LANGS.indexOf(q) !== -1) return q;
-    try {
-      var saved = window.localStorage.getItem("jy_lang");
-      if (saved && LANGS.indexOf(saved) !== -1) return saved;
-    } catch (_) {}
-    return "zh";
-  }
-
   function resolveInitialProjectCat() {
     var validCats = CATEGORIES.map(function (c) { return c.id; });
     var params = new URLSearchParams(window.location.search);
@@ -98,15 +92,6 @@
     } catch (_) {}
   }
 
-  function syncUrlLang(lang) {
-    if (!window.history || !window.history.replaceState) return;
-    try {
-      var url = new URL(window.location.href);
-      url.searchParams.set("lang", lang);
-      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-    } catch (_) {}
-  }
-
   function loadHoverPreview(imgEl, src) {
     if (!imgEl || !src) return;
     if (imgEl.dataset.loadedSrc === src && imgEl.complete && imgEl.naturalWidth > 0) {
@@ -132,23 +117,12 @@
     }
   }
 
-  function escapeHtml(str) {
-    return String(str == null ? "" : str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
   function loc(obj) {
-    if (!obj) return "";
-    if (typeof obj === "string") return obj;
-    return obj[state.lang] || obj.zh || obj.en || "";
+    return SHARED.loc(obj, state.lang);
   }
 
   function getCategoryLabel(catId) {
-    var found = CATEGORIES.find(function (c) { return c.id === catId; });
-    return found ? loc(found.label) : catId;
+    return SHARED.getCategoryLabel(CATEGORIES, catId, state.lang);
   }
 
   /* Render each Japanese character as a centered block item so EVERY char & ー align on the exact center axis */
@@ -161,45 +135,14 @@
       .join("");
   }
 
-  function findToolMeta(codeOrName) {
-    var key = String(codeOrName || "").toLowerCase();
-    return (SITE.tools || []).find(function (t) {
-      return t.id === key || t.code.toLowerCase() === key || t.name.toLowerCase() === key;
-    }) || null;
-  }
-
-  /* Circular Adobe & Blender SVG badges (used in both Works list and Software section) */
   function renderToolSvg(tool, className) {
-    var cls = className || "tool-svg";
-    if (tool.id === "blender") {
-      return (
-        '<svg class="' + cls + '" viewBox="0 0 48 48" aria-hidden="true">' +
-          '<circle cx="24" cy="24" r="22" fill="#1E242B" stroke="#EA7600" stroke-width="2.2"/>' +
-          '<g transform="translate(0,0.5)">' +
-            '<path d="M21.5 14.5l9.5 6.8" stroke="#EA7600" stroke-width="3.2" stroke-linecap="round"/>' +
-            '<path d="M13 21.5h14.5" stroke="#EA7600" stroke-width="3.2" stroke-linecap="round"/>' +
-            '<path d="M15.2 31.2l8.5-7" stroke="#EA7600" stroke-width="3.2" stroke-linecap="round"/>' +
-            '<circle cx="27.2" cy="25.6" r="7.2" fill="#1E242B" stroke="#EA7600" stroke-width="3"/>' +
-            '<circle cx="27.2" cy="25.6" r="3.4" fill="#3589C4"/>' +
-          "</g>" +
-        "</svg>"
-      );
-    }
-    return (
-      '<svg class="' + cls + '" viewBox="0 0 48 48" aria-hidden="true">' +
-        '<circle cx="24" cy="24" r="22" fill="' + escapeHtml(tool.bg) + '" stroke="' + escapeHtml(tool.ring) + '" stroke-width="2.2"/>' +
-        '<text x="24" y="29.5" text-anchor="middle" fill="' + escapeHtml(tool.fg) + '" ' +
-          'font-family="Archivo, -apple-system, sans-serif" font-size="17" font-weight="600" letter-spacing="-0.02em">' +
-          escapeHtml(tool.code) +
-        "</text>" +
-      "</svg>"
-    );
+    return SHARED.renderToolSvg(tool, className);
   }
 
   function renderMiniToolIcons(toolKeys) {
     return (toolKeys || [])
       .map(function (key) {
-        var meta = findToolMeta(key);
+        var meta = SHARED.findToolMeta(SITE.tools, key);
         if (!meta) return "";
         return '<span title="' + escapeHtml(meta.name) + '">' + renderToolSvg(meta, "tool-mini-icon") + "</span>";
       })
@@ -228,16 +171,14 @@
       .replace(/\{year\}/g, String(new Date().getFullYear()));
   }
 
-  function setAria(selector, label) {
-    if (!label) return;
-    var el = document.querySelector(selector);
-    if (el) el.setAttribute("aria-label", label);
-  }
-
-  function setMeta(selector, content) {
-    if (!content) return;
-    var el = document.querySelector(selector);
-    if (el) el.setAttribute("content", content);
+  function announceLive(elId, template, vars) {
+    var el = document.getElementById(elId);
+    if (!el || !template) return;
+    var msg = String(template);
+    Object.keys(vars || {}).forEach(function (k) {
+      msg = msg.replace(new RegExp("\\{" + k + "\\}", "g"), String(vars[k]));
+    });
+    el.textContent = msg;
   }
 
   function updateDocumentMeta(t) {
@@ -252,6 +193,8 @@
 
   function updateAriaLabels(t) {
     var a = t.a11y || {};
+    var skipLink = document.getElementById("skip-link");
+    if (skipLink && a.skipToContent) skipLink.textContent = a.skipToContent;
     setAria("#brand-link", a.brandHome);
     setAria("#nav-main", a.mainNav);
     setAria("#nav-mobile", a.mobileNav);
@@ -345,14 +288,14 @@
           b.setAttribute("aria-pressed", b === btn ? "true" : "false");
         });
         switchGridWithFade("projects-grid", function () {
-          renderProjects(SITE.copy[state.lang]);
+          renderProjects(SITE.copy[state.lang], true);
         });
       });
     });
   }
 
   /* 02 Selected Works — Editorial Index List with Circular Software Icons & Hover Floating Preview */
-  function renderProjects(t) {
+  function renderProjects(t, shouldAnnounce) {
     document.getElementById("works-h").textContent = t.works.title;
     document.getElementById("works-en").textContent = t.works.en;
     document.getElementById("works-intro").textContent = t.works.intro;
@@ -369,6 +312,14 @@
 
     var start = (state.projectPage - 1) * PROJECTS_PER_PAGE;
     var pageItems = filtered.slice(start, start + PROJECTS_PER_PAGE);
+
+    if (shouldAnnounce && t.a11y && t.a11y.worksStatus) {
+      announceLive("works-live", t.a11y.worksStatus, {
+        shown: filtered.length,
+        page: state.projectPage,
+        totalPages: totalPages
+      });
+    }
 
     var listEl = document.getElementById("projects-grid");
     listEl.innerHTML = pageItems
@@ -464,7 +415,7 @@
         state.projectPage = targetPage;
         saveWorksState();
         switchGridWithFade("projects-grid", function () {
-          renderProjects(SITE.copy[state.lang]);
+          renderProjects(SITE.copy[state.lang], true);
         });
       });
     });
@@ -539,13 +490,13 @@
           b.setAttribute("aria-pressed", b === btn ? "true" : "false");
         });
         switchGridWithFade("film-list", function () {
-          renderFilms(SITE.copy[state.lang]);
+          renderFilms(SITE.copy[state.lang], true);
         });
       });
     });
   }
 
-  function renderFilms(t) {
+  function renderFilms(t, shouldAnnounce) {
     var years = Array.from(new Set(TRANSLATIONS.map(function (f) { return f.year; }))).sort(function (a, b) {
       return b - a;
     });
@@ -588,6 +539,10 @@
       html += "</ul></div>";
     });
 
+    if (shouldAnnounce && t.a11y && t.a11y.filmsStatus) {
+      announceLive("films-live", t.a11y.filmsStatus, { shown: state.posterItems.length });
+    }
+
     var listEl = document.getElementById("film-list");
     listEl.innerHTML = html;
 
@@ -629,16 +584,8 @@
     });
   }
 
-  /* Poster Lightbox (click/tap any film row) with keyboard focus trap & restore */
+  /* Poster Lightbox (click/tap any film row) with keyboard focus trap, touch swipe & restore */
   var lastPosterFocusedEl = null;
-
-  function getPosterLightboxFocusables(lb) {
-    return Array.prototype.slice.call(
-      lb.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
-    ).filter(function (el) {
-      return el.offsetParent !== null;
-    });
-  }
 
   function openPosterLightbox(idx) {
     if (!state.posterItems.length) return;
@@ -691,35 +638,7 @@
     lb.addEventListener("click", function (e) {
       if (e.target === lb) closePosterLightbox();
     });
-    var touchStartX = 0;
-    var touchStartY = 0;
-    var touchActive = false;
-    lb.addEventListener(
-      "touchstart",
-      function (e) {
-        if (!lb.classList.contains("is-open") || e.touches.length !== 1) {
-          touchActive = false;
-          return;
-        }
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-        touchActive = true;
-      },
-      { passive: true }
-    );
-    lb.addEventListener(
-      "touchend",
-      function (e) {
-        if (!touchActive || !lb.classList.contains("is-open") || !e.changedTouches.length) return;
-        touchActive = false;
-        var dx = e.changedTouches[0].clientX - touchStartX;
-        var dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-          stepPosterLightbox(dx < 0 ? 1 : -1);
-        }
-      },
-      { passive: true }
-    );
+    SHARED.bindLightboxSwipe(lb, stepPosterLightbox);
     document.addEventListener("keydown", function (e) {
       if (!lb.classList.contains("is-open")) return;
       if (e.key === "Escape") {
@@ -729,21 +648,7 @@
       } else if (e.key === "ArrowRight") {
         stepPosterLightbox(1);
       } else if (e.key === "Tab") {
-        var focusables = getPosterLightboxFocusables(lb);
-        if (!focusables.length) return;
-        var first = focusables[0];
-        var last = focusables[focusables.length - 1];
-        if (e.shiftKey) {
-          if (document.activeElement === first || !lb.contains(document.activeElement)) {
-            e.preventDefault();
-            last.focus();
-          }
-        } else {
-          if (document.activeElement === last || !lb.contains(document.activeElement)) {
-            e.preventDefault();
-            first.focus();
-          }
-        }
+        SHARED.trapLightboxTab(lb, e);
       }
     });
   }
