@@ -941,6 +941,11 @@ html[lang="en"] .sec-jp {
   display: block;
 }
 
+.work-hover-card img.is-loading,
+.poster-hover-card img.is-loading {
+  opacity: 0;
+}
+
 @media (hover: none), (max-width: 820px) {
   .work-hover-card {
     display: none !important;
@@ -1877,6 +1882,7 @@ footer.site-footer {
   display: flex;
   align-items: center;
   justify-content: center;
+  touch-action: pan-y;
 }
 
 .lightbox-stage img {
