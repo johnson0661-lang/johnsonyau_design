@@ -173,7 +173,7 @@ window.SITE_DATA = {
             period: "2023.10 – 現職",
             role: "Manager – Multimedia Design",
             org: "Neofilms Limited",
-            summary: "於公司項目中負責及統整日本 IP 電影宣傳物料、字體在地化、周邊與包裝設計、商場快閃店空間視覺設計，以及供應商印刷報價與打樣跟進。"
+            summary: "於公司項目中參與日本 IP 電影宣傳物料、字體在地化、周邊與包裝設計、商場快閃店空間視覺設計，以及供應商印刷報價與打樣製作跟進。"
           },
           {
             period: "2022.06 – 2023.09",
@@ -404,7 +404,7 @@ window.SITE_DATA = {
             period: "Oct 2023 – Present",
             role: "Manager – Multimedia Design",
             org: "Neofilms Limited",
-            summary: "Handling Japanese IP film key art adaptation, custom typefaces, merchandise & packaging design, pop-up store spatial visuals, and print vendor quotations within company projects."
+            summary: "Contributed to Japanese IP film key art adaptation, custom typefaces, merchandise & packaging design, pop-up store spatial visuals, and print vendor quotation follow-up within company projects."
           },
           {
             period: "Jun 2022 – Sep 2023",
@@ -635,7 +635,7 @@ window.SITE_DATA = {
             period: "2023.10 – 現在",
             role: "Manager – Multimedia Design",
             org: "Neofilms Limited",
-            summary: "社内案件にて日本IP映画の宣伝ビジュアル、ロゴローカライズ、グッズ・パッケージデザイン、ポップアップストア空間デザイン、印刷見積・発注フォローを担当。"
+            summary: "社内案件にて日本IP映画の宣伝ビジュアル、ロゴローカライズ、グッズ・パッケージデザイン、ポップアップストア空間デザイン、印刷見積・発注フォローに参画。"
           },
           {
             period: "2022.06 – 2023.09",
