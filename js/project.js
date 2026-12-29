@@ -99,6 +99,10 @@
     // Footer
     document.getElementById("foot-left").textContent = formatYear(t.footer.left);
     document.getElementById("foot-right").textContent = t.footer.right;
+    var footDisclaimer = document.getElementById("foot-disclaimer");
+    if (footDisclaimer && t.footer.disclaimer) {
+      footDisclaimer.textContent = t.footer.disclaimer;
+    }
 
     var mainEl = document.getElementById("project-main");
     var notFoundEl = document.getElementById("project-404");

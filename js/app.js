@@ -722,6 +722,10 @@
     // Footer
     document.getElementById("foot-left").textContent = formatCopy(t.footer.left);
     document.getElementById("foot-right").textContent = t.footer.right;
+    var footDisclaimer = document.getElementById("foot-disclaimer");
+    if (footDisclaimer && t.footer.disclaimer) {
+      footDisclaimer.textContent = t.footer.disclaimer;
+    }
   }
 
   function switchGridWithFade(elId, renderFn) {
