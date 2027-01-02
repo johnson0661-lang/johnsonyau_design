@@ -1907,17 +1907,17 @@ footer.site-footer {
 }
 
 .plate-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 3px 9px;
-  background: rgba(29, 29, 26, 0.84);
-  color: #f7f6f2;
+  display: inline-block;
+  padding: 1px 7px;
+  margin-right: 8px;
+  background: var(--ink);
+  color: var(--bg);
   font-family: var(--latin), var(--sans);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
+  font-size: 10px;
+  line-height: 1.65;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  pointer-events: none;
+  vertical-align: 1px;
 }
 
 .plate-box:hover {
@@ -1941,6 +1941,10 @@ footer.site-footer {
   font-size: 12.5px;
   line-height: 1.55;
   color: var(--muted);
+}
+
+.plate-caption-text {
+  min-width: 0;
 }
 
 .plate-index {
