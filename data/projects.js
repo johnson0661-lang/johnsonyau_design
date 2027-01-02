@@ -252,6 +252,63 @@ window.PROJECTS_DATA = [
               en: "Malaysia & SEA Regional Key Art (English)",
               ja: "マレーシア・東南アジア版ポスター（英語）"
             }
+          }
+        ]
+      },
+      {
+        type: "group",
+        no: "03",
+        title: {
+          zh: "香港及區域前導與 IMAX 海報",
+          en: "Hong Kong & Regional Teaser / IMAX Posters",
+          ja: "香港版・各地域ティザー＆IMAXポスター"
+        }
+      },
+      {
+        layout: "triptych",
+        aspect: "portrait",
+        items: [
+          {
+            src: "assets/projects/shin-masked-rider/hk-teaser-01.jpg",
+            badge: { zh: "香港前導", en: "HK Teaser", ja: "香港ティザー" },
+            caption: {
+              zh: "香港區角色前導海報「信賴。」",
+              en: "Hong Kong Character Teaser Poster — Trust",
+              ja: "香港版キャラクターティザー「信賴。」"
+            }
+          },
+          {
+            src: "assets/projects/shin-masked-rider/hk-teaser-02.jpg",
+            badge: { zh: "香港前導", en: "HK Teaser", ja: "香港ティザー" },
+            caption: {
+              zh: "香港區角色前導海報「繼承。」",
+              en: "Hong Kong Character Teaser Poster — Succeed",
+              ja: "香港版キャラクターティザー「繼承。」"
+            }
+          },
+          {
+            src: "assets/projects/shin-masked-rider/hk-teaser-03.jpg",
+            badge: { zh: "香港前導", en: "HK Teaser", ja: "香港ティザー" },
+            caption: {
+              zh: "香港區角色前導海報「孤高。」",
+              en: "Hong Kong Character Teaser Poster — Solitude",
+              ja: "香港版キャラクターティザー「孤高。」"
+            }
+          }
+        ]
+      },
+      {
+        layout: "pair",
+        aspect: "portrait",
+        items: [
+          {
+            src: "assets/projects/shin-masked-rider/hk-teaser-bike.jpg",
+            badge: { zh: "香港前導", en: "HK Teaser", ja: "香港ティザー" },
+            caption: {
+              zh: "香港區正式前導海報（旋風號立姿版）",
+              en: "Hong Kong Theatrical Teaser Poster (Cyclone)",
+              ja: "香港版ティザーポスター（サイクロン号）"
+            }
           },
           {
             src: "assets/projects/shin-masked-rider/hk-imax-poster.jpg",
@@ -261,7 +318,13 @@ window.PROJECTS_DATA = [
               en: "Hong Kong IMAX Special Poster",
               ja: "香港版 IMAX ポスター"
             }
-          },
+          }
+        ]
+      },
+      {
+        layout: "pair",
+        aspect: "portrait",
+        items: [
           {
             src: "assets/projects/shin-masked-rider/sea-sc-teaser.jpg",
             badge: { zh: "簡中前導", en: "SC Teaser", ja: "簡体ティザー" },
@@ -284,7 +347,7 @@ window.PROJECTS_DATA = [
       },
       {
         type: "group",
-        no: "03",
+        no: "04",
         title: {
           zh: "香港限定入場特典實物",
           en: "Hong Kong Theatrical Novelty Items",

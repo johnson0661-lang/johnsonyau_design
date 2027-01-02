@@ -175,11 +175,10 @@
       return (
         '<figure class="plate-figure">' +
           '<div class="plate-box' + aspectCls + '" role="button" tabindex="0" data-index="' + idx + '" aria-label="' + cap + '">' +
-            badgeHtml +
             '<img src="' + escapeHtml(item.src) + '" alt="' + cap + '" loading="lazy" decoding="async">' +
           "</div>" +
           "<figcaption>" +
-            "<span>" + cap + "</span>" +
+            '<span class="plate-caption-text">' + badgeHtml + cap + "</span>" +
             '<span class="plate-index">PLATE ' + no + "</span>" +
           "</figcaption>" +
         "</figure>"
