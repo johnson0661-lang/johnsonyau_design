@@ -42,6 +42,15 @@ window.PROJECTS_DATA = [
     },
     gallery: [
       {
+        type: "group",
+        no: "01",
+        title: {
+          zh: "繁體中文標題字體重構與規範",
+          en: "Traditional Chinese Title Typeface & Specifications",
+          ja: "繁体字タイトルロゴ設計・仕様規範"
+        }
+      },
+      {
         src: "assets/projects/digimon-kizuna/typeface-01.jpg",
         caption: {
           zh: "橫式主標題字體規範對照（日方英文版 vs 繁體中文版 4C / 1C）",
@@ -50,36 +59,107 @@ window.PROJECTS_DATA = [
         }
       },
       {
-        src: "assets/projects/digimon-kizuna/posters.jpg",
-        caption: {
-          zh: "主視覺海報、Super Teaser、Teaser 海報及第二週入場特典應用",
-          en: "Main Key Art Poster, Super Teaser, Teaser & 2nd-Week Novelty",
-          ja: "メインポスター・ティザー・2週目入場者特典展開"
+        layout: "pair",
+        aspect: "landscape",
+        items: [
+          {
+            src: "assets/projects/digimon-kizuna/logo-jp-hk.jpg",
+            caption: {
+              zh: "日文原版與香港繁體版標題結構對照",
+              en: "Japanese Original vs. Hong Kong TC Logo Comparison",
+              ja: "日本版ロゴと香港版ロゴの比較"
+            }
+          },
+          {
+            src: "assets/projects/digimon-kizuna/typeface-03.jpg",
+            caption: {
+              zh: "直式標題字體規範（4C / 1C）",
+              en: "Vertical Main Typeface Spec (4C / 1C)",
+              ja: "縦組メインロゴ仕様（4C・1C）"
+            }
+          }
+        ]
+      },
+      {
+        type: "group",
+        no: "02",
+        title: {
+          zh: "香港院線主視覺與前導海報",
+          en: "Hong Kong Theatrical Key Art & Teaser Posters",
+          ja: "香港版メインポスター・ティザー展開"
         }
       },
       {
-        src: "assets/projects/digimon-kizuna/logo-jp-hk.jpg",
-        caption: {
-          zh: "日文原版與香港繁體版標題結構對照",
-          en: "Japanese Original vs. Hong Kong Traditional Chinese Logo Comparison",
-          ja: "日本版ロゴと香港版ロゴの比較"
+        layout: "triptych",
+        aspect: "portrait",
+        items: [
+          {
+            src: "assets/projects/digimon-kizuna/poster-keyart.jpg",
+            badge: { zh: "主視覺", en: "Main Key Art", ja: "メイン" },
+            caption: {
+              zh: "香港區正式院線主視覺海報",
+              en: "Hong Kong Theatrical Main Key Art Poster",
+              ja: "香港版メイン劇場ポスター"
+            }
+          },
+          {
+            src: "assets/projects/digimon-kizuna/poster-super-teaser.jpg",
+            badge: { zh: "Super Teaser", en: "Super Teaser", ja: "超ティザー" },
+            caption: {
+              zh: "前導概念海報（Super Teaser）",
+              en: "Super Teaser Poster",
+              ja: "超ティザーポスター"
+            }
+          },
+          {
+            src: "assets/projects/digimon-kizuna/poster-teaser.jpg",
+            badge: { zh: "Teaser", en: "Teaser", ja: "ティザー" },
+            caption: {
+              zh: "正式前導海報（Teaser）",
+              en: "Theatrical Teaser Poster",
+              ja: "ティザーポスター"
+            }
+          }
+        ]
+      },
+      {
+        type: "group",
+        no: "03",
+        title: {
+          zh: "影碟實體包裝與戲院換票證",
+          en: "Home Video Packaging & Exchange Ticket",
+          ja: "パッケージ展開・映画鑑賞引換券"
         }
       },
       {
-        src: "assets/projects/digimon-kizuna/typeface-02.jpg",
-        caption: {
-          zh: "標題字體第二版（橫式緊湊排版 4C / 1C）",
-          en: "Chinese Typeface Version 2 (Compact Horizontal Layout 4C / 1C)",
-          ja: "繁体字ロゴ Version 2（横組コンパクト版 4C・1C）"
-        }
-      },
-      {
-        src: "assets/projects/digimon-kizuna/typeface-03.jpg",
-        caption: {
-          zh: "直式標題字體規範（4C / 1C）",
-          en: "Vertical Main Typeface Spec (4C / 1C)",
-          ja: "縦組メインロゴ仕様（4C・1C）"
-        }
+        layout: "triptych",
+        aspect: "portrait",
+        items: [
+          {
+            src: "assets/projects/digimon-kizuna/bd-package.jpg",
+            caption: {
+              zh: "香港版 Blu-ray 影碟包裝實物圖",
+              en: "Hong Kong Blu-ray Package Product Shot",
+              ja: "香港版 Blu-ray パッケージ"
+            }
+          },
+          {
+            src: "assets/projects/digimon-kizuna/dvd-package.jpg",
+            caption: {
+              zh: "香港版 DVD 影碟包裝實物圖",
+              en: "Hong Kong DVD Package Product Shot",
+              ja: "香港版 DVD パッケージ"
+            }
+          },
+          {
+            src: "assets/projects/digimon-kizuna/ticket-exchange.jpg",
+            caption: {
+              zh: "電影換票證排版設計",
+              en: "Theatrical Exchange Ticket Design",
+              ja: "映画鑑賞引換券デザイン"
+            }
+          }
+        ]
       }
     ]
   },
@@ -112,6 +192,15 @@ window.PROJECTS_DATA = [
     },
     gallery: [
       {
+        type: "group",
+        no: "01",
+        title: {
+          zh: "三語標題字體對照",
+          en: "Multilingual Title Typeface System",
+          ja: "多言語タイトルロゴ比較"
+        }
+      },
+      {
         src: "assets/projects/shin-masked-rider/typeface-versions.jpg",
         caption: {
           zh: "日文原版與香港繁體、英文、簡體中文四版本字體總覽",
@@ -120,20 +209,109 @@ window.PROJECTS_DATA = [
         }
       },
       {
-        src: "assets/projects/shin-masked-rider/hk-poster.jpg",
-        caption: {
-          zh: "香港區正式院線主視覺海報",
-          en: "Hong Kong Theatrical Main Poster",
-          ja: "香港版メイン劇場ポスター"
+        type: "group",
+        no: "02",
+        title: {
+          zh: "港澳星馬院線主視覺海報",
+          en: "Regional Theatrical Main Key Art (HK / SG / MY)",
+          ja: "各地域版メイン劇場ポスター展開"
+        },
+        note: {
+          zh: "同一主視覺分別適配繁體中文、簡體中文及英文標題與片尾演職員表",
+          en: "Unified key art adapted across Traditional Chinese, Simplified Chinese & English billing blocks",
+          ja: "同一キービジュアルに対し、3言語ロゴとクレジット組版を最適化"
         }
       },
       {
-        src: "assets/projects/shin-masked-rider/regional-posters.jpg",
-        caption: {
-          zh: "新加坡（簡體中文）與馬來西亞（英文）區域院線海報",
-          en: "Singapore (SC) & Malaysia (EN) Regional Posters",
-          ja: "シンガポール版・マレーシア版ポスター"
+        layout: "triptych",
+        aspect: "portrait",
+        items: [
+          {
+            src: "assets/projects/shin-masked-rider/hk-poster.jpg",
+            badge: { zh: "香港・繁中", en: "HK · TC", ja: "香港・繁体" },
+            caption: {
+              zh: "香港區正式院線主視覺海報",
+              en: "Hong Kong Main Key Art (Traditional Chinese)",
+              ja: "香港版メインポスター（繁体字）"
+            }
+          },
+          {
+            src: "assets/projects/shin-masked-rider/sea-sc-poster.jpg",
+            badge: { zh: "新加坡・簡中", en: "SG · SC", ja: "SG・簡体" },
+            caption: {
+              zh: "新加坡區主視覺海報（簡體中文）",
+              en: "Singapore Regional Key Art (Simplified Chinese)",
+              ja: "シンガポール版ポスター（簡体字）"
+            }
+          },
+          {
+            src: "assets/projects/shin-masked-rider/sea-en-poster.jpg",
+            badge: { zh: "東南亞・英文", en: "SEA · EN", ja: "東南アジア・英語" },
+            caption: {
+              zh: "馬來西亞及東南亞區英文主視覺海報",
+              en: "Malaysia & SEA Regional Key Art (English)",
+              ja: "マレーシア・東南アジア版ポスター（英語）"
+            }
+          },
+          {
+            src: "assets/projects/shin-masked-rider/hk-imax-poster.jpg",
+            badge: { zh: "香港 IMAX", en: "HK IMAX", ja: "香港 IMAX" },
+            caption: {
+              zh: "香港區 IMAX 特別版海報",
+              en: "Hong Kong IMAX Special Poster",
+              ja: "香港版 IMAX ポスター"
+            }
+          },
+          {
+            src: "assets/projects/shin-masked-rider/sea-sc-teaser.jpg",
+            badge: { zh: "簡中前導", en: "SC Teaser", ja: "簡体ティザー" },
+            caption: {
+              zh: "區域角色前導海報（簡體中文「信賴」）",
+              en: "Regional Character Teaser Poster (SC — Trust)",
+              ja: "キャラクターティザー（簡体字）"
+            }
+          },
+          {
+            src: "assets/projects/shin-masked-rider/sea-en-teaser.jpg",
+            badge: { zh: "英文前導", en: "EN Teaser", ja: "英語ティザー" },
+            caption: {
+              zh: "區域角色前導海報（英文「SUCCEED」）",
+              en: "Regional Character Teaser Poster (EN — Succeed)",
+              ja: "キャラクターティザー（英語）"
+            }
+          }
+        ]
+      },
+      {
+        type: "group",
+        no: "03",
+        title: {
+          zh: "香港限定入場特典實物",
+          en: "Hong Kong Theatrical Novelty Items",
+          ja: "香港版・入場者特典グッズ"
         }
+      },
+      {
+        layout: "pair",
+        aspect: "square",
+        items: [
+          {
+            src: "assets/projects/shin-masked-rider/novelty-illus.jpg",
+            caption: {
+              zh: "第一週入場特典 — 角色色紙插畫卡實物圖",
+              en: "1st-Week Novelty — Illustration Shikishi Card",
+              ja: "1週目入場特典 — イラスト色紙カード"
+            }
+          },
+          {
+            src: "assets/projects/shin-masked-rider/novelty-imax.jpg",
+            caption: {
+              zh: "IMAX 場次限定 — A3 珍藏海報實物圖",
+              en: "IMAX Screening Novelty — A3 Collector Poster",
+              ja: "IMAX限定特典 — A3ポスター"
+            }
+          }
+        ]
       }
     ]
   },
@@ -166,36 +344,177 @@ window.PROJECTS_DATA = [
     },
     gallery: [
       {
-        src: "assets/projects/ultraman-popup-2025/mockup.jpg",
-        caption: {
-          zh: "快閃店 3D 空間模擬圖（主視覺入口、FRP 角色展示台與零售動線）",
-          en: "3D Pop-up Store Spatial Mockup",
-          ja: "ポップアップストア 3D モックアップ"
+        type: "group",
+        no: "01",
+        title: {
+          zh: "場地 3D 實景合成與平面配置",
+          en: "In-Situ 3D Spatial Visualization & 1:100 Floor Plan",
+          ja: "実景合成3Dモックアップ・1:100平面計画"
+        },
+        note: {
+          zh: "結合商場實景與 Blender 3D 模型預覽動線、立像比例及燈箱視角",
+          en: "Blender 3D renders composited into Langham Place L4 Atrium alongside 1:100 zoning plan",
+          ja: "会場写真へBlender 3Dモデルを合成し、動線と什器バランスを事前検証"
         }
       },
       {
-        src: "assets/projects/ultraman-popup-2025/floorplan.jpg",
-        caption: {
-          zh: "朗豪坊 L4 Grand Atrium（L4-K401）1:100 平面配置圖與尺寸清單",
-          en: "Langham Place L4-K401 Floor Plan (Scale 1:100)",
-          ja: "会場平面図（縮尺 1:100・什器寸法表付き）"
+        layout: "pair",
+        aspect: "bleed",
+        items: [
+          {
+            src: "assets/projects/ultraman-popup-2025/mockup-angle2.jpg",
+            badge: { zh: "3D 場地合成", en: "3D In-Situ View", ja: "3D実景合成" },
+            caption: {
+              zh: "朗豪坊中庭 3D 合成視角（卡牌對戰區、貨架與收銀背板）",
+              en: "3D In-Situ View — Card Game Zone, Merch Racks & Cashier Wall",
+              ja: "3D実景モックアップ（カード試遊卓・売場動線側）"
+            }
+          },
+          {
+            src: "assets/projects/ultraman-popup-2025/mockup-front.jpg",
+            badge: { zh: "3D 正面立視", en: "3D Front Stage", ja: "3D正面" },
+            caption: {
+              zh: "主入口超人六兄弟 FRP 雕像台與剪影天際線 3D 模擬",
+              en: "Main Entrance 6-Brothers FRP Stage & Skyline Silhouette 3D Render",
+              ja: "ウルトラ6兄弟FRP展示台・スカイライン造形3Dレンダリング"
+            }
+          }
+        ]
+      },
+      {
+        layout: "pair",
+        aspect: "landscape",
+        items: [
+          {
+            src: "assets/projects/ultraman-popup-2025/floorplan.jpg",
+            badge: { zh: "1:100 平面圖", en: "1:100 Floor Plan", ja: "1:100 平面図" },
+            caption: {
+              zh: "朗豪坊 L4-K401 1:100 平面配置圖與什器尺寸清單",
+              en: "Langham Place L4-K401 1:100 Floor Plan & Fixture Schedule",
+              ja: "会場平面図（縮尺 1:100・什器寸法表付き）"
+            }
+          },
+          {
+            src: "assets/projects/ultraman-popup-2025/mockup-top.jpg",
+            badge: { zh: "3D 俯視對照", en: "3D Top View", ja: "3D俯瞰図" },
+            caption: {
+              zh: "3D 俯視佈局圖（對照平面圖貨架間距與地貼視覺）",
+              en: "3D Top-Down Layout Matching Floor Plan Aisles & Floor Graphics",
+              ja: "平面図と連動する3D俯瞰レイアウト"
+            }
+          }
+        ]
+      },
+      {
+        type: "group",
+        no: "02",
+        title: {
+          zh: "3D 提案對照現場落成實景",
+          en: "3D Proposal vs. On-Site Realization @ Langham Place",
+          ja: "3D提案と会場完成実景の対比"
+        },
+        note: {
+          zh: "由 Blender 3D 空間模擬至朗豪坊 L4 通天廣場實景搭建落地呈現",
+          en: "Side-by-side comparison from Blender 3D mockup to built installation at Langham Place L4",
+          ja: "Blenderによる3D空間提案からランガム・プレイスL4実空間への実装記録"
         }
       },
       {
-        src: "assets/projects/ultraman-popup-2025/keychain.jpg",
+        layout: "pair",
+        aspect: "bleed-43",
+        items: [
+          {
+            src: "assets/projects/ultraman-popup-2025/mockup.jpg",
+            badge: { zh: "3D 模擬提案", en: "3D Mockup", ja: "3D提案" },
+            caption: {
+              zh: "提案階段 — 朗豪坊中庭 3D 實景合成模擬圖",
+              en: "Proposal Stage — Langham Place Atrium 3D In-Situ Mockup",
+              ja: "提案段階 — アトリウム 3D実景合成モックアップ"
+            }
+          },
+          {
+            src: "assets/projects/ultraman-popup-2025/onsite-stage.jpg",
+            badge: { zh: "現場落成實景", en: "Built Reality", ja: "会場完成実景" },
+            caption: {
+              zh: "現場落成 — 超人六兄弟等身 FRP 雕像展台實拍",
+              en: "Built Reality — 6-Brothers Life-Size FRP Hero Stage",
+              ja: "会場実景 — ウルトラ6兄弟 等身大FRP展示台"
+            }
+          }
+        ]
+      },
+      {
+        src: "assets/projects/ultraman-popup-2025/onsite-display.jpg",
+        aspect: "bleed-43",
+        badge: { zh: "現場落成實景", en: "On-Site Photo", ja: "実景写真" },
         caption: {
-          zh: "限定周邊設計 — 亞加力鎖匙扣（Ultraman / Ultraman Tiga）",
-          en: "Limited Merchandise — Acrylic Keychain",
-          ja: "限定グッズ — アクリルキーホルダー"
+          zh: "朗豪坊現場實景 — 主視覺大型背板與新生代英雄雕像陳列區",
+          en: "On-Site Photo — Key Visual Backdrop & Hero Statue Display",
+          ja: "会場実景 — メインビジュアル壁面・ヒーロー展示ゾーン"
         }
       },
       {
-        src: "assets/projects/ultraman-popup-2025/clip.jpg",
-        caption: {
-          zh: "限定周邊設計 — 趣味警示牌造型亞加力夾",
-          en: "Limited Merchandise — Acrylic Clip",
-          ja: "限定グッズ — アクリルクリップ"
+        type: "group",
+        no: "03",
+        title: {
+          zh: "限定周邊實物圖",
+          en: "Limited Merchandise — Studio Product Shots",
+          ja: "限定グッズ — 商品カット"
         }
+      },
+      {
+        layout: "triptych",
+        aspect: "square",
+        items: [
+          {
+            src: "assets/projects/ultraman-popup-2025/keychain.jpg",
+            caption: {
+              zh: "限定亞加力鎖匙扣 — Ultraman",
+              en: "Acrylic Keychain — Ultraman",
+              ja: "アクリルキーホルダー（ウルトラマン）"
+            }
+          },
+          {
+            src: "assets/projects/ultraman-popup-2025/keychain-tiga.jpg",
+            caption: {
+              zh: "限定亞加力鎖匙扣 — Ultraman Tiga",
+              en: "Acrylic Keychain — Ultraman Tiga",
+              ja: "アクリルキーホルダー（ティガ）"
+            }
+          },
+          {
+            src: "assets/projects/ultraman-popup-2025/clip.jpg",
+            caption: {
+              zh: "警示牌造型亞加力夾 — Alien Baltan",
+              en: "Warning-Sign Acrylic Clip — Alien Baltan",
+              ja: "標識風アクリルクリップ（バルタン星人）"
+            }
+          },
+          {
+            src: "assets/projects/ultraman-popup-2025/clip-pigmon.jpg",
+            caption: {
+              zh: "警示牌造型亞加力夾 — Pigmon",
+              en: "Warning-Sign Acrylic Clip — Pigmon",
+              ja: "標識風アクリルクリップ（ピグモン）"
+            }
+          },
+          {
+            src: "assets/projects/ultraman-popup-2025/bathmat.jpg",
+            caption: {
+              zh: "角色異形地墊 — Ultraman",
+              en: "Die-Cut Bathmat — Ultraman",
+              ja: "ダイカットバスマット（ウルトラマン）"
+            }
+          },
+          {
+            src: "assets/projects/ultraman-popup-2025/notebook.jpg",
+            caption: {
+              zh: "限定線圈筆記本 — A5 Notebook",
+              en: "Limited Spiral A5 Notebook — Ultraman",
+              ja: "限定A5リングノート（ウルトラマン）"
+            }
+          }
+        ]
       }
     ]
   },
@@ -228,36 +547,172 @@ window.PROJECTS_DATA = [
     },
     gallery: [
       {
-        src: "assets/projects/crayon-shinchan-popup-2025/mockup.jpg",
-        caption: {
-          zh: "快閃店 3D 空間模擬圖（主題入口立牌與店內陳列分區）",
-          en: "3D Pop-up Store Spatial Mockup",
-          ja: "ポップアップストア 3D モックアップ"
+        type: "group",
+        no: "01",
+        title: {
+          zh: "商舖 3D 空間模擬與 1:100 動線圖",
+          en: "3D Spatial Mockup & 1:100 Retail Floor Plan",
+          ja: "店舗3Dモックアップ・1:100動線計画"
         }
       },
       {
-        src: "assets/projects/crayon-shinchan-popup-2025/floorplan.jpg",
-        caption: {
-          zh: "Shop L210 @ 2/F AIRSIDE 1:100 平面配置圖與結構規格",
-          en: "Shop L210 @ 2/F AIRSIDE Floor Plan (Scale 1:100)",
-          ja: "AIRSIDE 2F 平面図（縮尺 1:100）"
+        layout: "pair",
+        aspect: "bleed",
+        items: [
+          {
+            src: "assets/projects/crayon-shinchan-popup-2025/mockup-interior-01.jpg",
+            badge: { zh: "3D 店內視角", en: "3D Interior 01", ja: "3D店内 01" },
+            caption: {
+              zh: "店內收銀台、主題牆面視覺與貨架陳列模擬",
+              en: "3D Interior — Cashier Counter, Wall Graphics & Shelving",
+              ja: "店内3Dモックアップ（レジ・壁面グラフィック・什器）"
+            }
+          },
+          {
+            src: "assets/projects/crayon-shinchan-popup-2025/mockup-interior-02.jpg",
+            badge: { zh: "3D 吊飾與貨架", en: "3D Interior 02", ja: "3D店内 02" },
+            caption: {
+              zh: "俯瞰視角檢視天花彩旗吊飾、中島貨架與拍貼機動線",
+              en: "Elevated Interior View — Ceiling Bunting, Island Racks & Photo Booth",
+              ja: "俯瞰視点（天井フラッグ・陳列棚・フォトブース動線）"
+            }
+          }
+        ]
+      },
+      {
+        layout: "pair",
+        aspect: "landscape",
+        items: [
+          {
+            src: "assets/projects/crayon-shinchan-popup-2025/floorplan.jpg",
+            badge: { zh: "1:100 平面圖", en: "1:100 Floor Plan", ja: "1:100 平面図" },
+            caption: {
+              zh: "Shop L210 @ 2/F AIRSIDE 1:100 平面配置圖與結構規格",
+              en: "Shop L210 @ 2/F AIRSIDE Floor Plan (Scale 1:100)",
+              ja: "AIRSIDE 2F 平面図（縮尺 1:100）"
+            }
+          },
+          {
+            src: "assets/projects/crayon-shinchan-popup-2025/mockup-top.jpg",
+            badge: { zh: "3D 俯視對照", en: "3D Top View", ja: "3D俯瞰図" },
+            caption: {
+              zh: "3D 俯視圖對照不規則商舖動線與外場打卡區",
+              en: "3D Top-Down Render Corresponding to Angled Shop Footprint",
+              ja: "変則店舗形状に対応する3D俯瞰モックアップ"
+            }
+          }
+        ]
+      },
+      {
+        type: "group",
+        no: "02",
+        title: {
+          zh: "3D 提案對照現場落成實景",
+          en: "3D Proposal vs. On-Site Realization @ AIRSIDE",
+          ja: "3D提案と会場完成実景の対比"
+        },
+        note: {
+          zh: "啟德 AIRSIDE 2/F 商舖外場立體燈箱與角色立牌打卡區：3D 模擬對照實景搭建",
+          en: "Side-by-side comparison from 3D mockup to built entrance lightbox & standee photo zone at AIRSIDE 2/F",
+          ja: "AIRSIDE 2F 店舗エントランス・フォトスポットの3D提案と実景比較"
         }
       },
       {
-        src: "assets/projects/crayon-shinchan-popup-2025/pouch.jpg",
+        layout: "pair",
+        aspect: "bleed-43",
+        items: [
+          {
+            src: "assets/projects/crayon-shinchan-popup-2025/mockup.jpg",
+            badge: { zh: "3D 模擬提案", en: "3D Mockup", ja: "3D提案" },
+            caption: {
+              zh: "提案階段 — 入口打卡立牌與外場燈箱 3D 模擬圖",
+              en: "Proposal Stage — Entrance Standee & Lightbox 3D Mockup",
+              ja: "提案段階 — エントランス＆スタンディ 3Dモックアップ"
+            }
+          },
+          {
+            src: "assets/projects/crayon-shinchan-popup-2025/onsite-entrance.jpg",
+            badge: { zh: "現場落成實景", en: "Built Reality", ja: "会場完成実景" },
+            caption: {
+              zh: "現場落成 — 入口發光主題燈箱與店內陳列區實拍",
+              en: "Built Reality — Illuminated Entrance Lightbox & Storefront",
+              ja: "会場実景 — エントランス電飾サイン＆店舗全景"
+            }
+          }
+        ]
+      },
+      {
+        src: "assets/projects/crayon-shinchan-popup-2025/onsite-photospot.jpg",
+        aspect: "bleed-43",
+        badge: { zh: "現場落成實景", en: "On-Site Photo", ja: "実景写真" },
         caption: {
-          zh: "限定周邊 — 透明 PVC 隨身收納袋",
-          en: "Limited Merchandise — Clear Plastic Pouch",
-          ja: "限定グッズ — クリアプラスチックポーチ"
+          zh: "AIRSIDE 現場實景 — 主題宮殿背板與春日部防衛隊立牌打卡區",
+          en: "On-Site Photo — Palace Backdrop & Character Standee Photo Spot",
+          ja: "会場実景 — 宮殿背景パネル＆キャラクタースタンディ"
         }
       },
       {
-        src: "assets/projects/crayon-shinchan-popup-2025/tableware.jpg",
-        caption: {
-          zh: "限定周邊 — 角色造型便攜餐具套裝",
-          en: "Limited Merchandise — Portable Tableware",
-          ja: "限定グッズ — 携帯カトラリーセット"
+        type: "group",
+        no: "03",
+        title: {
+          zh: "限定周邊實物圖",
+          en: "Limited Merchandise — Studio Product Shots",
+          ja: "限定グッズ — 商品カット"
         }
+      },
+      {
+        layout: "triptych",
+        aspect: "square",
+        items: [
+          {
+            src: "assets/projects/crayon-shinchan-popup-2025/pouch.jpg",
+            caption: {
+              zh: "透明 PVC 隨身收納袋 — 蠟筆小新",
+              en: "Clear Plastic Pouch — Shinchan",
+              ja: "クリアポーチ（しんちゃん）"
+            }
+          },
+          {
+            src: "assets/projects/crayon-shinchan-popup-2025/pouch-bo.jpg",
+            caption: {
+              zh: "透明 PVC 隨身收納袋 — 阿呆",
+              en: "Clear Plastic Pouch — Bo-chan",
+              ja: "クリアポーチ（ボーちゃん）"
+            }
+          },
+          {
+            src: "assets/projects/crayon-shinchan-popup-2025/tableware.jpg",
+            caption: {
+              zh: "角色造型便攜餐具套裝 — 蠟筆小新",
+              en: "Portable Tableware Set — Shinchan",
+              ja: "携帯カトラリーセット（しんちゃん）"
+            }
+          },
+          {
+            src: "assets/projects/crayon-shinchan-popup-2025/tableware-bo.jpg",
+            caption: {
+              zh: "角色造型便攜餐具套裝 — 阿呆",
+              en: "Portable Tableware Set — Bo-chan",
+              ja: "携帯カトラリーセット（ボーちゃん）"
+            }
+          },
+          {
+            src: "assets/projects/crayon-shinchan-popup-2025/plate.jpg",
+            caption: {
+              zh: "限定不鏽鋼餐碟 — Stainless Steel Plate",
+              en: "Stainless Steel Food Plate",
+              ja: "限定ステンレスプレート"
+            }
+          },
+          {
+            src: "assets/projects/crayon-shinchan-popup-2025/keychain.jpg",
+            caption: {
+              zh: "限定亞加力鎖匙扣 — 蠟筆小新",
+              en: "Acrylic Keychain — Shinchan",
+              ja: "アクリルキーホルダー（しんちゃん）"
+            }
+          }
+        ]
       }
     ]
   },

@@ -159,27 +159,51 @@
     document.getElementById("gal-en").textContent = t.detail.galleryEn;
     document.getElementById("zoom-hint").textContent = t.detail.zoomHint;
 
-    var plates = p.gallery && p.gallery.length > 0 ? p.gallery : [{ src: p.cover, caption: p.subtitle }];
-    state.lightboxItems = plates.map(function (item) {
-      return { src: item.src, caption: loc(item.caption) };
-    });
+    var entries = p.gallery && p.gallery.length > 0 ? p.gallery : [{ src: p.cover, caption: p.subtitle }];
+    state.lightboxItems = [];
+
+    function renderFigure(item, rowAspect) {
+      var idx = state.lightboxItems.length;
+      var capRaw = loc(item.caption);
+      state.lightboxItems.push({ src: item.src, caption: capRaw });
+      var cap = escapeHtml(capRaw);
+      var no = String(idx + 1).padStart(2, "0");
+      var aspect = item.aspect || rowAspect || "";
+      var aspectCls = aspect ? " aspect-" + escapeHtml(aspect) : "";
+      var badgeText = item.badge ? loc(item.badge) : "";
+      var badgeHtml = badgeText ? '<span class="plate-badge">' + escapeHtml(badgeText) + "</span>" : "";
+      return (
+        '<figure class="plate-figure">' +
+          '<div class="plate-box' + aspectCls + '" role="button" tabindex="0" data-index="' + idx + '" aria-label="' + cap + '">' +
+            badgeHtml +
+            '<img src="' + escapeHtml(item.src) + '" alt="' + cap + '" loading="lazy" decoding="async">' +
+          "</div>" +
+          "<figcaption>" +
+            "<span>" + cap + "</span>" +
+            '<span class="plate-index">PLATE ' + no + "</span>" +
+          "</figcaption>" +
+        "</figure>"
+      );
+    }
 
     var plateList = document.getElementById("plate-list");
-    plateList.innerHTML = plates
-      .map(function (item, idx) {
-        var cap = escapeHtml(loc(item.caption));
-        var no = String(idx + 1).padStart(2, "0");
-        return (
-          '<figure class="plate-figure">' +
-            '<div class="plate-box" role="button" tabindex="0" data-index="' + idx + '" aria-label="' + cap + '">' +
-              '<img src="' + escapeHtml(item.src) + '" alt="' + cap + '" loading="lazy" decoding="async">' +
-            "</div>" +
-            "<figcaption>" +
-              "<span>" + cap + "</span>" +
-              '<span class="plate-index">PLATE ' + no + "</span>" +
-            "</figcaption>" +
-          "</figure>"
-        );
+    plateList.innerHTML = entries
+      .map(function (entry) {
+        if (entry.type === "group") {
+          var gNo = entry.no ? '<span class="plate-group-no">' + escapeHtml(entry.no) + "</span>" : "";
+          var gTitle = '<h3 class="plate-group-title">' + escapeHtml(loc(entry.title)) + "</h3>";
+          var gNote = entry.note ? '<p class="plate-group-note">' + escapeHtml(loc(entry.note)) + "</p>" : "";
+          return '<div class="plate-group-head">' + gNo + gTitle + gNote + "</div>";
+        }
+        if ((entry.layout === "pair" || entry.layout === "triptych") && Array.isArray(entry.items)) {
+          var sqCls = entry.aspect === "square" ? " is-square-grid" : "";
+          return (
+            '<div class="plate-row plate-row-' + escapeHtml(entry.layout) + sqCls + '">' +
+              entry.items.map(function (sub) { return renderFigure(sub, entry.aspect); }).join("") +
+            "</div>"
+          );
+        }
+        return renderFigure(entry, "");
       })
       .join("");
 
